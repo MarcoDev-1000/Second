@@ -1,12 +1,29 @@
 <?php
 
-include("../../script/conexao.php");
+require_once __DIR__ . "/../../script/conexao.php";
 
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-require_once __DIR__ . "/../../script/conexao.php";
+/* require_once __DIR__ . "/../../script/envio_codigo.php" */
+
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+    $cod = trim($_POST['cod'] ?? '');
+
+    if (empty($cod)) {
+        $msgErro = "Escreva o código enviado ao seu email";
+    } else {
+        $sql = "SELECT codigo_hash FROM recuperacao_senha WHERE id_usuario = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("i", $_SESSION['id_usuario']);
+        $result = $stmt->execute();
+        $row = $result->fetch_assoc();
+
+        if (password_verify($cod, $row['codigo_hash'])) {
+        }
+    }
+}
 
 ?>
 
@@ -23,7 +40,12 @@ require_once __DIR__ . "/../../script/conexao.php";
 </head>
 
 <body>
-
+    <section>
+        <form action="" method="POST">
+            <input type="number" name="cod" required>
+            <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
+        </form>
+    </section>
 </body>
 
 </html>
