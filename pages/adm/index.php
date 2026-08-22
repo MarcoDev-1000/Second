@@ -48,6 +48,16 @@ if ($_SESSION['adm_permissao'] != 1) {
         <section class="card">
             <h2>Criar novo Setor</h2>
             <a class="button" href="cad_setor.php">+</a>
+
+            <div>
+                <p>Total cadastrado:</p>
+            </div>
+            <div>
+                <p>Total cadastrado:</p>
+            </div>
+            <div>
+                <p>Total cadastrado:</p>
+            </div>
         </section>
         <section class="card">
             <h2>Criar novo usuário</h2>
