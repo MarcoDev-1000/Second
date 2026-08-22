@@ -17,10 +17,6 @@
 
     <p>A página que você está procurando não existe.</p>
 
-    <a href="pages/login/login.php">
-        Voltar para o início
-    </a>
-
 </body>
 
 </html>
