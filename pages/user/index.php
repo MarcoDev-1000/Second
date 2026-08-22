@@ -24,7 +24,7 @@ if (!isset($_SESSION["id_usuario"])) {
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <h2>Bem vindo, João!</h2>
+        <h2>Bem vindo, <?php echo $_SESSION['nome']; ?>!</h2>
         <section class="agendas">
             <div class="agenda">
                 <h4>Aula de História</h4>
