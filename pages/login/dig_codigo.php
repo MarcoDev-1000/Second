@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 <body>
     <section>
         <form action="" method="POST">
-            <input type="number" name="cod" required>
+            <input type="number" name="cod" placeholder="XXXXXX" required>
             <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
         </form>
     </section>
