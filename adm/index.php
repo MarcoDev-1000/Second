@@ -1,0 +1,68 @@
+<?php
+/* 
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION["id_usuario"])) {
+    header("Location: ../login/login.php");
+    exit;
+}
+if ($_SESSION['adm_permissao'] != 1) {
+    header("Location: index.php");
+    exit;
+}
+ */
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Firjan</title>
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <?php include("../../includes/website_icon.php") ?>
+    <style>
+        main {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        section {
+            min-width: 20%;
+            background-color: #08045c;
+        }
+
+        h2 {
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+
+<body>
+    <?php include("../../includes/header.php") ?>
+    <?php include("../../includes/nav_adm.php") ?>
+    <main>
+        <section class="card">
+            <h2>Criar novo Setor</h2>
+            <a class="button" href="cad_setor.php">+</a>
+        </section>
+        <section class="card">
+            <h2>Criar novo usuário</h2>
+            <a class="button" href="cad_usuario.php">+</a>
+        </section>
+        <section class="card">
+            <h2>Criar nova sala</h2>
+            <a class="button" href="cad_sala.php">+</a>
+        </section>
+        <section class="card">
+            <h2>Criar agenda</h2>
+            <a class="button" href="">+</a>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
