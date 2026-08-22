@@ -11,7 +11,7 @@
         <i class="fa-regular fa-user"></i>
         Usuários
     </a>
-    <a class="a" href="../../script/logout.php">
+    <a class="a" href="../../script/logout.php" onclick="confirm('Você tem certeza que deseja sair?')">
         <i class="fa-solid fa-arrow-right-from-bracket"></i>
         Sair
     </a>
