@@ -1,4 +1,6 @@
 <?php
+
+require_once __DIR__ . "/../../script/conexao.php";
 /* 
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
@@ -12,6 +14,13 @@ if ($_SESSION['adm_permissao'] != 1) {
     exit;
 }
  */
+$sql_set = "SELECT * FROM setores";
+$result_set = $conn->query($sql_set);
+$num_set = $result_set->num_rows;
+
+$sql_seta = "SELECT * FROM setores WHERE status_set = 1";
+$result_seta = $conn->query($sql_seta);
+$num_seta = $result_seta->num_rows;
 ?>
 
 <!DOCTYPE html>
@@ -35,7 +44,8 @@ if ($_SESSION['adm_permissao'] != 1) {
             background-color: #08045c;
         }
 
-        h2 {
+        h2,
+        p {
             color: #FFFFFF;
         }
     </style>
@@ -50,10 +60,10 @@ if ($_SESSION['adm_permissao'] != 1) {
             <a class="button" href="cad_setor.php">+</a>
 
             <div>
-                <p>Total cadastrado:</p>
+                <p>Total de setores: <?php echo "$num_set" ?></p>
             </div>
             <div>
-                <p>Total cadastrado:</p>
+                <p>Setores ativos: <?php echo "$num_seta" ?>
             </div>
             <div>
                 <p>Total cadastrado:</p>
