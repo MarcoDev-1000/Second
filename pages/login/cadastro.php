@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -60,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../../css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
+
 <body>
     <section>
         <img src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
@@ -85,8 +87,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="text" name="data_nasc" placeholder="Data de nascimento" required>
             <br>
 
-            <?php if (!empty($erro)) echo "<p class='info'><strong>$erro</strong></p>"; ?>
-            <?php if (!empty($sucesso)) echo "<p class='info'><strong>$sucesso</strong></p>"; ?>
+            <?php if (!empty($erro)) echo "<p class='msg_erro'><strong>$erro</strong></p>"; ?>
+            <?php if (!empty($sucesso)) echo "<p class='msg_ok'><strong>$sucesso</strong></p>"; ?>
 
             <br>
             <button type="submit">Cadastrar</button>
@@ -95,4 +97,5 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </form>
     </section>
 </body>
+
 </html>
