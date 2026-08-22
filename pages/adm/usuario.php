@@ -40,6 +40,7 @@ $result = $conn->query($sql);
                          <th scope='col'>Nome</th>
                          <th scope='col'>Setor</th>
                          <th scope='col'>Status</th>
+                         <th scope='col'>Ações</th>
                      </tr>";
                         while ($row = $result->fetch_assoc()) {
 
@@ -53,6 +54,10 @@ $result = $conn->query($sql);
                              <td>" . $row['nome'] . "<br>" . $row['email'] . "</td>
                              <td>" . $row['nome_set'] . "</td>
                              <td>" . $row['status'] . "</td>
+                             <td>
+                                 <a href='editar_usuario.php?id=" . $row['id_usuario'] . "'>Editar</a>
+                                 <a href='excluir_usuario.php?id=" . $row['id_usuario'] . "'>Excluir</a>
+                             </td>
                          </tr>";
                         }
                     } else {
