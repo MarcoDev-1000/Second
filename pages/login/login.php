@@ -1,0 +1,67 @@
+<?php
+session_start();
+require_once __DIR__ . "/../../script/conexao.php";
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $email = $_POST['email'];
+    $senha = $_POST['senha'];
+
+    $sql = "SELECT id_usuario, senha, adm_permissao FROM usuarios WHERE email = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($row = $result->fetch_assoc()) {
+        if (password_verify($senha, $row['senha'])) {
+            if ((int)$row['adm_permissao'] === 1) {
+                $_SESSION['id_usuario'] = $row['id_usuario'];
+                $_SESSION['adm_permissao'] = $row['adm_permissao'];
+                header("Location: ../adm/index.php");
+                exit;
+            } else {
+                $_SESSION['id_usuario'] = $row['id_usuario'];
+                $_SESSION['adm_permissao'] = $row['adm_permissao'];
+                header("Location: ../user/index.php");
+            }
+        } else {
+            $erroSenha = "Sua senha está incorreta";
+        }
+    } else {
+        $erroUsuario = "O usuário não foi encontrado";
+    }
+}
+
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Firjan</title>
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleForm.css">
+    <?php include("../../includes/website_icon.php") ?>
+</head>
+
+<body>
+    <section>
+        <img src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
+        <form action="" method="post">
+            <h2>Login do usuário</h2>
+            <br>
+            <input type="text" name="email" placeholder="Email" required>
+            <?php if (isset($erroUsuario)) echo "<p class='info'><strong>$erroUsuario</strong></p>" ?>
+            <br>
+            <input type="password" name="senha" placeholder="Senha" minlength="8" required>
+            <?php if (isset($erroSenha)) echo "<p class='info'><strong>$erroSenha</strong></p>" ?>
+            <br>
+            <p>Esqueceu sua senha?<a href="red_senha.php">redefini-la</a></p>
+            <br>
+            <br>
+            <button type="submit">Entrar</button>
+        </form>
+    </section>
+</body>
+
+</html>

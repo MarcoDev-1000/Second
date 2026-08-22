@@ -1,0 +1,42 @@
+CREATE DATABASE IF NOT EXISTS syscontroledesalas;
+USE syscontroledesalas;
+
+CREATE TABLE IF NOT EXISTS setores (
+   id_setor int AUTO_INCREMENT PRIMARY KEY,
+   nome_set varchar(50) NOT NULL,
+   status_set tinyint(1) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS usuarios (
+   id_usuario  int AUTO_INCREMENT PRIMARY KEY,
+   nome varchar(100) NOT NULL,
+   setor INT NOT NULL,
+   email varchar(100) NOT NULL UNIQUE,
+   tel char(11),
+   data_nasc date,
+   adm_permissao tinyint(1) NOT NULL,
+   senha varchar(255) NOT NULL,
+   status INT NOT NULL,
+   FOREIGN KEY (setor) REFERENCES setores(id_setor)
+ );
+
+CREATE TABLE IF NOT EXISTS salas (
+   id_sala INT AUTO_INCREMENT PRIMARY KEY,
+   nome_sala VARCHAR(50) NOT NULL,
+   numero INT NOT NULL,
+   capacidade INT NOT NULL,
+   descricao varchar(255)
+);
+
+CREATE TABLE IF NOT EXISTS recuperacao_senha (
+    id_recuperacao INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    codigo_hash VARCHAR(255) NOT NULL,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expira_em DATETIME NOT NULL,
+    utilizado BOOLEAN NOT NULL DEFAULT FALSE,
+
+    FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario)
+        ON DELETE CASCADE
+);

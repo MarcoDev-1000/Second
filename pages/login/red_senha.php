@@ -1,0 +1,64 @@
+<?php
+
+session_start();
+require_once __DIR__ . "/../../script/conexao.php";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = trim($_POST['email'] ?? '');
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erroEmail = "Email inválido!";
+    } else {
+        $sql = "SELECT id_usuario, nome, email
+         FROM usuarios
+         WHERE email = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($row = $result->fetch_assoc()) {
+            $_SESSION['id_usuario'] = $row['id_usuario'];
+            $_SESSION['nome'] = $row['nome'];
+            $_SESSION['email'] = $row['email'];
+            header("Location: dig_codigo.php");
+        } else {
+            $erroEmail = "Email não encontrado";
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir senha - Firjan</title>
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleForm.css">
+    <?php include("../../includes/website_icon.php") ?>
+</head>
+
+<body>
+    <section>
+        <img src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
+        <form action="" method="post">
+            <h2>Redefinir senha</h2>
+            <br>
+            <small>Digite o seu email cadastrado para receber um código</small>
+            <br>
+            <input type="text" name="email" placeholder="seuemail@gmail.com" required>
+            <?php if (isset($erroEmail)) echo "<p class='info'><strong>$erroEmail</strong></p>" ?>
+            <br>
+            <br>
+            <div class="box_button">
+                <a class="button negativo" href="login.php">Voltar</a>
+                <button type="submit">Enviar código</button>
+            </div>
+        </form>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+
+# Dependências do Composer
+/vendor/
+
+# Arquivos temporários do PHP
+*.log
+
+# Configurações do VS Code
+.vscode/
+
+# Arquivos temporários do Windows
+Thumbs.db
+Desktop.ini

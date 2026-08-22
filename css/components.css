@@ -1,0 +1,48 @@
+input,
+select,
+textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #000000;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.logo {
+    width: 80px;
+}
+
+.msg_erro {
+    color: #a42020;
+}
+
+.msg_ok {
+    color: #20a420;
+}
+
+button,
+.button {
+    text-decoration-line: none;
+    background-color: white;
+    text-align: center;
+    border: none;
+    color: inherit;
+    font-size: 14px;
+    padding: 10px;
+    width: 100px;
+}
+
+.verde {
+    color: #20a420;
+    background-color: #A2FF96;
+}
+
+.vermelho {
+    color: #a42020;
+    background-color: #FF9696;
+}
+
+.box_button {
+    display: flex;
+    flex-direction: row;
+}

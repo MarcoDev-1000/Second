@@ -1,0 +1,71 @@
+<?php
+
+$nome = $_SESSION["nome"];
+$email = $_SESSION["email"];
+
+$codigo = random_int(100000, 999999);
+$codigo_hash = password_hash($codigo, PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO recuperacao_senha(id_usuario, codigo_hash, expira_em)
+                        VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 10 MINUTE))";
+$stmt = $conn->prepare($sql);
+
+$stmt->bind_param(
+    "is",
+    $_SESSION['id_usuario'],
+    $codigo_hash
+);
+
+$stmt->execute();
+
+require '../../vendor/autoload.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+$mail = new PHPMailer(true);
+
+try {
+
+    // Configuração do servidor SMTP
+    $mail->isSMTP();
+    $mail->Host       = 'smtp.gmail.com';
+    $mail->SMTPAuth   = true;
+    $mail->Username   = 'jvdasilvagomes970@gmail.com';
+    $mail->Password   = 'giog ffyu roxl amyl';
+    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mail->Port       = 587;
+
+    // Remetente
+    $mail->setFrom(
+        'jvdasilvagomes970@gmail.com',
+        'Sistema de Agendamento'
+    );
+
+    // Destinatário
+    $mail->addAddress(
+        $email
+    );
+
+    // Conteúdo
+    $mail->isHTML(true);
+
+    $mail->Subject = 'Teste do sistema';
+
+    $mail->Body = "
+        <h2>Recuperação de senha</h2>
+
+        <p>Olá, {$nome}!</p>
+
+        <p>Seu código de recuperação é:</p>
+
+        <h1>{$codigo}</h1>
+
+        <p>Esse código é válido por 10 minutos.</p>
+    ";
+
+    $mail->send();
+} catch (Exception $e) {
+
+    echo 'Erro ao enviar e-mail: ' . $mail->ErrorInfo;
+}

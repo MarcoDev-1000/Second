@@ -1,0 +1,82 @@
+<?php
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION["id_usuario"])) {
+    header("Location: ../login/login.php");
+    exit;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Firjan</title>
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <?php include("../../includes/website_icon.php") ?>
+</head>
+
+<body>
+    <?php include("../../includes/header.php") ?>
+    <?php include("../../includes/nav_user.php") ?>
+    <main>
+        <h2>Bem vindo, João!</h2>
+        <section class="agendas">
+            <div class="agenda">
+                <h4>Aula de História</h4>
+                <small>Laboratório - 101</small>
+                <div class="data">
+                    <i class="fa-regular fa-calendar"></i>
+                    21/07/2026, às 17:00
+                </div>
+                <span class="status verde">Agendado</span>
+            </div>
+            <div class="agenda">
+                <h4>Aula de História</h4>
+                <small>Laboratório - 101</small>
+                <div class="data">
+                    <i class="fa-regular fa-calendar"></i>
+                    21/07/2026, às 17:00
+                </div>
+                <span class="status verde">Agendado</span>
+            </div>
+            <div class="agenda">
+                <h4>Aula de História</h4>
+                <small>Laboratório - 101</small>
+                <div class="data">
+                    <i class="fa-regular fa-calendar"></i>
+                    21/07/2026, às 17:00
+                </div>
+                <span class="status vermelho">Cancelado</span>
+            </div>
+            <div class="agenda">
+                <h4>Aula de História</h4>
+                <small>Laboratório - 101</small>
+                <div class="data">
+                    <i class="fa-regular fa-calendar"></i>
+                    21/07/2026, às 17:00
+                </div>
+                <span class="status verde">Agendado</span>
+            </div>
+        </section>
+        <section class="conteudo">
+            <div class="salas">
+                <div class="titulo">Salas deste andar</div>
+                <div class="galeria">
+                    <img src="../../img/img1.jpg">
+                    <img src="../../img/img2.jpg">
+                    <img src="../../img/img4.jpg">
+                    <img src="../../img/img5.jpg">
+                    <img src="../../img/img6.jpg">
+                    <img src="../../img/img3.jpg">
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
