@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . "/conexao.php";
+
 $nome = $_SESSION["nome"];
 $email = $_SESSION["email"];
 
