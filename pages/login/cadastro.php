@@ -7,6 +7,7 @@ $sucesso = "";
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $nome = trim($_POST['nome'] ?? '');
+    $setor = $_POST['setor'] ?? '';
     $email = trim($_POST['email'] ?? '');
     $senha = $_POST['senha'] ?? '';
     $confirmarSenha = $_POST['confirmar_senha'] ?? '';
@@ -32,10 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $erro = "Este e-mail já está cadastrado.";
         } else {
             $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+            $conf_senhaHash = password_hash($confirmarSenha, PASSWORD_DEFAULT);
 
-            $sql = "INSERT INTO usuarios (nome, email, senha, adm_permissao) VALUES (?, ?, ?, 0)";
+            $sql = "INSERT INTO usuarios (nome, setor, email, senha, confirmarsenha, adm_permissao, status) VALUES (?, ?, ?, ?, ?, 0, 1)";
             $stmt = $conn->prepare($sql);
-            $stmt->bind_param("sss", $nome, $email, $senhaHash);
+            $stmt->bind_param("sssss", $nome, $setor, $email, $senhaHash, $conf_senhaHash);
 
             if ($stmt->execute()) {
                 $_SESSION['id_usuario'] = $stmt->insert_id;
@@ -72,6 +74,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="text" name="nome" placeholder="Nome completo" required>
             <br>
 
+            <input list="sel_set" name="setor" placeholder="Selecione o setor" required>
+            <datalist id="sel_set">
+                <?php
+                $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
+                $result_set = $conn->query($sql_set);
+                while ($row = $result_set->fetch_assoc()) {
+                    echo "<option value='{$row['id_setor']}'>{$row['nome_set']}</option>";
+                }
+                ?>
+            </datalist>
+            <br>
+
             <input type="email" name="email" placeholder="Email" required>
             <br>
 
@@ -81,10 +95,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="password" name="confirmar_senha" placeholder="Confirmar senha" minlength="8" required>
             <br>
 
-            <input type="tel" name="tel" placeholder="Telefone" required>
+            <input type="tel" name="tel" placeholder="Telefone">
             <br>
 
-            <input type="text" name="data_nasc" placeholder="Data de nascimento" required>
+            <input type="text" name="data_nasc" placeholder="Data de nascimento">
             <br>
 
             <?php if (!empty($erro)) echo "<p class='msg_erro'><strong>$erro</strong></p>"; ?>
