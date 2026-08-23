@@ -2,16 +2,34 @@
 
 require_once __DIR__ . "/../../script/conexao.php";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+// If ?id= is provided, load user to edit
+$editMode = false;
+$editUser = null;
+if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+    $id = (int) $_GET['id'];
+    $prep = $conn->prepare("SELECT * FROM usuarios WHERE id_usuario = ? LIMIT 1");
+    if ($prep) {
+        $prep->bind_param('i', $id);
+        $prep->execute();
+        $res = $prep->get_result();
+        if ($res && $res->num_rows > 0) {
+            $editUser = $res->fetch_assoc();
+            $editMode = true;
+        }
+        $prep->close();
+    }
+}
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $id_usuario = isset($_POST['id_usuario']) ? (int) $_POST['id_usuario'] : 0;
     $nome = trim($_POST["nome"]);
     $email = trim($_POST["email"]);
-    $setor = $_POST["setor"];
-    $adm = $_POST["adm"];
-    $senha = trim($_POST["senha"]);
-    $status = $_POST["status"];
+    $setor = isset($_POST["setor"]) ? (int) $_POST["setor"] : 0;
+    $adm = isset($_POST["adm"]) ? (int) $_POST["adm"] : 0;
+    $senha = isset($_POST["senha"]) ? trim($_POST["senha"]) : '';
+    $status = isset($_POST["status"]) ? (int) $_POST["status"] : 1;
 
-    if (empty($nome) || empty($email) || empty($senha)) {
+    if (empty($nome) || empty($email) || ($id_usuario === 0 && empty($senha))) {
         die("Campos obrigatórios não preenchidos.");
     }
 
@@ -19,20 +37,39 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         die("Email inválido.");
     }
 
-    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-
-    $sql = "INSERT INTO usuarios (nome, email, setor, adm_permissao, senha, status) VALUES (?, ?, ?, ?, ?, ?)";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ssiisi", $nome, $email, $setor, $adm, $senhaHash, $status);
-
-    if ($stmt->execute()) {
-        echo "Cadastro realizado com sucesso";
+    if ($id_usuario > 0) {
+        // Update existing user. Password is optional — only update if provided.
+        if ($senha !== '') {
+            $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+            $sql = "UPDATE usuarios SET nome = ?, email = ?, setor = ?, adm_permissao = ?, senha = ?, status = ? WHERE id_usuario = ?";
+            $stmt = $conn->prepare($sql);
+            if ($stmt) {
+                $stmt->bind_param("ssiisii", $nome, $email, $setor, $adm, $senhaHash, $status, $id_usuario);
+            }
+        } else {
+            $sql = "UPDATE usuarios SET nome = ?, email = ?, setor = ?, adm_permissao = ?, status = ? WHERE id_usuario = ?";
+            $stmt = $conn->prepare($sql);
+            if ($stmt) {
+                $stmt->bind_param("ssiiii", $nome, $email, $setor, $adm, $status, $id_usuario);
+            }
+        }
     } else {
-        echo "Erro ao cadastrar";
+        // Create new user
+        $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO usuarios (nome, email, setor, adm_permissao, senha, status) VALUES (?, ?, ?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        if ($stmt) {
+            $stmt->bind_param("ssiisi", $nome, $email, $setor, $adm, $senhaHash, $status);
+        }
     }
 
-    $stmt->close();
-    $conn->close();
+    if (isset($stmt) && $stmt && $stmt->execute()) {
+        header('Location: cad_usuario.php?status=success');
+        exit;
+    } else {
+        header('Location: cad_usuario.php?status=error');
+        exit;
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -65,9 +102,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <form action="" method="POST">
                 <label>Nome completo:</label>
                 <input type="text" name="nome" pattern="[A-Za-zÀ-ÿ\s]+"
-                    title="O seu nome não deve conter números e caracteres especiais" required>
+                    title="O seu nome não deve conter números e caracteres especiais" required
+                    value="<?php echo $editMode ? htmlspecialchars($editUser['nome'], ENT_QUOTES) : ''; ?>">
                 <label>Setor:</label>
-                <input list="sel_set" name="setor" placeholder="Selecione o setor" required>
+                <input list="sel_set" name="setor" placeholder="Selecione o setor" required
+                    value="<?php echo $editMode ? htmlspecialchars($editUser['setor'], ENT_QUOTES) : ''; ?>">
                 <datalist id="sel_set">
                     <?php
                     $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
@@ -78,19 +117,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     ?>
                 </datalist>
                 <label>Email:</label>
-                <input type="email" name="email" required>
+                <input type="email" name="email" required value="<?php echo $editMode ? htmlspecialchars($editUser['email'], ENT_QUOTES) : ''; ?>">
                 <label>Admin:</label>
                 <select name="adm">
-                    <option value="1">Sim</option>
-                    <option value="0">Não</option>
+                    <option value="1" <?php echo ($editMode && (int)$editUser['adm_permissao'] === 1) ? 'selected' : ''; ?>>Sim</option>
+                    <option value="0" <?php echo ($editMode && (int)$editUser['adm_permissao'] === 0) ? 'selected' : ''; ?>>Não</option>
                 </select>
                 <label>Senha:</label>
                 <input type="password" name="senha" minlength="8" pattern=".*[A-Za-z].*"
-                    title="A senha deve conter pelo menos uma letra" required>
-                <input type="hidden" name="status" value="1">
+                    title="A senha deve conter pelo menos uma letra" <?php if (!$editMode) echo 'required'; ?>>
+                <input type="hidden" name="status" value="<?php echo $editMode ? htmlspecialchars($editUser['status'], ENT_QUOTES) : '1'; ?>">
+                <?php if ($editMode): ?>
+                    <input type="hidden" name="id_usuario" value="<?php echo (int)$editUser['id_usuario']; ?>">
+                <?php endif; ?>
                 <div class="box_button">
                     <a class="button vermelho" href="index.php">Voltar</a>
-                    <button type="submit" class="verde">Cadastrar</button>
+                    <button type="submit" class="verde"><?php echo $editMode ? 'Salvar' : 'Cadastrar'; ?></button>
                 </div>
             </form>
         </section>
