@@ -14,13 +14,27 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     if (empty($cod)) {
         $msgErro = "Escreva o código enviado ao seu email";
     } else {
-        $sql = "SELECT codigo_hash FROM recuperacao_senha WHERE id_usuario = ?";
+        $sql = "SELECT *
+                FROM recuperacao_senha
+                WHERE id_usuario = ?
+                AND utilizado = 0
+                AND expira_em > NOW()
+                ORDER BY id_recuperacao DESC
+                LIMIT 1;";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("i", $_SESSION['id_usuario']);
         $result = $stmt->execute();
         $row = $result->fetch_assoc();
 
         if (password_verify($cod, $row['codigo_hash'])) {
+            $sql_ed = "UPDATE recuperacao_senha
+                         SET utilizados = 1
+                         WHERE id_usuario = ?";
+            $stmt_ed = $conn->prepare($sql_ed);
+            $stmt_ed->bind_param("i", $_SESSION['id_usuario']);
+            $stmt_ed->execute();
+
+            header("Location: nova_senha.php");
         }
     }
 }
