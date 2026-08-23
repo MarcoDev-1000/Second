@@ -33,11 +33,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $erro = "Este e-mail já está cadastrado.";
         } else {
             $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-            $conf_senhaHash = password_hash($confirmarSenha, PASSWORD_DEFAULT);
 
-            $sql = "INSERT INTO usuarios (nome, setor, email, senha, confirmarsenha, adm_permissao, status) VALUES (?, ?, ?, ?, ?, 0, 1)";
+            $sql = "INSERT INTO usuarios (nome, setor, email, senha, adm_permissao, status) VALUES (?, ?, ?, ?, 0, 1)";
             $stmt = $conn->prepare($sql);
-            $stmt->bind_param("sssss", $nome, $setor, $email, $senhaHash, $conf_senhaHash);
+            $stmt->bind_param("sssss", $nome, $setor, $email, $senhaHash);
 
             if ($stmt->execute()) {
                 $_SESSION['id_usuario'] = $stmt->insert_id;
