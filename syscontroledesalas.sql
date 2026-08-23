@@ -40,3 +40,19 @@ CREATE TABLE IF NOT EXISTS recuperacao_senha (
         REFERENCES usuarios(id_usuario)
         ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS agenda (
+    id_agenda INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    id_sala INT NOT NULL,
+    descricao varchar(255),
+    data_ini datetime not null DEFAULT CURRENT_TIMESTAMP,
+    data_fim datetime not null DEFAULT CURRENT_TIMESTAMP,
+    utilizado BOOLEAN NOT NULL DEFAULT FALSE,
+    FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario)
+        ON DELETE CASCADE,
+	FOREIGN KEY (id_sala)
+        REFERENCES salas(id_sala)
+        ON DELETE CASCADE
+);
