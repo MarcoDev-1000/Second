@@ -55,8 +55,8 @@ $result = $conn->query($sql);
                              <td>" . $row['nome_set'] . "</td>
                              <td>" . $row['status'] . "</td>
                              <td>
-                                 <a href='editar_usuario.php?id=" . $row['id_usuario'] . "'>Editar</a>
-                                 <a href='excluir_usuario.php?id=" . $row['id_usuario'] . "'>Excluir</a>
+                                    <a class='button' href='cad_usuario.php?id=" . $row['id_usuario'] . "'>Editar</a>
+                                    <a class='button' href='excluir.usuario.php?id=" . $row['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\">Excluir</a>
                              </td>
                          </tr>";
                         }
