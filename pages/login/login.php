@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_SESSION['id_usuario'] = $row['id_usuario'];
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
                 header("Location: ../user/index.php");
+                exit;
             }
         } else {
             $erroSenha = "Sua senha está incorreta";
