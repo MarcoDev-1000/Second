@@ -48,7 +48,6 @@ CREATE TABLE IF NOT EXISTS agenda (
     descricao varchar(255),
     data_ini datetime not null DEFAULT CURRENT_TIMESTAMP,
     data_fim datetime not null DEFAULT CURRENT_TIMESTAMP,
-    utilizado BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (id_usuario)
         REFERENCES usuarios(id_usuario)
         ON DELETE CASCADE,
