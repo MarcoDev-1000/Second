@@ -21,7 +21,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['id_usuario'] = $row['id_usuario'];
             $_SESSION['nome'] = $row['nome'];
             $_SESSION['email'] = $row['email'];
-            header("Location: dig_codigo.php");
+
+            require_once __DIR__ . "/../../script/envio_codigo.php";
+
+            header("Location: validar_codigo.php");
+            exit;
         } else {
             $erroEmail = "Email não encontrado";
         }
