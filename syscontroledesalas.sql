@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
    data_nasc date,
    adm_permissao tinyint(1) NOT NULL,
    senha varchar(255) NOT NULL,
+   confirmasenha varchar(255) NOT NULL,
    status INT NOT NULL,
    FOREIGN KEY (setor) REFERENCES setores(id_setor)
  );
