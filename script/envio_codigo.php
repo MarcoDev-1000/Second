@@ -40,7 +40,7 @@ try {
 
     // Remetente
     $mail->setFrom(
-        'jvdasilvagomes970@gmail.com',
+        'secondfirjan@gmail.com',
         'Sistema de Agendamento'
     );
 
