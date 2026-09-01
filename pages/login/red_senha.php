@@ -1,6 +1,14 @@
 <?php
 
-session_start();
+if (!isset($_SESSION["id_usuario"])) {
+    header("Location: ../login.php");
+    exit;
+}
+
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once __DIR__ . "/../../script/conexao.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

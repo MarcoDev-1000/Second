@@ -1,5 +1,10 @@
 <?php
 
+if (!isset($_SESSION["id_usuario"])) {
+    header("Location: ../login.php");
+    exit;
+}
+
 require_once __DIR__ . "/../../script/conexao.php";
 
 if (session_status() == PHP_SESSION_NONE) {
@@ -38,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                 $stmt_ed = $conn->prepare($sql_ed);
                 $stmt_ed->bind_param("i", $row['id_recuperacao']);
                 $stmt_ed->execute();
+                $_SESSION['confirm_rec'] = true;
                 header("Location: nova_senha.php");
                 exit;
             } else {
