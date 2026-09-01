@@ -41,7 +41,7 @@ try {
     // Remetente
     $mail->setFrom(
         'secondfirjan@gmail.com',
-        'Sistema de Agendamento'
+        'Sistema de Agendamento Second Firjan'
     );
 
     // Destinatário
@@ -52,7 +52,7 @@ try {
     // Conteúdo
     $mail->isHTML(true);
 
-    $mail->Subject = 'Teste do sistema';
+    $mail->Subject = 'Recuperação de senha';
 
     $mail->Body = "
         <h2>Recuperação de senha</h2>
