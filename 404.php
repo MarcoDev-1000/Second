@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Página não encontrada</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleForm.css">
+    <link rel="stylesheet" href="/PurpleChairsenai/css/union.css">
+    <link rel="stylesheet" href="/PurpleChairsenai/css/styleForm.css">
     <?php include("includes/website_icon.php") ?>
 </head>
 
