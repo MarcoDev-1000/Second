@@ -1,5 +1,9 @@
 <?php
 
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
 if (!isset($_SESSION["id_usuario"])) {
     header("Location: login.php");
     exit;
@@ -7,9 +11,6 @@ if (!isset($_SESSION["id_usuario"])) {
 
 require_once __DIR__ . "/../../script/conexao.php";
 
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
@@ -64,24 +65,33 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Código de segurança - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleForm.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
     <section>
-        <form action="" method="POST">
-            <input type="number"
-                id="cod"
-                name="cod"
-                maxlength="6"
-                inputmode="numeric"
-                placeholder="000000"
-                required>
-            <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
-            <button type="submit">Confirmar</button>
-        </form>
+        <img class="logo" src="/PurpleChairSenai/img/logofirjan.ico" alt="Logo da firjan">
+        <div class="div1">
+            <h2>Digite o código</h2>
+            <br>
+            <p>para ajudar a proteger a sua conta, nós queremos confirmar se é realmente você que está tentando fazer login.</p>
+        </div>
+        <div class="div2">
+            <p>Acabamos de ser enviado um código de verificação para <?php echo $_SESSION['email'] ?></p>
+            <form action="" method="POST">
+                <input type="number"
+                    id="cod"
+                    name="cod"
+                    maxlength="6"
+                    inputmode="numeric"
+                    placeholder="000000"
+                    required>
+                <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?><br>
+                <button type="submit">Confirmar</button>
+            </form>
+        </div>
     </section>
 </body>
 
