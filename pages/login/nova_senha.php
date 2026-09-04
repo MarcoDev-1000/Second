@@ -1,12 +1,13 @@
 <?php
 
+if (session_start() == PHP_SESSION_NONE) {
+    session_start();
+}
+
 if (!isset($_SESSION['id_usuario']) || !isset($_SESSION['confirm_rec'])) {
     header("Location: login.php");
 }
 
-if (session_start() == PHP_SESSION_NONE) {
-    session_start();
-}
 
 
 ?>
