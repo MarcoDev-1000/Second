@@ -1,14 +1,31 @@
 <?php
 
-if (session_start() == PHP_SESSION_NONE) {
+if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
+
+require_once __DIR__ . "/../../script/conexao.php";
 
 if (!isset($_SESSION['id_usuario']) || !isset($_SESSION['confirm_rec'])) {
     header("Location: login.php");
 }
 
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+    $senha = $_POST['senha'];
 
+    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+
+    $stmt = $conn->prepare("UPDATE usuarios SET senha = ? WHERE id_usuario = ?");
+    $stmt->bind_param("si", $senhaHash, $_SESSION['id_usuario']);
+    if ($stmt->execute()) {
+        unset($_SESSION["id_usuario"]);
+        unset($_SESSION["nome"]);
+        unset($_SESSION["email"]);
+        session_destroy();
+        header("Location: login.php");
+        exit;
+    }
+}
 
 ?>
 
@@ -19,13 +36,19 @@ if (!isset($_SESSION['id_usuario']) || !isset($_SESSION['confirm_rec'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nova senha - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleForm.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
-
+    <section>
+        <form action="" method="POST">
+            <label>Nova senha:</label>
+            <input type="password" name="senha" required>
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
 </body>
 
 </html>
