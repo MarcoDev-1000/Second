@@ -21,12 +21,13 @@ CREATE TABLE IF NOT EXISTS usuarios (
  );
 
 CREATE TABLE IF NOT EXISTS salas (
-   id_sala INT AUTO_INCREMENT PRIMARY KEY,
-   nome_sala VARCHAR(50) NOT NULL,
-   numero INT NOT NULL,
-   capacidade INT NOT NULL,
-   descricao varchar(255)
-);
+   id_sala int AUTO_INCREMENT PRIMARY KEY,
+   nome_sala varchar(50) NOT NULL,
+   numero int NOT NULL,
+   capacidade int NOT NULL,
+   descricao varchar(255) DEFAULT NULL,
+   status_sala tinyint(1) NOT NULL
+ )
 
 CREATE TABLE IF NOT EXISTS recuperacao_senha (
     id_recuperacao INT AUTO_INCREMENT PRIMARY KEY,
