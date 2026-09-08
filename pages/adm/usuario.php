@@ -1,8 +1,44 @@
 <?php
 
+/* 
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION["id_usuario"])) {
+    header("Location: ../login/login.php");
+    exit;
+}
+if ($_SESSION['adm_permissao'] != 1) {
+    header("Location: ../user/index.php");
+    exit;
+    }
+*/
 require_once __DIR__ . "/../../script/conexao.php";
 
-$sql = "SELECT u.id_usuario,
+if ($_SERVER["REQUEST_METHOD"] == "GET") {
+    $pesquisa = $_GET['pesquisa'] ?? '';
+
+    $termo = "%" . $pesquisa . "%";
+
+    $sql_busca = "SELECT u.id_usuario,
+                         u.nome,
+                         s.nome_set,
+                         u.email,
+                         u.status
+                  FROM usuarios u
+                  INNER JOIN setores s
+                      ON u.setor = s.id_setor
+                  WHERE u.nome LIKE ?
+                     OR s.nome_set LIKE ?
+                     OR u.email LIKE ?";
+
+    $stmt = $conn->prepare($sql_busca);
+    $stmt->bind_param("sss", $termo, $termo, $termo);
+    $stmt->execute();
+    $result = $stmt->get_result();
+} else {
+
+    $sql = "SELECT u.id_usuario,
                u.nome,
                s.nome_set,
                u.email,
@@ -11,8 +47,8 @@ $sql = "SELECT u.id_usuario,
         INNER JOIN setores s
         ON u.setor = s.id_setor";
 
-$result = $conn->query($sql);
-
+    $result = $conn->query($sql);
+}
 ?>
 
 <!DOCTYPE html>
@@ -22,8 +58,8 @@ $result = $conn->query($sql);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Usuários - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
@@ -32,6 +68,12 @@ $result = $conn->query($sql);
     <?php include("../../includes/nav_adm.php") ?>
     <main>
         <section>
+            <form action="" method="get">
+                <div class="barra_pesquisa">
+                    <button class="pesquisa" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <input style="border: none;" type="text" name="pesquisa" placeholder="Nome, Email ou Setor">
+                </div>
+            </form>
             <table>
                 <tbody>
                     <?php
@@ -56,7 +98,7 @@ $result = $conn->query($sql);
                              <td>" . $row['status'] . "</td>
                              <td>
                                     <a class='button' href='cad_usuario.php?id=" . $row['id_usuario'] . "'>Editar</a>
-                                    <a class='button' href='excluir.usuario.php?id=" . $row['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\">Excluir</a>
+                                    <a class='button' href='/PurpleChairSenai/script/excluir_usuario.php?id=" . $row['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\">Excluir</a>
                              </td>
                          </tr>";
                         }
