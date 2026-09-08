@@ -46,3 +46,12 @@ button,
     display: flex;
     flex-direction: row;
 }
+
+.barra_pesquisa {
+    background-color: #FFFFFF;
+}
+
+.pesquisa {
+    width: 0;
+    padding: 0;
+}
