@@ -1,0 +1,26 @@
+main {
+    display: flex;
+    justify-content: space-around;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 20%;
+    background-color: #08045c;
+}
+
+h2 {
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.btn_cad {
+    padding: 2px;
+}
+
+.card div {
+    background-color: #FFFFFF;
+    padding: 10px;
+}

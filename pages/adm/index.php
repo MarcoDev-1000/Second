@@ -37,23 +37,8 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
     <title>Home - Firjan</title>
     <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
     <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/pag_usuario.css">
     <?php include("../../includes/website_icon.php") ?>
-    <style>
-        main {
-            display: flex;
-            justify-content: space-around;
-        }
-
-        section {
-            min-width: 20%;
-            background-color: #08045c;
-        }
-
-        h2,
-        p {
-            color: #FFFFFF;
-        }
-    </style>
 </head>
 
 <body>
@@ -62,7 +47,7 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
     <main>
         <section class="card">
             <h2>Criar novo Setor</h2>
-            <a class="button" href="cad_setor.php">+</a>
+            <a class="button btn_cad" href="cad_setor.php">+</a>
 
             <div>
                 <p>Total de setores: <?php echo $total_set['total_setores'] ?></p>
@@ -76,7 +61,7 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
         </section>
         <section class="card">
             <h2>Criar novo usuário</h2>
-            <a class="button" href="cad_usuario.php">+</a>
+            <a class="button btn_cad" href="cad_usuario.php">+</a>
 
             <div>
                 <p>Total de usuários: <?php echo $total_usu['total_usuarios'] ?></p>
@@ -90,7 +75,7 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
         </section>
         <section class="card">
             <h2>Criar nova sala</h2>
-            <a class="button" href="cad_sala.php">+</a>
+            <a class="button btn_cad" href="cad_sala.php">+</a>
 
             <div>
                 <p>Total de salas: <?php echo $total_sala['total_salas'] ?></p>
@@ -104,7 +89,7 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
         </section>
         <section class="card">
             <h2>Criar agenda</h2>
-            <a class="button" href="">+</a>
+            <a class="button btn_cad" href="">+</a>
         </section>
     </main>
     <script src="script.js"></script>
