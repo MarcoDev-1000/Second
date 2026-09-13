@@ -1,4 +1,7 @@
 <?php
+
+require_once __DIR__ . "/../../script/conexao.php";
+
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -6,6 +9,10 @@ if (!isset($_SESSION["id_usuario"])) {
     header("Location: ../login/login.php");
     exit;
 }
+
+$result = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY numero ASC");
+
+
 ?>
 
 <!DOCTYPE html>
@@ -15,8 +22,8 @@ if (!isset($_SESSION["id_usuario"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
@@ -24,7 +31,48 @@ if (!isset($_SESSION["id_usuario"])) {
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <h2>Bem vindo, <?php echo $_SESSION['nome']; ?>!</h2>
+        <h2>Bem vindo, <?php echo $_SESSION['nome'] ?? "Visitante"; ?>!</h2>
+        <button onclick="document.getElementById('modal').showModal()">Abrir modal</button>
+        <dialog id="modal">
+            <h2>Adicionando evento</h2>
+            <form action="/PurpleChairSenai/script/nova_agenda.php" method="post">
+                <label>
+                    título:
+                    <input type="text" name="titulo" required>
+                </label>
+                <label>
+                    Sala:
+                    <input type="text" list="list_sala" name="sala" required>
+                    <datalist id="list_sala">
+                        <?php while ($row = $result->fetch_assoc()) {
+                            echo "<option value='{$row['id_sala']}'>{$row['nome_sala']} - {$row['numero']}</option>";
+                        } ?>
+                    </datalist>
+                </label>
+                <label>
+                    Data Inicial:
+                    <input type="date" name="data_inicio" required>
+                </label>
+                <!--             <label>
+                Horário Inicial:
+                <input type="text" name="hora_inicio" required>
+            </label> -->
+                <label>
+                    Data Final:
+                    <input type="date" name="data_final" required>
+                </label>
+                <!--             <label>
+                Horário Final:
+                <input type="text" name="hora_final" required>
+            </label>
+            <label> -->
+                Descrição:
+                <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
+                </label>
+                <button type="submit">Adicionar</button>
+            </form>
+            <button onclick="document.getElementById('modal').close()">Fechar modal</button>
+        </dialog>
         <section class="agendas">
             <div class="agenda">
                 <h4>Aula de História</h4>
