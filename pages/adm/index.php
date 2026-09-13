@@ -37,7 +37,7 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
     <title>Home - Firjan</title>
     <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
     <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
-    <link rel="stylesheet" href="/PurpleChairSenai/css/pag_usuario.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/pag_indexadm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
