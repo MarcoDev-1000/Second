@@ -57,7 +57,6 @@ button,
 }
 
 dialog {
-    display: flex;
     padding: 20px;
     border: none;
     border-radius: 8px;
