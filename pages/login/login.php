@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = $_POST['email'] ?? '';
     $senha = $_POST['senha'] ?? '';
 
-    $sql = "SELECT id_usuario, senha, adm_permissao FROM usuarios WHERE email = ?";
+    $sql = "SELECT id_usuario, nome, senha, adm_permissao FROM usuarios WHERE email = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("s", $email);
     $stmt->execute();
@@ -16,11 +16,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if (password_verify($senha, $row['senha'])) {
             if ((int)$row['adm_permissao'] === 1) {
                 $_SESSION['id_usuario'] = $row['id_usuario'];
+                $_SESSION['nome'] = $row['nome'];
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
                 header("Location: ../adm/index.php");
                 exit;
             } else {
                 $_SESSION['id_usuario'] = $row['id_usuario'];
+                $_SESSION['nome'] = $row['nome'];
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
                 header("Location: ../user/index.php");
                 exit;
