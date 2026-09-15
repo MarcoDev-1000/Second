@@ -20,13 +20,13 @@ CREATE TABLE IF NOT EXISTS usuarios (
    FOREIGN KEY (setor) REFERENCES setores(id_setor)
  );
 
-CREATE TABLE IF NOT EXISTS salas (
-   id_sala int AUTO_INCREMENT PRIMARY KEY,
-   nome_sala varchar(50) NOT NULL,
-   numero int NOT NULL,
-   capacidade int NOT NULL,
-   descricao varchar(255) DEFAULT NULL,
-   status_sala tinyint(1) NOT NULL
+CREATE TABLE "salas" (
+   "id_sala" int AUTO_INCREMENT PRIMARY KEY,
+   "nome_sala" varchar(50) NOT NULL,
+   "numero" int NOT NULL,
+   "capacidade" int NOT NULL,
+   "descricao" varchar(255) DEFAULT 'Sem descrição',
+   "status_sala" tinyint(1) NOT NULL,
  )
 
 CREATE TABLE IF NOT EXISTS recuperacao_senha (
@@ -43,14 +43,14 @@ CREATE TABLE IF NOT EXISTS recuperacao_senha (
 );
 
 CREATE TABLE "agenda" (
-   "id_agenda" int AUTO_INCREMENT PRIMARY KEY,
+   "id_agenda" int NOT NULL AUTO_INCREMENT PRIMARY KEY,
    "id_usuario" int NOT NULL,
    "id_sala" int NOT NULL,
    "titulo_agenda" varchar(45) NOT NULL,
    "data_ini" datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
    "data_fim" datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-   "descricao" varchar(255),
-   "utilizado" tinyint(1) NOT NULL DEFAULT '0',
+   "descricao" varchar(255) DEFAULT NULL,
+   "status" enum('Agendado','Cancelado','Em andamento','Concluido') NOT NULL DEFAULT 'Agendado',
    FOREIGN KEY ("id_usuario") REFERENCES "usuarios" ("id_usuario") ON DELETE CASCADE,
    FOREIGN KEY ("id_sala") REFERENCES "salas" ("id_sala") ON DELETE CASCADE
  )
