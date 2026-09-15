@@ -7,7 +7,7 @@
         <i class="fa-regular fa-calendar"></i>
         Agendar
     </a>
-    <a href="../../script/logout.php" onclick="return confirm('Deseja excluir este usuário?')">
+    <a href="../../script/logout.php" onclick="return confirm('Você deseja sair?')">
         <i class="fa-solid fa-arrow-right-from-bracket"></i>
         Sair
     </a>
