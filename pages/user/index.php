@@ -10,8 +10,12 @@ if (!isset($_SESSION["id_usuario"])) {
     exit;
 }
 
-$result = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY numero ASC");
-
+$result_salas = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY numero ASC");
+$result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.data_fim, s.nome_sala, s.numero, a.descricao, u.nome, u.email FROM agenda a
+                                INNER JOIN salas s
+                                ON s.id_sala = a.id_sala
+                                INNER JOIN usuarios u
+                                ON u.id_usuario = a.id_usuario");
 
 ?>
 
@@ -31,20 +35,20 @@ $result = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY nu
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <h2>Bem vindo, <?php echo $_SESSION['nome'] ?? "Visitante"; ?>!</h2>
+        <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8') ?? "Visitante"; ?>!</h2>
         <button onclick="document.getElementById('modal').showModal()">Abrir modal</button>
         <dialog id="modal">
             <h2>Adicionando evento</h2>
             <form action="/PurpleChairSenai/script/nova_agenda.php" method="post">
                 <label>
-                    título:
+                    Título:
                     <input type="text" name="titulo" required>
                 </label>
                 <label>
                     Sala:
                     <input type="text" list="list_sala" name="sala" required>
                     <datalist id="list_sala">
-                        <?php while ($row = $result->fetch_assoc()) {
+                        <?php while ($row = $result_salas->fetch_assoc()) {
                             echo "<option value='{$row['id_sala']}'>{$row['nome_sala']} - {$row['numero']}</option>";
                         } ?>
                     </datalist>
@@ -74,15 +78,16 @@ $result = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY nu
             <button onclick="document.getElementById('modal').close()">Fechar modal</button>
         </dialog>
         <section class="agendas">
-            <div class="agenda">
-                <h4>Aula de História</h4>
-                <small>Laboratório - 101</small>
-                <div class="data">
-                    <i class="fa-regular fa-calendar"></i>
-                    21/07/2026, às 17:00
-                </div>
-                <span class="status verde">Agendado</span>
-            </div>
+            <?php while ($row = $result_agendas->fetch_assoc()) {
+                echo "<div class='agenda'>
+                         <h4>" . htmlspecialchars($row['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "</h4>
+                         <small>" . htmlspecialchars($row['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row['numero']) . "</small>
+                         <div class='data'>
+                              <i class='fa-regular fa-calendar'></i> " . htmlspecialchars($row['data_ini'], ENT_QUOTES, 'UTF-8') .
+                    "</div>
+                         <span class='status verde'>" . htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8') . "</span>
+                         </div>";
+            } ?>
             <div class="agenda">
                 <h4>Aula de História</h4>
                 <small>Laboratório - 101</small>
