@@ -4,7 +4,6 @@
 
 h2 {
     margin-bottom: 25px;
-    font-size: 25px;
 }
 
 .agendas {
@@ -89,18 +88,34 @@ h2 {
     object-fit: cover;
 }
 
-dialog {
+.div_header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.div_header button {
+    width: 1rem;
+}
+
+form {
+    display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
     grid-template-areas:
-        "titulo titulo"
+        "titulo sala"
         "data_ini data_fim"
         "descr descr"
     ;
+    gap: 0.7rem;
 }
 
 .titulo {
     grid-area: titulo;
+}
+
+.sala {
+    grid-area: sala;
 }
 
 .data_ini {

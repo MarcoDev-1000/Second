@@ -5,10 +5,10 @@ require_once __DIR__ . "/../../script/conexao.php";
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
-if (!isset($_SESSION["id_usuario"])) {
+/* if (!isset($_SESSION["id_usuario"])) {
     header("Location: ../login/login.php");
     exit;
-}
+} */
 
 $result_salas = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY numero ASC");
 $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.data_fim, s.nome_sala, s.numero, a.descricao, u.nome, u.email FROM agenda a
@@ -38,14 +38,17 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
         <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
         <button onclick="document.getElementById('modal').showModal()">Abrir modal</button>
         <dialog id="modal">
-            <h2>Adicionando evento</h2>
+            <div class="div_header">
+                <h2>Adicionando evento</h2>
+                <button onclick="document.getElementById('modal').close()"> &#88;</button>
+            </div>
             <form action="/PurpleChairSenai/script/nova_agenda.php" method="post">
                 <label class="titulo">
-                    Título:
+                    Título: <br>
                     <input type="text" name="titulo" required>
                 </label>
                 <label class="sala">
-                    Sala:
+                    Sala: <br>
                     <input type="text" list="list_sala" name="sala" required>
                     <datalist id="list_sala">
                         <?php while ($row = $result_salas->fetch_assoc()) {
@@ -54,7 +57,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                     </datalist>
                 </label>
                 <label class="data_ini">
-                    Data Inicial:
+                    Data Inicial: <br>
                     <input type="date" name="data_inicio" required>
                 </label>
                 <!--             <label>
@@ -62,7 +65,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                 <input type="text" name="hora_inicio" required>
             </label> -->
                 <label class="data_fim">
-                    Data Final:
+                    Data Final: <br>
                     <input type="date" name="data_final" required>
                 </label>
                 <!--             <label>
@@ -70,12 +73,11 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                 <input type="text" name="hora_final" required>
             </label> -->
                 <label class="descr">
-                    Descrição:
+                    Descrição: <br>
                     <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
                 </label>
                 <button type="submit">Adicionar</button>
             </form>
-            <button onclick="document.getElementById('modal').close()">Fechar modal</button>
         </dialog>
         <section class="agendas">
             <?php while ($row = $result_agendas->fetch_assoc()) {
