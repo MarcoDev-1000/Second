@@ -35,7 +35,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8') ?? "Visitante"; ?>!</h2>
+        <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
         <button onclick="document.getElementById('modal').showModal()">Abrir modal</button>
         <dialog id="modal">
             <h2>Adicionando evento</h2>
