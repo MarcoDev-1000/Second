@@ -28,29 +28,3 @@ h2 {
     background-color: #FFFFFF;
     padding: 0.7rem;
 }
-
-dialog {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    grid-template-areas:
-        "titulo titulo"
-        "data_ini data_fim"
-        "descr descr"
-    ;
-}
-
-.titulo {
-    grid-area: titulo;
-}
-
-.data_ini {
-    grid-area: data_ini;
-}
-
-.data_fim {
-    grid-area: data_fim;
-}
-
-.descr {
-    grid-area: descr;
-}
