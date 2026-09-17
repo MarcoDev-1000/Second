@@ -40,11 +40,11 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
         <dialog id="modal">
             <h2>Adicionando evento</h2>
             <form action="/PurpleChairSenai/script/nova_agenda.php" method="post">
-                <label>
+                <label class="titulo">
                     Título:
                     <input type="text" name="titulo" required>
                 </label>
-                <label>
+                <label class="sala">
                     Sala:
                     <input type="text" list="list_sala" name="sala" required>
                     <datalist id="list_sala">
@@ -53,7 +53,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                         } ?>
                     </datalist>
                 </label>
-                <label>
+                <label class="data_ini">
                     Data Inicial:
                     <input type="date" name="data_inicio" required>
                 </label>
@@ -61,17 +61,17 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                 Horário Inicial:
                 <input type="text" name="hora_inicio" required>
             </label> -->
-                <label>
+                <label class="data_fim">
                     Data Final:
                     <input type="date" name="data_final" required>
                 </label>
                 <!--             <label>
                 Horário Final:
                 <input type="text" name="hora_final" required>
-            </label>
-            <label> -->
-                Descrição:
-                <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
+            </label> -->
+                <label class="descr">
+                    Descrição:
+                    <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
                 </label>
                 <button type="submit">Adicionar</button>
             </form>

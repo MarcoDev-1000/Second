@@ -50,13 +50,16 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
             <a class="button btn_cad" href="cad_setor.php">+</a>
 
             <div>
-                <p>Total de setores: <?php echo $total_set['total_setores'] ?></p>
+                <p>Total de setores:</p>
+                <span><?php echo $total_set['total_setores'] ?></span>
             </div>
             <div>
-                <p>Setores ativos: <?php echo $total_set_at['total_setores_ativos'] ?> </p>
+                <p>Setores ativos:</p>
+                <span><?php echo $total_set_at['total_setores_ativos'] ?></span>
             </div>
             <div>
-                <p>Setores inativos: <?php echo $total_set_ina['total_setores_inativos'] ?> </p>
+                <p>Setores inativos:</p>
+                <span><?php echo $total_set_ina['total_setores_inativos'] ?></span>
             </div>
         </section>
         <section class="card">
@@ -64,13 +67,16 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
             <a class="button btn_cad" href="cad_usuario.php">+</a>
 
             <div>
-                <p>Total de usuários: <?php echo $total_usu['total_usuarios'] ?></p>
+                <p>Total de usuários:</p>
+                <span><?php echo $total_usu['total_usuarios'] ?></span>
             </div>
             <div>
-                <p>Usuários ativos: <?php echo $total_usu_at['total_usuarios_ativos'] ?></p>
+                <p>Usuários ativos:</p>
+                <span><?php echo $total_usu_at['total_usuarios_ativos'] ?></span>
             </div>
             <div>
-                <p>Usuário inativos: <?php echo $total_usu_ina['total_usuarios_inativos'] ?></p>
+                <p>Usuário inativos:</p>
+                <span><?php echo $total_usu_ina['total_usuarios_inativos'] ?></span>
             </div>
         </section>
         <section class="card">
@@ -78,13 +84,16 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
             <a class="button btn_cad" href="cad_sala.php">+</a>
 
             <div>
-                <p>Total de salas: <?php echo $total_sala['total_salas'] ?></p>
+                <p>Total de salas:</p>
+                <span><?php echo $total_sala['total_salas'] ?></span>
             </div>
             <div>
-                <p>Salas ativas: <?php echo $total_sala_at['total_salas_ativas'] ?></p>
+                <p>Salas ativas:</p>
+                <span><?php echo $total_sala_at['total_salas_ativas'] ?></span>
             </div>
             <div>
-                <p>Salas inativas: <?php echo $total_sala_ina['total_salas_inativas'] ?></p>
+                <p>Salas inativas:</p>
+                <span><?php echo $total_sala_ina['total_salas_inativas'] ?></span>
             </div>
         </section>
         <section class="card">
