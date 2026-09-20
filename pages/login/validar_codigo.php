@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             <p>para ajudar a proteger a sua conta, nós queremos confirmar se é realmente você que está tentando fazer login.</p>
         </div>
         <div class="div2">
-            <p>Acaba de ser enviado um código de verificação para <?php echo $_SESSION['email'] ?></p>
+            <p>Acaba de ser enviado um código de verificação para <?php echo htmlspecialchars($_SESSION['email'], ENT_QUOTES, "UTF-8") ?></p>
             <form action="" method="POST">
                 <input type="number"
                     id="cod"

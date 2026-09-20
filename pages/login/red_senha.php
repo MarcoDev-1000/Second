@@ -43,25 +43,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redefinir senha - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleForm.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
     <section>
-        <img src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
-        <form action="" method="post">
+        <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
+        <div class="div1">
             <h2>Redefinir senha</h2>
             <br>
-            <small>Digite o seu email cadastrado para receber um código</small>
+            <p>Você esqueceu a sua senha? nós vamos ajuda-lo a ter acesso a sua conta novamente</p>
+        </div>
+        <form class="div2" action="" method="post">
+            <p>Digite o seu email cadastrado para receber um código</p>
             <br>
             <input type="text" name="email" placeholder="seuemail@gmail.com" required>
             <?php if (isset($erroEmail)) echo "<p class='info'><strong>$erroEmail</strong></p>" ?>
             <br>
             <br>
             <div class="box_button">
-                <a class="button negativo" href="login.php">Voltar</a>
+                <a class="button" href="login.php">Voltar</a>
                 <button type="submit">Enviar código</button>
             </div>
         </form>
