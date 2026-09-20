@@ -79,6 +79,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                 <button type="submit">Adicionar</button>
             </form>
         </dialog>
+        <br>
         <section class="agendas">
             <?php while ($row = $result_agendas->fetch_assoc()) {
                 echo "<div class='agenda'>

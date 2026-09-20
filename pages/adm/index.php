@@ -101,7 +101,6 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
             <a class="button btn_cad" href="">+</a>
         </section>
     </main>
-    <script src="script.js"></script>
 </body>
 
 </html>
