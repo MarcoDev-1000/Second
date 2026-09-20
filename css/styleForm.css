@@ -53,17 +53,22 @@ legend {
 form button {
     background: #1d1890;
     color: #ffffff;
-    width: 100%;
-    border: none;
     font-weight: bold;
-    padding: 10px;
-    border-radius: 6px;
     transition: 0.3s;
-    box-shadow: 0px 6px 4px 0px #00000030;
 }
 
 form button:hover {
     transform: scale(1.04);
     color: #ffffff;
     background: #1e18908f;
+}
+
+form .button {
+    border: 1px solid #1d1890;
+    transition: 0.3s;
+}
+
+form .button:hover {
+    background-color: #1d1890;
+    color: #ffffff;
 }
