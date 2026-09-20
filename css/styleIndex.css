@@ -106,6 +106,7 @@ form {
         "titulo sala"
         "data_ini data_fim"
         "descr descr"
+        "box_button box_button"
     ;
     gap: 0.7rem;
 }
@@ -128,4 +129,8 @@ form {
 
 .descr {
     grid-area: descr;
+}
+
+.box_button {
+    grid-area: box_button;
 }
