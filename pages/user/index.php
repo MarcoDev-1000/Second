@@ -40,7 +40,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
         <dialog id="modal">
             <div class="div_header">
                 <h2>Adicionando evento</h2>
-                <button onclick="document.getElementById('modal').close()"> &#88;</button>
+                <button onclick="document.getElementById('modal').close()">&#88;</button>
             </div>
             <form action="/PurpleChairSenai/script/nova_agenda.php" method="post">
                 <label class="titulo">
@@ -76,7 +76,10 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                     Descrição: <br>
                     <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
                 </label>
-                <button type="submit">Adicionar</button>
+                <div class="box_button">
+                    <button type="button" class="vermelho" onclick="document.getElementById('modal').close()" href="">Cancelar</button>
+                    <button type="submit" class="verde">Adicionar</button>
+                </div>
             </form>
         </dialog>
         <br>

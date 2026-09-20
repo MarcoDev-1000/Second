@@ -50,8 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
     <section>
-        <img src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
-        <form action="" method="post">
+        <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
+        <form class="div2" action="" method="post">
             <h2>Login do usuário</h2>
             <br>
             <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
