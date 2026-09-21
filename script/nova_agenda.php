@@ -17,19 +17,38 @@ $data_inicio_format = DateTime::createFromFormat('Y-m-d', $data_inicio);
 $data_final_format = DateTime::createFromFormat('Y-m-d', $data_final);
 
 if ($data_inicio_format && $data_inicio_format->format('Y-m-d') !== $data_inicio) {
-    return $erroMsg = "Data Inicial inválida!";
+    $_SESSION['erro'] = "Data Inicial inválida!";
+    header("Location: ../pages/user/index.php");
+    exit;
 }
 
 if ($data_final_format && $data_final_format->format('Y-m-d') !== $data_final) {
-    return $erroMsg = "Data Final inválida!";
+    $_SESSION['erro'] = "Data Final inválida!";
+    header("Location: ../pages/user/index.php");
+    exit;
 }
+
+$stmt_sala = $conn->prepare("SELECT id_sala FROM salas WHERE id_sala = ?");
+$stmt_sala->bind_param('i', $sala);
+$stmt_sala->execute();
+$result = $stmt_sala->get_result();
+if (!$row = $result->fetch_assoc()) {
+    $_SESSION['erro'] = "Sala não encontrada";
+    header("Location: ../pages/user/index.php");
+    exit;
+}
+$result->free();
 
 $sql = "INSERT INTO agenda(id_usuario, id_sala, titulo_agenda, data_ini, data_fim, descricao)
         VALUES (?,?,?,?,?,?)";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("iissss", $id_usuario, $sala, $titulo, $data_inicio, $data_final, $descricao);
 if ($stmt->execute()) {
-    return $success = "Agenda feita com sucesso!";
+    $_SESSION['success'] = "Agenda feita com sucesso!";
+    header("Location: ../pages/user/index.php");
+    exit;
 } else {
-    return $erroMsg = "Não foi possível fazer o agendamento!";
+    $_SESSION['erro'] = "Não foi possível fazer o agendamento!";
+    header("Location: ../pages/user/index.php");
+    exit;
 }

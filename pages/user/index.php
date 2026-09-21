@@ -11,7 +11,7 @@ if (session_status() == PHP_SESSION_NONE) {
 } */
 
 $result_salas = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY numero ASC");
-$result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.data_fim, s.nome_sala, s.numero, a.descricao, u.nome, u.email FROM agenda a
+$result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
@@ -36,11 +36,11 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
     <?php include("../../includes/nav_user.php") ?>
     <main>
         <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
-        <button onclick="document.getElementById('modal').showModal()">Abrir modal</button>
-        <dialog id="modal">
+        <button onclick="document.getElementById('modal_add_event').showModal()">Abrir modal</button>
+        <dialog id="modal_add_event">
             <div class="div_header">
                 <h2>Adicionando evento</h2>
-                <button onclick="document.getElementById('modal').close()">&#88;</button>
+                <button onclick="document.getElementById('modal_add_event').close()">&#88;</button>
             </div>
             <form action="/PurpleChairSenai/script/nova_agenda.php" method="post">
                 <label class="titulo">
@@ -76,18 +76,54 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                     Descrição: <br>
                     <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
                 </label>
+                <strong class="msg_erro"><?php echo $_SESSION['erro'] ?? '' ?></strong>
+                <strong class="msg_ok"><?php echo $_SESSION['success'] ?? '' ?></strong>
                 <div class="box_button">
-                    <button type="button" class="vermelho" onclick="document.getElementById('modal').close()" href="">Cancelar</button>
+                    <button type="button" class="vermelho" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
                     <button type="submit" class="verde">Adicionar</button>
                 </div>
             </form>
         </dialog>
+        <dialog id="modal_list_event">
+            <div class="div_header">
+                <h2>Informações do agendamento</h2>
+                <button type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
+            </div>
+            <div class="info_agendamento">
+                <h4>Título</h4>
+                <p id="info_titulo"></p>
+                <h4>Status</h4>
+                <p id="info_status"></p>
+                <h4>Data de início</h4>
+                <p id="info_data_ini"></p>
+                <h4>Data do término</h4>
+                <p id="info_data_fim"></p>
+                <h4>Sala</h4>
+                <p id="info_sala"></p>
+                <h4>Descrição</h4>
+                <p id="info_descricao"></p>
+                <hr>
+                <h4>Agendamento do Usuário</h4>
+                <p id="info_usuario"></p>
+                <small id="info_email"></small>
+            </div>
+        </dialog>
         <br>
         <section class="agendas">
             <?php while ($row = $result_agendas->fetch_assoc()) {
-                echo "<div class='agenda'>
+                echo "<div
+                           class='agenda'
+                           data-status='" . htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8') . "'
+                           data-titulo='" . htmlspecialchars($row['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                           data-data-fim='" . htmlspecialchars($row['data_fim'], ENT_QUOTES, 'UTF-8') . "'
+                           data-sala='" . htmlspecialchars($row['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row['numero'], ENT_QUOTES, 'UTF-8') . "'
+                           data-data-ini='" . htmlspecialchars($row['data_ini'], ENT_QUOTES, 'UTF-8') . "'
+                           data-usuario='" . htmlspecialchars($row['nome'], ENT_QUOTES, 'UTF-8') . "'
+                           data-descricao='" . htmlspecialchars($row['descricao'], ENT_QUOTES, 'UTF-8') . "'
+                           data-email='" . htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8') . "'
+                        >
                          <h4>" . htmlspecialchars($row['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "</h4>
-                         <small>" . htmlspecialchars($row['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row['numero']) . "</small>
+                         <small>" . htmlspecialchars($row['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row['numero'], ENT_QUOTES, "UTF-8") . "</small>
                          <div class='data'>
                               <i class='fa-regular fa-calendar'></i> " . htmlspecialchars($row['data_ini'], ENT_QUOTES, 'UTF-8') .
                     "</div>
@@ -136,6 +172,22 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
             </div>
         </section>
     </main>
+    <script>
+        const agendas = document.querySelectorAll(".agenda");
+        agendas.forEach(function(agenda) {
+            agenda.addEventListener("click", function() {
+                document.getElementById("info_titulo").textContent = agenda.dataset.titulo;
+                document.getElementById("info_status").textContent = agenda.dataset.status;
+                document.getElementById("info_data_ini").textContent = agenda.dataset.dataIni;
+                document.getElementById("info_data_fim").textContent = agenda.dataset.dataFim;
+                document.getElementById("info_sala").textContent = agenda.dataset.sala;
+                document.getElementById("info_descricao").textContent = agenda.dataset.descricao;
+                document.getElementById("info_usuario").textContent = agenda.dataset.usuario;
+                document.getElementById("info_email").textContent = agenda.dataset.email;
+                document.getElementById("modal_list_event").showModal();
+            })
+        });
+    </script>
 </body>
 
 </html>
