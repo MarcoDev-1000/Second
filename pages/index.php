@@ -29,7 +29,7 @@
     <main>
         <section class="hero">
             <div class="hero-content">
-                <span>ORGANIZAÇÃO • PRATICIDADE • CONTROLE</span>
+                <span>ORGANIZAÇÃO, PRATICIDADE E CONTROLE</span>
                 <h2>
                     Seu espaço,
                     <strong>no momento certo.</strong>
@@ -115,6 +115,33 @@
                 Iago, Marco Aurélio, Thally e Raphael como parte do
                 Projeto Integrador do SENAI.
             </p>
+            <div class="nossa_equipe">
+                <div class="pessoa">
+                    <img class="foto_equipe" src="" alt="Foto do João vitor">
+                    <p>João Vitor</p>
+                    <small>Função 1</small>
+                </div>
+                <div>
+                    <img class="foto_equipe" src="" alt="Foto do Iago">
+                    <p>Iago</p>
+                    <small>Função 2</small>
+                </div>
+                <div>
+                    <img class="foto_equipe" src="" alt="Foto do Marco Aurélio">
+                    <p>Marco Aurélio</p>
+                    <small>Função 3</small>
+                </div>
+                <div>
+                    <img class="foto_equipe" src="" alt="Foto do Thally">
+                    <p>Thally</p>
+                    <small>Função 4</small>
+                </div>
+                <div>
+                    <img class="foto_equipe" src="" alt="Foto do Raphael">
+                    <p>Raphael</p>
+                    <small>Função 5</small>
+                </div>
+            </div>
         </section>
         <section id="contato" class="section contact">
             <div class="section-title">
