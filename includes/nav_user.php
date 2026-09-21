@@ -7,7 +7,7 @@
         <i class="fa-regular fa-calendar"></i>
         Agendar
     </a>
-    <a href="../../script/logout.php" onclick="return confirm('Você deseja sair?')">
+    <a href="/PurpleChairSenai/script/logout.php" onclick="return confirm('Você tem certeza que deseja sair?')">
         <i class="fa-solid fa-arrow-right-from-bracket"></i>
         Sair
     </a>
