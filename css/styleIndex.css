@@ -105,6 +105,7 @@ form {
     grid-template-areas:
         "titulo sala"
         "data_ini data_fim"
+        "hora_ini hora_fim"
         "descr descr"
         "box_button box_button"
     ;
@@ -126,6 +127,15 @@ form {
 .data_fim {
     grid-area: data_fim;
 }
+
+.hora_ini {
+    grid-area: hora_ini;
+}
+
+.hora_fim {
+    grid-area: hora_fim;
+}
+
 
 .descr {
     grid-area: descr;

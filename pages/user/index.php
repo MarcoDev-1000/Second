@@ -36,7 +36,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
     <?php include("../../includes/nav_user.php") ?>
     <main>
         <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
-        <button onclick="document.getElementById('modal_add_event').showModal()">Abrir modal</button>
+        <button onclick="document.getElementById('modal_add_event').showModal()">Adicionar evento</button>
         <dialog id="modal_add_event">
             <div class="div_header">
                 <h2>Adicionando evento</h2>
@@ -60,18 +60,18 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                     Data Inicial: <br>
                     <input type="date" name="data_inicio" required>
                 </label>
-                <!--             <label>
-                Horário Inicial:
-                <input type="text" name="hora_inicio" required>
-            </label> -->
+                <label class="hora_ini">
+                    Horário Inicial:
+                    <input type="time" name="hora_inicio" required>
+                </label>
                 <label class="data_fim">
                     Data Final: <br>
                     <input type="date" name="data_final" required>
                 </label>
-                <!--             <label>
-                Horário Final:
-                <input type="text" name="hora_final" required>
-            </label> -->
+                <label class="hora_fim">
+                    Horário Final:
+                    <input type="time" name="hora_final" required>
+                </label>
                 <label class="descr">
                     Descrição: <br>
                     <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
@@ -146,7 +146,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                     <i class="fa-regular fa-calendar"></i>
                     21/07/2026, às 17:00
                 </div>
-                <span class="status vermelho">Cancelado</span>
+                <span class="status amarelo">Em andamento</span>
             </div>
             <div class="agenda">
                 <h4>Aula de História</h4>
@@ -155,7 +155,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                     <i class="fa-regular fa-calendar"></i>
                     21/07/2026, às 17:00
                 </div>
-                <span class="status verde">Agendado</span>
+                <span class="status vermelho">Cancelado</span>
             </div>
         </section>
         <section class="conteudo">

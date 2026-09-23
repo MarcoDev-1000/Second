@@ -10,7 +10,9 @@ $id_usuario = intval($_SESSION['id_usuario']);
 $sala = intval($_POST['sala']);
 $titulo = trim($_POST['titulo'] ?? '');
 $data_inicio = $_POST['data_inicio'];
+$hora_inicio = $_POST['hora_inicio'];
 $data_final = $_POST['data_final'];
+$hora_final = $_POST['hora_final'];
 $descricao = $_POST['descricao'] ?? '';
 
 $data_inicio_format = DateTime::createFromFormat('Y-m-d', $data_inicio);
