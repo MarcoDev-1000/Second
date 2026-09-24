@@ -12,6 +12,7 @@ h2 {
 }
 
 .agenda {
+    cursor: pointer;
     background: white;
     width: 220px;
     padding: 15px;
@@ -31,24 +32,6 @@ h2 {
     font-size: 12px;
     border: 1px solid #ccc;
     padding: 6px;
-}
-
-.status {
-    display: block;
-    padding: 2px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.verde {
-    color: #20a420;
-    background-color: #A2FF96;
-}
-
-.vermelho {
-    color: #a42020;
-    background-color: #FF9696;
 }
 
 .conteudo {
@@ -98,6 +81,22 @@ h2 {
     width: 1rem;
 }
 
+.info_agendamento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+        "titulo status"
+        "data_ini data_fim"
+        "hora_ini hora_fim"
+        "sala descr"
+        "linha linha"
+        "usuario usuario"
+        "button button"
+    ;
+    gap: 2rem;
+}
+
 form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -113,32 +112,44 @@ form {
     gap: 0.7rem;
 }
 
-.titulo {
+.info_titulo {
     grid-area: titulo;
 }
 
-.sala {
+.info_status {
+    grid-area: status;
+}
+
+.info_sala {
     grid-area: sala;
 }
 
-.data_ini {
+.info_data_ini {
     grid-area: data_ini;
 }
 
-.data_fim {
+.info_data_fim {
     grid-area: data_fim;
 }
 
-.hora_ini {
+.info_hora_ini {
     grid-area: hora_ini;
 }
 
-.hora_fim {
+.info_hora_fim {
     grid-area: hora_fim;
 }
 
-.descr {
+.info_descr {
     grid-area: descr;
+}
+
+.info_linha {
+    grid-area: linha;
+}
+
+.info_usuario {
+    grid-area: usuario;
 }
 
 .msg_erro,
@@ -148,4 +159,8 @@ form {
 
 .box_button {
     grid-area: box_button;
+}
+
+.info_button {
+    grid-area: button;
 }

@@ -41,6 +41,14 @@ button,
     box-shadow: 0px 6px 4px 0px #00000030;
 }
 
+.status {
+    display: block;
+    padding: 2px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
 .verde {
     color: #20a420;
     background-color: #A2FF96;
