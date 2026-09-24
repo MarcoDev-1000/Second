@@ -107,6 +107,7 @@ form {
         "data_ini data_fim"
         "hora_ini hora_fim"
         "descr descr"
+        "msg msg"
         "box_button box_button"
     ;
     gap: 0.7rem;
@@ -136,9 +137,13 @@ form {
     grid-area: hora_fim;
 }
 
-
 .descr {
     grid-area: descr;
+}
+
+.msg_erro,
+.msg_ok {
+    grid-area: msg;
 }
 
 .box_button {
