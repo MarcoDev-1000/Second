@@ -4,7 +4,7 @@ USE syscontroledesalas;
 CREATE TABLE IF NOT EXISTS setores (
    id_setor int AUTO_INCREMENT PRIMARY KEY,
    nome_set varchar(50) NOT NULL,
-   status_set tinyint(1) NOT NULL
+   status_set tinyint(1) NOT NULL DEFAULT 1
 );
 
 CREATE TABLE IF NOT EXISTS usuarios (
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
    data_nasc date,
    adm_permissao tinyint(1) NOT NULL,
    senha varchar(255) NOT NULL,
-   status tinyint(1) NOT NULL,
+   status tinyint(1) NOT NULL DEFAULT 1,
    FOREIGN KEY (setor) REFERENCES setores(id_setor)
  );
 
@@ -26,7 +26,7 @@ CREATE TABLE salas (
    numero int NOT NULL,
    capacidade int NOT NULL,
    descricao varchar(255) DEFAULT 'Sem descrição',
-   status_sala tinyint(1) NOT NULL
+   status_sala tinyint(1) NOT NULL DEFAULT 1
  );
 
 CREATE TABLE IF NOT EXISTS recuperacao_senha (
@@ -54,3 +54,11 @@ CREATE TABLE agenda (
    FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario) ON DELETE CASCADE,
    FOREIGN KEY (id_sala) REFERENCES salas (id_sala) ON DELETE CASCADE
  );
+
+ CREATE TABLE equipamentos (
+  id_equip INT AUTO_INCREMENT PRIMARY KEY,
+  nome_equip VARCHAR(50) NOT NULL,
+  categ VARCHAR(50) NOT NULL,
+  espec VARCHAR(255) DEFAULT 'Sem especificações',
+  status_equip tinyint(1) NOT NULL DEFAULT 1
+);
