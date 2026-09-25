@@ -1,0 +1,11 @@
+.pesquisa {
+    padding: 10px;
+    width: 2rem;
+    box-shadow: none;
+}
+
+.barra_pesquisa {
+    display: flex;
+    flex-direction: row;
+    border-radius: 10px;
+}

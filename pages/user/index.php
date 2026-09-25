@@ -14,13 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     require_once __DIR__ . "/../../script/nova_agenda.php";
 }
 
-$result_salas = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY numero ASC");
+$result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
 $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
                                 ON u.id_usuario = a.id_usuario
-                                ORDER BY data_ini");
+                                ORDER BY data_ini ASC");
 
 ?>
 
@@ -41,43 +41,43 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
     <?php include("../../includes/nav_user.php") ?>
     <main>
         <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
-        <button onclick="document.getElementById('modal_add_event').showModal()">Adicionar evento</button>
+        <button onclick="document.getElementById('modal_add_event').showModal()">Criar agendamento</button>
         <dialog id="modal_add_event">
             <div class="div_header">
-                <h2>Adicionando evento</h2>
+                <h3>Adicionando evento</h3>
                 <button onclick="document.getElementById('modal_add_event').close()">&#88;</button>
             </div>
             <form action="" method="post">
-                <label class="titulo">
+                <label class="info_titulo">
                     Título: <br>
                     <input type="text" name="titulo" required>
                 </label>
-                <label class="sala">
+                <label class="info_sala">
                     Sala: <br>
                     <input type="text" list="list_sala" name="sala" required>
                     <datalist id="list_sala">
-                        <?php while ($row = $result_salas->fetch_assoc()) {
-                            echo "<option value='{$row['id_sala']}'>{$row['nome_sala']} - {$row['numero']}</option>";
+                        <?php while ($row_sl = $result_salas->fetch_assoc()) {
+                            echo "<option value='{$row_sl['id_sala']}'>{$row_sl['nome_sala']} - {$row_sl['numero']}</option>";
                         } ?>
                     </datalist>
                 </label>
-                <label class="data_ini">
+                <label class="info_data_ini">
                     Data Inicial: <br>
                     <input type="date" name="data_inicio" required>
                 </label>
-                <label class="hora_ini">
+                <label class="info_hora_ini">
                     Horário Inicial:
                     <input type="time" name="hora_inicio" required>
                 </label>
-                <label class="data_fim">
+                <label class="info_data_fim">
                     Data Final: <br>
                     <input type="date" name="data_final" required>
                 </label>
-                <label class="hora_fim">
+                <label class="info_hora_fim">
                     Horário Final:
                     <input type="time" name="hora_final" required>
                 </label>
-                <label class="descr">
+                <label class="info_descr">
                     Descrição: <br>
                     <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
                 </label>
@@ -91,7 +91,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
         </dialog>
         <dialog id="modal_list_event">
             <div class="div_header">
-                <h2>Informações do agendamento</h2>
+                <h3>Informações do agendamento</h3>
                 <button type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
             </div>
             <div class="info_agendamento">
@@ -101,7 +101,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                 </label>
                 <label class="info_status">
                     <h4>Status</h4>
-                    <p id="info_status"></p>
+                    <p class="" id="info_status"></p>
                 </label>
                 <label class="info_data_ini">
                     <h4>Data de início</h4>
@@ -137,85 +137,103 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
             </div>
         </dialog>
         <br>
+        <br>
         <section class="agendas">
-            <?php while ($row = $result_agendas->fetch_assoc()) {
-                $dataIni = new DateTime($row['data_ini']);
-                $dataFim = new DateTime($row['data_fim']);
+            <?php
+            if ($result_agendas->num_rows > 0) {
+                while ($row_ag = $result_agendas->fetch_assoc()) {
+                    $dataIni = new DateTime($row_ag['data_ini']);
+                    $dataFim = new DateTime($row_ag['data_fim']);
 
-                $dataIni_f = $dataIni->format("d/m/Y");
-                $dataFim_f = $dataFim->format("d/m/Y");
-                $horaIni_f = $dataIni->format("H:i");
-                $horaFim_f = $dataFim->format("H:i");
+                    $dataIni_f = $dataIni->format("d/m/Y");
+                    $dataFim_f = $dataFim->format("d/m/Y");
+                    $horaIni_f = $dataIni->format("H:i");
+                    $horaFim_f = $dataFim->format("H:i");
 
-                if ($row['status'] == "Agendado") {
-                    $class_status = "verde";
-                } elseif ($row['status'] == "Em andamento") {
-                    $class_status = "amarelo";
-                } elseif ($row['status'] == "Cancelado") {
-                    $class_status = "vermelho";
-                } else {
-                    $class_status = '';
-                }
+                    if ($row_ag['status'] == "Agendado") {
+                        $class_status = "status verde";
+                    } elseif ($row_ag['status'] == "Em andamento") {
+                        $class_status = "status amarelo";
+                    } elseif ($row_ag['status'] == "Cancelado") {
+                        $class_status = "status vermelho";
+                    } else {
+                        $class_status = '';
+                    }
 
-                echo "<div
+                    echo "<div
                            class='agenda'
-                           data-status='" . htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8') . "'
+                           data-status='" . htmlspecialchars($row_ag['status'], ENT_QUOTES, 'UTF-8') . "'
                            data-class-status='" . $class_status . "'
-                           data-titulo='" . htmlspecialchars($row['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                           data-titulo='" . htmlspecialchars($row_ag['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
                            data-data-fim='" . htmlspecialchars($dataFim_f, ENT_QUOTES, 'UTF-8') . "'
                            data-hora-fim='" . htmlspecialchars($horaFim_f, ENT_QUOTES, 'UTF-8') . "'
-                           data-sala='" . htmlspecialchars($row['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row['numero'], ENT_QUOTES, 'UTF-8') . "'
+                           data-sala='" . htmlspecialchars($row_ag['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row_ag['numero'], ENT_QUOTES, 'UTF-8') . "'
                            data-data-ini='" . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . "'
                            data-hora-ini='" . htmlspecialchars($horaIni_f, ENT_QUOTES, 'UTF-8') . "'
-                           data-usuario='" . htmlspecialchars($row['nome'], ENT_QUOTES, 'UTF-8') . "'
-                           data-descricao='" . htmlspecialchars($row['descricao'], ENT_QUOTES, 'UTF-8') . "'
-                           data-email='" . htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8') . "'
+                           data-usuario='" . htmlspecialchars($row_ag['nome'], ENT_QUOTES, 'UTF-8') . "'
+                           data-descricao='" . htmlspecialchars($row_ag['descricao'], ENT_QUOTES, 'UTF-8') . "'
+                           data-email='" . htmlspecialchars($row_ag['email'], ENT_QUOTES, 'UTF-8') . "'
                         >
-                         <h4>" . htmlspecialchars($row['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "</h4>
-                         <small>" . htmlspecialchars($row['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row['numero'], ENT_QUOTES, "UTF-8") . "</small>
+                         <h4>" . htmlspecialchars($row_ag['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "</h4>
+                         <small>" . htmlspecialchars($row_ag['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($row_ag['numero'], ENT_QUOTES, "UTF-8") . "</small>
                          <div class='data'>
                               <i class='fa-regular fa-calendar'></i> " . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . ", às " . htmlspecialchars($horaIni_f, ENT_QUOTES, "UTF-8") . "</div>
-                         <span class='status " . $class_status . "'>" . htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8') . "</span>
+                         <span class='" . $class_status . "'>" . htmlspecialchars($row_ag['status'], ENT_QUOTES, 'UTF-8') . "</span>
                          </div>";
-            } ?>
-            <div class="agenda">
-                <h4>Aula de História</h4>
-                <small>Laboratório - 101</small>
-                <div class="data">
-                    <i class="fa-regular fa-calendar"></i>
-                    21/07/2026, às 17:00
-                </div>
-                <span class="status">Agendado</span>
-            </div>
-            <div class="agenda">
-                <h4>Aula de História</h4>
-                <small>Laboratório - 101</small>
-                <div class="data">
-                    <i class="fa-regular fa-calendar"></i>
-                    21/07/2026, às 17:00
-                </div>
-                <span class="status">Em andamento</span>
-            </div>
-            <div class="agenda">
-                <h4>Aula de História</h4>
-                <small>Laboratório - 101</small>
-                <div class="data">
-                    <i class="fa-regular fa-calendar"></i>
-                    21/07/2026, às 17:00
-                </div>
-                <span class="status">Cancelado</span>
-            </div>
+                }
+            } else {
+                echo "<p>Nenhum agendamento disponível até o momento...</p>";
+            }
+            ?>
         </section>
         <section class="conteudo">
+            <h3 class="titulo">Salas deste andar</h3>
+            <hr>
             <div class="salas">
-                <div class="titulo">Salas deste andar</div>
-                <div class="galeria">
-                    <img src="../../img/img1.jpg">
-                    <img src="../../img/img2.jpg">
-                    <img src="../../img/img4.jpg">
-                    <img src="../../img/img5.jpg">
-                    <img src="../../img/img6.jpg">
-                    <img src="../../img/img3.jpg">
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                    <?php
+                    if ($result_salas->num_rows > 0) {
+                        while ($row_sl = $result_salas->fetch_assoc()) {
+                            echo "balsbal";
+                        }
+                    } else {
+                        echo "<p>Nenhuma sala foi cadastrada, contate ao seu administrador</p>";
+                    }
+                    ?>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
+                </div>
+                <div class="sala">
+                    <h4>Sala de aula</h4>
+                    <p>105</p>
                 </div>
             </div>
         </section>

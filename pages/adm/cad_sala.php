@@ -8,7 +8,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $num = trim($_POST['num']);
     $cap = $_POST['cap'];
     $descr = trim($_POST['descr'] ?? '');
-    $status = 1;
 
     if ($nome_sala === '') {
         $msgErro_nome = "Escreva o nome da sala";
@@ -17,11 +16,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (!is_numeric($cap)) {
         $msgErro_cap = "Digite apenas números";
     } else {
-        $sql = "INSERT INTO salas(nome_sala, numero, capacidade, descricao, status_sala)
-                VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO salas(nome_sala, numero, capacidade, descricao)
+                VALUES (?, ?, ?, ?)";
 
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param('siisi', $nome_sala, $num, $cap, $descr, $status);
+        $stmt->bind_param('siis', $nome_sala, $num, $cap, $descr);
         if ($stmt->execute()) {
             $msgOk = "Sala cadastrada com sucesso!";
         } else {

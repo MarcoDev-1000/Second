@@ -1,9 +1,15 @@
 main {
     display: flex;
+    flex-direction: column;
+}
+
+.cards_cad {
+    display: flex;
+    flex-direction: row;
     justify-content: space-around;
 }
 
-.card {
+.card_cad {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -11,16 +17,17 @@ main {
     background-color: #08045c;
 }
 
-h2 {
+h3 {
     color: #FFFFFF;
     text-align: center;
 }
 
 .btn_cad {
-    padding: 2px;
+    padding: 10px;
+    width: auto;
 }
 
-.card div {
+.card_cad div {
     display: flex;
     align-items: center;
     justify-content: space-between;

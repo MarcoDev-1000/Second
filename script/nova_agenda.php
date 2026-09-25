@@ -13,7 +13,8 @@ $data_inicio = $_POST['data_inicio'];
 $hora_inicio = $_POST['hora_inicio'];
 $data_final = $_POST['data_final'];
 $hora_final = $_POST['hora_final'];
-$descricao = trim($_POST['descricao'] ?? '');
+$descricao = trim($_POST['descricao'] ?? 'Sem descrição');
+
 
 $data_inicio_format = DateTime::createFromFormat('Y-m-d', $data_inicio);
 $data_final_format = DateTime::createFromFormat('Y-m-d', $data_final);

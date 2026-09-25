@@ -16,6 +16,7 @@ section {
         "div1 div2";
     gap: 0 3rem;
     width: 75%;
+    min-width: 319px;
     background-color: #FFFFFF;
     padding: 3rem 2rem;
     border-radius: 5px;
@@ -38,6 +39,7 @@ form {
     text-align: center;
     flex-direction: column;
     padding: 1.5rem 0;
+    min-width: 255px;
 }
 
 legend {
@@ -71,4 +73,11 @@ form .button {
 form .button:hover {
     background-color: #1d1890;
     color: #ffffff;
+}
+
+@media only screen and (max-width: 671px) {
+    section {
+        display: flex;
+        flex-direction: column;
+    }
 }

@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
     <section>
-        <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
+        <img class="logo" src="/PurpleChairSenai/img/firjansenai.png" alt="Logo da Firjan Senai">
         <form class="div1 div2" action="" method="post">
             <h2>Login do usuário</h2>
             <br>

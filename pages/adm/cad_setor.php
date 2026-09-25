@@ -3,7 +3,6 @@ require_once __DIR__ . "/../../script/conexao.php";
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $nome_set = trim($_POST['nome_set'] ?? '');
-    $status_set = $_POST['status'];
 
     if ($nome_set === '') {
         $msgErro = "Escreva o nome do setor";
@@ -15,18 +14,15 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         if ($res->num_rows > 0) {
             $msgErro = "Esse setor já foi cadastrado";
         } else {
-            $sql = "INSERT INTO setores(nome_set, status_set) VALUES (?, ?)";
+            $sql = "INSERT INTO setores(nome_set) VALUES (?)";
             $stmt = $conn->prepare($sql);
-            $stmt->bind_param("si", $nome_set, $status_set);
+            $stmt->bind_param("s", $nome_set);
 
             if ($stmt->execute()) {
                 $msgOk = "Cadastro realizado com sucesso!";
             } else {
-                echo "Erro!," . $stmt->error;
+               $msgErro = "Não foi possível cadastrar esse setor";
             }
-
-            $stmt->close();
-            $conn->close();
         }
     }
 }
@@ -40,8 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de setores - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
     <?php include("../../includes/website_icon.php") ?>
     <style>
         form {

@@ -1,6 +1,6 @@
 body {
     display: grid;
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 10% 1fr;
     grid-template-rows: 60px 1fr;
     grid-template-areas:
         "header header"
@@ -20,8 +20,9 @@ nav {
     grid-area: nav;
     display: flex;
     flex-direction: column;
-    width: 100px;
-    height: calc(100vh - 60px);
+    width: 100%;
+    min-width: 125px;
+    height: auto;
     background: #08045c;
 }
 

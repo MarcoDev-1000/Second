@@ -60,6 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     <title>Usuários - Firjan</title>
     <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
     <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
+    <link rel="stylesheet" href="/PurpleChairSenai/css/pag_usuarioadm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
