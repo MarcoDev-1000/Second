@@ -1,14 +1,14 @@
 <?php
 
-$host="localhost";
-$port=3303;
-$socket="";
-$user="root";
-$password="alunolab";
-$dbname="syscontroledesalas";
+$host = "localhost";
+$port = 3307;
+$socket = "";
+$user = "root";
+$password = "Jv13053195$";
+$dbname = "syscontroledesalas";
 
 $conn = new mysqli($host, $user, $password, $dbname, $port, $socket)
-	or die ('Could not connect to the database server' . mysqli_connect_error());
+    or die('Could not connect to the database server' . mysqli_connect_error());
 
 //$con->close();
 

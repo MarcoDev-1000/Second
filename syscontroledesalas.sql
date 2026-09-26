@@ -47,6 +47,7 @@ CREATE TABLE agenda (
    id_agenda int AUTO_INCREMENT PRIMARY KEY,
    id_usuario int NOT NULL,
    id_sala int NOT NULL,
+   id_google_event VARCHAR(255) NULL,
    titulo_agenda varchar(45) NOT NULL,
    data_ini datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
    data_fim datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -62,4 +63,20 @@ CREATE TABLE agenda (
   categ VARCHAR(50) NOT NULL,
   espec VARCHAR(255) DEFAULT 'Sem especificações',
   status_equip tinyint(1) DEFAULT 1
+);
+
+CREATE TABLE google_contas (
+    id_google INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    google_email VARCHAR(255),
+    access_token TEXT,
+    refresh_token TEXT,
+    expira_em DATETIME,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario)
+        ON DELETE CASCADE
 );

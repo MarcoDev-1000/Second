@@ -61,30 +61,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <h3>Criar equipamentos</h3><br>
-        <form action="" method="POST">
-            <label>
-                <h4>Nome do equipamento:</h4><br>
-                <input type="text" name="nome_equip" placeholder="Ex.: 'Computador'" required>
-                <?php if (isset($msgErro_nome)) echo "<p class='msg_erro'><strong>$msgErro_nome</strong></p>" ?>
-            </label>
-            <label>
-                <h4>Categoria</h4>
-                <input type="text" name="categ" placeholder="Ex.: 'Eletrônico'" required>
-                <?php if (isset($msgErro_categ)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
-            </label>
-            <label>
-                <h4>Especificações:</h4>
-                <textarea name="espec" rows="4" cols="50" placeholder="Escreva as especificações e/ou propriedades do equipamento"></textarea>
-                <?php if (isset($msgErro_espec)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
-            </label>
+        <h2>Cadastro de equipamentos</h2>
+        <section>
+            <h3>Criar equipamentos</h3><br>
+            <form action="" method="POST">
+                <label>
+                    <h4>Nome do equipamento:</h4><br>
+                    <input type="text" name="nome_equip" placeholder="Ex.: 'Computador'" required>
+                    <?php if (isset($msgErro_nome)) echo "<p class='msg_erro'><strong>$msgErro_nome</strong></p>" ?>
+                </label>
+                <label>
+                    <h4>Categoria</h4>
+                    <input type="text" name="categ" placeholder="Ex.: 'Eletrônico'" required>
+                    <?php if (isset($msgErro_categ)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
+                </label>
+                <label>
+                    <h4>Especificações:</h4>
+                    <textarea name="espec" rows="4" cols="50" placeholder="Escreva as especificações e/ou propriedades do equipamento"></textarea>
+                    <?php if (isset($msgErro_espec)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
+                </label>
 
-            <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
-            <div class="box_button">
-                <a class="button vermelho" href="index.php">Voltar</a>
-                <button type="submit" class="verde">Cadastrar</button>
-            </div>
-        </form>
+                <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
+                <div class="box_button">
+                    <a class="button vermelho" href="index.php">Voltar</a>
+                    <button type="submit" class="verde">Cadastrar</button>
+                </div>
+            </form>
+        </section>
     </main>
 </body>
 

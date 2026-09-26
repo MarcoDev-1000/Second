@@ -52,71 +52,93 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
         <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
         <section class="cards_cad">
             <div class="card_cad">
-                <h3>Criar novo Setor</h3>
-                <a class="button btn_cad" href="cad_setor.php">+</a>
-
-                <div>
-                    <p>Total de setores:</p>
-                    <span><?php echo $total_set['total_setores'] ?></span>
+                <div class="titulo_cad">
+                    <h3>Criar novo setor</h3>
+                    <br>
+                    <a class="button btn_cad" href="cad_setor.php">+</a>
                 </div>
-                <div>
-                    <p>Setores ativos:</p>
-                    <span><?php echo $total_set_at['total_setores_ativos'] ?></span>
-                </div>
-                <div>
-                    <p>Setores inativos:</p>
-                    <span><?php echo $total_set_ina['total_setores_inativos'] ?></span>
-                </div>
-            </div>
-            <div class="card_cad">
-                <h3>Criar novo usuário</h3>
-                <a class="button btn_cad" href="cad_usuario.php">+</a>
-
-                <div>
-                    <p>Total de usuários:</p>
-                    <span><?php echo $total_usu['total_usuarios'] ?></span>
-                </div>
-                <div>
-                    <p>Usuários ativos:</p>
-                    <span><?php echo $total_usu_at['total_usuarios_ativos'] ?></span>
-                </div>
-                <div>
-                    <p>Usuário inativos:</p>
-                    <span><?php echo $total_usu_ina['total_usuarios_inativos'] ?></span>
+                <br>
+                <div class="infos_cad">
+                    <div class="info_cad">
+                        <p>Total de setores:</p>
+                        <span><?php echo $total_set['total_setores'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Setores ativos:</p>
+                        <span><?php echo $total_set_at['total_setores_ativos'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Setores inativos:</p>
+                        <span><?php echo $total_set_ina['total_setores_inativos'] ?></span>
+                    </div>
                 </div>
             </div>
             <div class="card_cad">
-                <h3>Criar nova sala</h3>
-                <a class="button btn_cad" href="cad_sala.php">+</a>
-
-                <div>
-                    <p>Total de salas:</p>
-                    <span><?php echo $total_sala['total_salas'] ?></span>
+                <div class="titulo_cad">
+                    <h3>Criar novo usuário</h3>
+                    <br>
+                    <a class="button btn_cad" href="cad_usuario.php">+</a>
                 </div>
-                <div>
-                    <p>Salas ativas:</p>
-                    <span><?php echo $total_sala_at['total_salas_ativas'] ?></span>
-                </div>
-                <div>
-                    <p>Salas inativas:</p>
-                    <span><?php echo $total_sala_ina['total_salas_inativas'] ?></span>
+                <br>
+                <div class="infos_cad">
+                    <div class="info_cad">
+                        <p>Total de usuários:</p>
+                        <span><?php echo $total_usu['total_usuarios'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Usuários ativos:</p>
+                        <span><?php echo $total_usu_at['total_usuarios_ativos'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Usuários inativos:</p>
+                        <span><?php echo $total_usu_ina['total_usuarios_inativos'] ?></span>
+                    </div>
                 </div>
             </div>
             <div class="card_cad">
-                <h3>Criar novo equipamento</h3>
-                <a class="button btn_cad" href="cad_equip.php">+</a>
+                <div class="titulo_cad">
+                    <h3>Criar nova sala</h3>
+                    <br>
+                    <a class="button btn_cad" href="cad_sala.php">+</a>
+                </div>
+                <br>
+                <div class="infos_cad">
+                    <div class="info_cad">
+                        <p>Total de salas:</p>
+                        <span><?php echo $total_sala['total_salas'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Salas ativas:</p>
+                        <span><?php echo $total_sala_at['total_salas_ativas'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Salas inativas:</p>
+                        <span><?php echo $total_sala_ina['total_salas_inativas'] ?></span>
+                    </div>
+                </div>
+            </div>
 
-                <div>
-                    <p>Total de equipamentos:</p>
-                    <span><?php echo $total_equip['total_equipamentos'] ?></span>
+
+            <div class="card_cad">
+                <div class="titulo_cad">
+                    <h3>Criar novo equipamento</h3>
+                    <br>
+                    <a class="button btn_cad" href="cad_equip.php">+</a>
                 </div>
-                <div>
-                    <p>Equipamentos ativos:</p>
-                    <span><?php echo $total_equip_at['total_equipamentos_ativas'] ?></span>
-                </div>
-                <div>
-                    <p>Equipamentos inativos:</p>
-                    <span><?php echo $total_equip_ina['total_equipamentos_inativas'] ?></span>
+                <br>
+                <div class="infos_cad">
+                    <div class="info_cad">
+                        <p>Total de equipamentos:</p>
+                        <span><?php echo $total_equip['total_equipamentos'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Equipamentos ativos:</p>
+                        <span><?php echo $total_equip_at['total_equipamentos_ativas'] ?></span>
+                    </div>
+                    <div class="info_cad">
+                        <p>Equipamentos inativos:</p>
+                        <span><?php echo $total_equip_ina['total_equipamentos_inativas'] ?></span>
+                    </div>
                 </div>
             </div>
         </section>
