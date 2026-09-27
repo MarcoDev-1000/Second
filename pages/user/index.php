@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 }
 
 $result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
-$result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.nome, u.email FROM agenda a
+$result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
@@ -31,8 +31,8 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Firjan</title>
-    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
-    <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
+    <link rel="stylesheet" href="/Second/css/union.css">
+    <link rel="stylesheet" href="/Second/css/styleIndex.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
@@ -133,7 +133,9 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                     <p id="info_usuario"></p>
                     <small id="info_email"></small>
                 </label>
-                <button type="button" class="info_button vermelho" onclick="document.getElementById('modal_list_event').close()">Fechar</button>
+                <div class="box_button">
+                    <button type="button" class="info_button vermelho" onclick="document.getElementById('modal_list_event').close()">Fechar</button>
+                </div>
             </div>
         </dialog>
         <br>

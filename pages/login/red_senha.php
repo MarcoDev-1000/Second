@@ -43,8 +43,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Redefinir senha - Firjan</title>
-    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
-    <link rel="stylesheet" href="/PurpleChairSenai/css/styleForm.css">
+    <link rel="stylesheet" href="/Second/css/union.css">
+    <link rel="stylesheet" href="/Second/css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
@@ -59,7 +59,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <form class="div2" action="" method="post">
             <p>Digite o seu email cadastrado para receber um código</p>
             <br>
-            <input type="text" name="email" placeholder="seuemail@gmail.com" required>
+            <div class="box_input">
+                <i class="fa-solid fa-at"></i>
+                <input type="text" name="email" placeholder="seuemail@gmail.com" required>
+            </div>
             <?php if (isset($erroEmail)) echo "<p class='info'><strong>$erroEmail</strong></p>" ?>
             <br>
             <br>

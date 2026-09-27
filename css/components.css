@@ -13,6 +13,23 @@ textarea {
     width: 100%;
 }
 
+.box_input {
+    display: flex;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+}
+
+.box_input i {
+    font-size: 1rem;
+    padding: 10px;
+}
+
+.box_input input {
+    box-shadow: none;
+    padding: 10px 10px 10px 0px;
+}
+
 .logo {
     width: 80px;
 }
@@ -28,6 +45,7 @@ textarea {
 .box_button {
     display: flex;
     justify-content: space-between;
+    width: 100%;
     gap: clamp(2%, 2dvw, 10%);
 }
 
@@ -100,6 +118,7 @@ dialog[open] {
 dialog::backdrop {
     background: rgba(0, 0, 0, 0.5);
 }
+
 
 @keyframes aparecer {
     from {

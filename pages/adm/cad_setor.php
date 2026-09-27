@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             if ($stmt->execute()) {
                 $msgOk = "Cadastro realizado com sucesso!";
             } else {
-               $msgErro = "Não foi possível cadastrar esse setor";
+                $msgErro = "Não foi possível cadastrar esse setor";
             }
         }
     }
@@ -36,8 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de setores - Firjan</title>
-    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
-    <link rel="stylesheet" href="/PurpleChairSenai/css/styleIndex.css">
+    <link rel="stylesheet" href="/Second/css/union.css">
+    <link rel="stylesheet" href="/Second/css/styleIndex.css">
     <?php include("../../includes/website_icon.php") ?>
     <style>
         form {

@@ -43,21 +43,27 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Firjan</title>
-    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
-    <link rel="stylesheet" href="/PurpleChairSenai/css/styleForm.css">
+    <link rel="stylesheet" href="/Second/css/union.css">
+    <link rel="stylesheet" href="/Second/css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
     <section>
-        <img class="logo" src="/PurpleChairSenai/img/firjansenai.png" alt="Logo da Firjan Senai">
+        <img class="logo" src="/Second/img/firjansenai.png" alt="Logo da Firjan Senai">
         <form class="div1 div2" action="" method="post">
             <h2>Login do usuário</h2>
             <br>
-            <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
+            <div class="box_input">
+                <i class="fa-solid fa-at"></i>
+                <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
+            </div>
             <?php if (isset($erroUsuario)) echo "<p class='info'><strong>$erroUsuario</strong></p>" ?>
             <br>
-            <input type="password" name="senha" placeholder="Senha" minlength="8" required>
+            <div class="box_input">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="senha" placeholder="Senha" minlength="8" required>
+            </div>
             <?php if (isset($erroSenha)) echo "<p class='info'><strong>$erroSenha</strong></p>" ?>
             <br>
             <p>Esqueceu sua senha?<a href="red_senha.php">redefini-la</a></p>

@@ -65,14 +65,14 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Código de segurança - Firjan</title>
-    <link rel="stylesheet" href="/PurpleChairSenai/css/union.css">
-    <link rel="stylesheet" href="/PurpleChairSenai/css/styleForm.css">
+    <link rel="stylesheet" href="/Second/css/union.css">
+    <link rel="stylesheet" href="/Second/css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
     <section>
-        <img class="logo" src="/PurpleChairSenai/img/logofirjan.ico" alt="Logo da firjan">
+        <img class="logo" src="/Second/img/logofirjan.ico" alt="Logo da firjan">
         <div class="div1">
             <h2>Digite o código</h2>
             <br>
@@ -89,7 +89,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                     placeholder="000000"
                     required>
                 <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?><br>
-                <button type="submit">Confirmar</button>
+                <div class="box_button">
+                    <a class="button" href="red_senha.php">Voltar</a>
+                    <button type="submit">Confirmar</button>
+                </div>
             </form>
         </div>
     </section>

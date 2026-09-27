@@ -1,63 +1,140 @@
 <?php
 
 require_once __DIR__ . "/conexao.php";
+require_once __DIR__ . "/google_calendar.php";
 
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-$id_usuario = intval($_SESSION['id_usuario']);
-$sala = intval($_POST['sala']);
-$titulo = trim($_POST['titulo'] ?? '');
-$data_inicio = $_POST['data_inicio'];
-$hora_inicio = $_POST['hora_inicio'];
-$data_final = $_POST['data_final'];
-$hora_final = $_POST['hora_final'];
-$descricao = trim($_POST['descricao'] ?? 'Sem descrição');
+if (!isset($_SESSION['id_usuario'])) {
+    header("Location: ../login/login.php");
+    exit;
+}
 
+$id_usuario = intval($_SESSION['id_usuario']);
+$sala = intval($_POST['sala'] ?? 0);
+$titulo = trim($_POST['titulo'] ?? '');
+$data_inicio = $_POST['data_inicio'] ?? '';
+$hora_inicio = $_POST['hora_inicio'] ?? '';
+$data_final = $_POST['data_final'] ?? '';
+$hora_final = $_POST['hora_final'] ?? '';
+$descricao = trim($_POST['descricao'] ?? 'Sem descrição');
 
 $data_inicio_format = DateTime::createFromFormat('Y-m-d', $data_inicio);
 $data_final_format = DateTime::createFromFormat('Y-m-d', $data_final);
 
-if ($data_inicio_format && $data_inicio_format->format('Y-m-d') !== $data_inicio) {
-    $msgErro = "Data Inicial inválida!";
-    header("Location: index.php");
+
+if (!$data_inicio_format || $data_inicio_format->format('Y-m-d') !== $data_inicio) {
+    header("Location: index.php?erro=data_inicio");
     exit;
 }
 
-if ($data_final_format && $data_final_format->format('Y-m-d') !== $data_final) {
-    $msgErro = "Data Final inválida!";
-    header("Location: index.php");
+if (!$data_final_format || $data_final_format->format('Y-m-d') !== $data_final) {
+    header("Location: index.php?erro=data_final");
     exit;
 }
 
 $ini = new DateTime("$data_inicio $hora_inicio");
 $fim = new DateTime("$data_final $hora_final");
+if ($fim <= $ini) {
+    header("Location: index.php?erro=horario");
+    exit;
+}
 
 $dateTime_ini = $ini->format("Y-m-d H:i");
 $dateTime_fim = $fim->format("Y-m-d H:i");
 
-$stmt_sala = $conn->prepare("SELECT id_sala FROM salas WHERE id_sala = ?");
+$stmt_sala = $conn->prepare(
+    "SELECT id_sala, nome_sala, numero
+     FROM salas
+     WHERE id_sala = ?"
+);
 $stmt_sala->bind_param('i', $sala);
 $stmt_sala->execute();
 $result = $stmt_sala->get_result();
-if (!$row = $result->fetch_assoc()) {
-    $msgErro = "Sala não encontrada";
-    header("Location: index.php");
+$row = $result->fetch_assoc();
+
+if (!$row) {
+    $result->free();
+    $stmt_sala->close();
+    header("Location: index.php?erro=sala");
     exit;
 }
-$result->free();
 
-$sql = "INSERT INTO agenda(id_usuario, id_sala, titulo_agenda, data_ini, data_fim, descricao)
-        VALUES (?,?,?,?,?,?)";
+$nome_sala = $row['nome_sala'];
+$numero_sala = $row['numero'];
+$result->free();
+$stmt_sala->close();
+$sql = "INSERT INTO agenda(id_usuario,id_sala,titulo_agenda,data_ini,data_fim,descricao)
+        VALUES (?, ?, ?, ?, ?, ?)";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("iissss", $id_usuario, $sala, $titulo, $dateTime_ini, $dateTime_fim, $descricao);
-if ($stmt->execute()) {
-    $msgOk = "Agenda feita com sucesso!";
-    header("Location: index.php");
-    exit;
-} else {
-    $msgErro = "Não foi possível fazer o agendamento!";
-    header("Location: index.php");
+
+if (!$stmt->execute()) {
+    $stmt->close();
+    header("Location: index.php?erro=agendamento");
     exit;
 }
+
+$id_agenda = $conn->insert_id;
+$stmt->close();
+
+$service = obterGoogleCalendar($conn, $id_usuario);
+if (!$service) {
+    $sql_delete = "DELETE FROM agenda
+                   WHERE id_agenda = ?";
+    $stmt_delete = $conn->prepare($sql_delete);
+    $stmt_delete->bind_param("i", $id_agenda);
+    $stmt_delete->execute();
+    $stmt_delete->close();
+    header("Location: index.php?erro=google_nao_conectado");
+    exit;
+}
+
+$localizacao = $nome_sala;
+
+if (!empty($numero_sala)) {
+    $localizacao .= " - Sala " . $numero_sala;
+}
+
+$evento = new Google\Service\Calendar\Event();
+$evento->setSummary($titulo);
+$evento->setDescription($descricao);
+$evento->setLocation($localizacao);
+$inicio_evento = new Google\Service\Calendar\EventDateTime();
+$inicio_evento->setDateTime($ini->format('Y-m-d\TH:i:sP'));
+$inicio_evento->setTimeZone('America/Sao_Paulo');
+$evento->setStart($inicio_evento);
+$fim_evento = new Google\Service\Calendar\EventDateTime();
+$fim_evento->setDateTime($fim->format('Y-m-d\TH:i:sP'));
+$fim_evento->setTimeZone('America/Sao_Paulo');
+$evento->setEnd($fim_evento);
+
+try {
+
+    $evento_criado = $service->events->insert(
+        'primary',
+        $evento
+    );
+} catch (Exception $e) {
+    $sql_delete = "DELETE FROM agenda
+                   WHERE id_agenda = ?";
+    $stmt_delete = $conn->prepare($sql_delete);
+    $stmt_delete->bind_param("i", $id_agenda);
+    $stmt_delete->execute();
+    $stmt_delete->close();
+    header("Location: index.php?erro=google_evento");
+    exit;
+}
+
+$id_google_event = $evento_criado->getId();
+$sql_update = "UPDATE agenda
+               SET id_google_event = ?
+               WHERE id_agenda = ?";
+$stmt_update = $conn->prepare($sql_update);
+$stmt_update->bind_param("si", $id_google_event, $id_agenda);
+$stmt_update->execute();
+$stmt_update->close();
+header("Location: index.php?sucesso=agenda_criada");
+exit;

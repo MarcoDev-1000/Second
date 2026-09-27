@@ -11,5 +11,5 @@ $stmt = $conn->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-header("Location: PurpleChairSenai/pages/adm/usuario.php");
+header("Location: /Second/pages/adm/usuario.php");
 exit;

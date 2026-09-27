@@ -97,7 +97,7 @@ h2 {
     "sala descr"
     "linha linha"
     "usuario usuario"
-    "button button";
+    "box_button box_button";
   gap: 2rem;
 }
 
@@ -162,8 +162,4 @@ form {
 
 .box_button {
   grid-area: box_button;
-}
-
-.info_button {
-  grid-area: button;
 }
