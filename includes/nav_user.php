@@ -5,7 +5,7 @@
     </a>
     <a href="">
         <i class="fa-regular fa-calendar"></i>
-        Agendar
+        Calendário
     </a>
     <a href="/Second/script/logout.php" onclick="return confirm('Você tem certeza que deseja sair?')">
         <i class="fa-solid fa-arrow-right-from-bracket"></i>

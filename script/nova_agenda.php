@@ -35,8 +35,8 @@ if (!$data_final_format || $data_final_format->format('Y-m-d') !== $data_final) 
     exit;
 }
 
-$ini = new DateTime("$data_inicio $hora_inicio");
-$fim = new DateTime("$data_final $hora_final");
+$ini = new DateTime("$data_inicio $hora_inicio", new DateTimeZone("America/Sao_paulo"));
+$fim = new DateTime("$data_final $hora_final", new DateTimeZone("America/Sao_paulo"));
 if ($fim <= $ini) {
     header("Location: index.php?erro=horario");
     exit;

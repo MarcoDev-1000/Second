@@ -5,7 +5,7 @@
     </a>
     <a class="a" href="">
         <i class="fa-regular fa-calendar"></i>
-        Agendar
+        Calendário
     </a>
     <a class="a" href="usuario.php">
         <i class="fa-regular fa-user"></i>
