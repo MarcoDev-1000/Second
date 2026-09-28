@@ -16,13 +16,3 @@ a {
 h2 {
     font-size: 1.5625rem;
 }
-
-@media only screen and (max-width: 703px) {
-    header span {
-        display: block;
-    }
-
-    nav {
-        display: none;
-    }
-}

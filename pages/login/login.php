@@ -46,12 +46,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="/Second/css/union.css">
     <link rel="stylesheet" href="/Second/css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
+    <style>
+        section {
+            grid-template-areas:
+                "img img"
+                "div2 div2"
+            ;
+            width: 30%;
+        }
+    </style>
 </head>
 
 <body>
     <section>
         <img class="logo" src="/Second/img/firjansenai.png" alt="Logo da Firjan Senai">
-        <form class="div1 div2" action="" method="post">
+        <form class="div2" action="" method="post">
             <h2>Login do usuário</h2>
             <br>
             <div class="box_input">
