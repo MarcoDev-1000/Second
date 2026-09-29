@@ -1,4 +1,3 @@
-DROP DATABASE IF EXISTS syscontroledesalas;
 CREATE DATABASE IF NOT EXISTS syscontroledesalas;
 USE syscontroledesalas;
 
