@@ -15,7 +15,7 @@
         <i class="fa-solid fa-gear"></i>
         Configurações
     </a>
-    <a class="a" href="/Second/script/logout.php" onclick="return confirm('Você tem certeza que deseja sair?')">
+    <a class="a" href="../../script/logout.php" onclick="return confirm('Você tem certeza que deseja sair?')">
         <i class="fa-solid fa-arrow-right-from-bracket"></i>
         Sair
     </a>

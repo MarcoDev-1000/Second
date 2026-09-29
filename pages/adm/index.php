@@ -40,9 +40,9 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Firjan</title>
-    <link rel="stylesheet" href="/Second/css/union.css">
-    <link rel="stylesheet" href="/Second/css/styleIndex.css">
-    <link rel="stylesheet" href="/Second/css/pag_indexadm.css">
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <link rel="stylesheet" href="../../css/pag_indexadm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 

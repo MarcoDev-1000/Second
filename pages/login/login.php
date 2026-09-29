@@ -43,8 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Firjan</title>
-    <link rel="stylesheet" href="/Second/css/union.css">
-    <link rel="stylesheet" href="/Second/css/styleForm.css">
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
     <style>
         section {
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
     <section>
-        <img class="logo" src="/Second/img/firjansenai.png" alt="Logo da Firjan Senai">
+        <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
         <form class="div2" action="" method="post">
             <h2>Login do usuário</h2>
             <br>

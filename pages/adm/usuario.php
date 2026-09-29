@@ -58,9 +58,9 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Usuários - Firjan</title>
-    <link rel="stylesheet" href="/Second/css/union.css">
-    <link rel="stylesheet" href="/Second/css/styleIndex.css">
-    <link rel="stylesheet" href="/Second/css/pag_usuarioadm.css">
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <link rel="stylesheet" href="../../css/pag_usuarioadm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
@@ -99,7 +99,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                              <td>" . $row['status'] . "</td>
                              <td>
                                     <a class='button' href='cad_usuario.php?id=" . $row['id_usuario'] . "'>Editar</a>
-                                    <a class='button' href='/Second/script/excluir_usuario.php?id=" . $row['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\">Excluir</a>
+                                    <a class='button' href='../../script/excluir_usuario.php?id=" . $row['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\">Excluir</a>
                              </td>
                          </tr>";
                         }

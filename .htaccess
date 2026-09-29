@@ -1,1 +1,1 @@
-ErrorDocument 404 /Second/error/404.php
+ErrorDocument 404 htdocs/error/404.php

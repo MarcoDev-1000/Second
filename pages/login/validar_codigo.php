@@ -65,14 +65,14 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Código de segurança - Firjan</title>
-    <link rel="stylesheet" href="/Second/css/union.css">
-    <link rel="stylesheet" href="/Second/css/styleForm.css">
+    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
     <section>
-        <img class="logo" src="/Second/img/logofirjan.ico" alt="Logo da firjan">
+        <img class="logo" src="../../img/logofirjan.ico" alt="Logo da firjan">
         <div class="div1">
             <h2>Digite o código</h2>
             <br>
