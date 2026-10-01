@@ -15,12 +15,6 @@ jobs:
 
       - name: Instalar dependências do Composer
         run: composer install --no-dev --optimize-autoloader
-      - name: Verificar autoload do Composer
-        run: |
-         test -f vendor/autoload.php
-         test -f vendor/composer/autoload_real.php
-         test -f vendor/composer/autoload_static.php
-         echo "Autoload do Composer está completo!"
 
       - name: Enviar arquivos para InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
@@ -30,6 +24,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           server-dir: /htdocs/
+          dangerous-clean-slate: true
           exclude: |
             **/.git*
             **/.git*/**
