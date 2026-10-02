@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <br>
             <div class="box_input">
                 <i class="fa-solid fa-at"></i>
-                <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
+                <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, "UTF-8") ?>" required>
             </div>
             <?php if (isset($erroUsuario)) echo "<p class='info'><strong>$erroUsuario</strong></p>" ?>
             <br>
@@ -81,6 +81,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <button type="submit">Entrar</button>
         </form>
     </section>
+    <?php include("../../includes/mensagem.php") ?>
+    <script src="../../script/funcoes.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("erro")) {
+            if (params.get("erro") == "email") {
+                let titulo = "Erro ao enviar email";
+                let msg = "Não foi possível enviar o email para o destinatário";
+
+                showAlert(titulo, msg);
+            }
+        }
+    </script>
 </body>
 
 </html>

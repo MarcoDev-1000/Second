@@ -30,11 +30,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $status = isset($_POST["status"]) ? (int) $_POST["status"] : 1;
 
     if (empty($nome) || empty($email) || ($id_usuario === 0 && empty($senha))) {
-        die("Campos obrigatórios não preenchidos.");
+        $msgErro = "Campos obrigatórios não preenchidos";
     }
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        die("Email inválido.");
+        $msgErro_email = "Email inválido";
     }
 
     if ($id_usuario > 0) {
@@ -64,11 +64,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (isset($stmt) && $stmt && $stmt->execute()) {
-        header('Location: cad_usuario.php?status=success');
-        exit;
+        $msgOk = "Usuário " . $editMode ? 'salvar' : 'cadastrar' . " com sucesso!";
     } else {
-        header('Location: cad_usuario.php?status=error');
-        exit;
+        $msgErro = "Erro a " .  $editMode ? 'salvar' : 'cadastrar' . " o usuário";
     }
 }
 ?>
@@ -118,6 +116,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </datalist>
                 <label>Email:</label>
                 <input type="email" name="email" required value="<?php echo $editMode ? htmlspecialchars($editUser['email'], ENT_QUOTES) : ''; ?>">
+                <?php if (isset($msgErro_email)) echo "<p class='msg_erro'><strong>$msgErro_email</strong></p>" ?>
                 <label>Admin:</label>
                 <select name="adm">
                     <option value="1" <?php echo ($editMode && (int)$editUser['adm_permissao'] === 1) ? 'selected' : ''; ?>>Sim</option>
@@ -130,6 +129,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <?php if ($editMode): ?>
                     <input type="hidden" name="id_usuario" value="<?php echo (int)$editUser['id_usuario']; ?>">
                 <?php endif; ?>
+                <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
+                <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
                 <div class="box_button">
                     <a class="button vermelho" href="index.php">Voltar</a>
                     <button type="submit" class="verde"><?php echo $editMode ? 'Salvar' : 'Cadastrar'; ?></button>

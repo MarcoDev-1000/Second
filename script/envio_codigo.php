@@ -69,5 +69,6 @@ try {
     $mail->send();
 } catch (Exception $e) {
 
-    echo 'Erro ao enviar e-mail: ' . $mail->ErrorInfo;
+    header("Location: login.php?erro=email");
+    exit;
 }

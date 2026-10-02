@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <br>
             <div class="box_input">
                 <i class="fa-solid fa-at"></i>
-                <input type="text" name="email" placeholder="seuemail@gmail.com" required>
+                <input type="text" name="email" placeholder="seuemail@gmail.com" value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, "UTF-8") ?>" required>
             </div>
             <?php if (isset($erroEmail)) echo "<p class='info'><strong>$erroEmail</strong></p>" ?>
             <br>
