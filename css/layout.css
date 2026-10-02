@@ -1,7 +1,7 @@
 body {
     display: grid;
     grid-template-columns: 10% 1fr;
-    grid-template-rows: 60px 1fr;
+    grid-template-columns: min-content 1fr;
     grid-template-areas:
         "header header"
         "nav main";
@@ -14,6 +14,12 @@ header {
     display: flex;
     background: #08045c;
     align-items: center;
+}
+
+header span {
+    display: none;
+    font-size: 25px;
+    color: white;
 }
 
 nav {
@@ -109,6 +115,12 @@ tr:hover {
 }
 
 @media only screen and (max-width: 703px) {
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+
+
     header span {
         display: block;
     }

@@ -54,7 +54,8 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
         <section class="cards_cad">
             <div class="card_cad">
                 <div class="titulo_cad">
-                    <h3>Criar novo setor</h3>
+                    <h3>Novo</h3>
+                    <h3>setor</h3>
                     <br>
                     <a class="button btn_cad" href="cad_setor.php">+</a>
                 </div>
@@ -74,9 +75,11 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                     </div>
                 </div>
             </div>
+
             <div class="card_cad">
                 <div class="titulo_cad">
-                    <h3>Criar novo usuário</h3>
+                    <h3>Novo</h3>
+                    <h3>usuário</h3>
                     <br>
                     <a class="button btn_cad" href="cad_usuario.php">+</a>
                 </div>
@@ -96,9 +99,11 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                     </div>
                 </div>
             </div>
+
             <div class="card_cad">
                 <div class="titulo_cad">
-                    <h3>Criar nova sala</h3>
+                    <h3>Nova</h3>
+                    <h3>sala</h3>
                     <br>
                     <a class="button btn_cad" href="cad_sala.php">+</a>
                 </div>
@@ -119,10 +124,10 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                 </div>
             </div>
 
-
             <div class="card_cad">
                 <div class="titulo_cad">
-                    <h3>Criar novo equipamento</h3>
+                    <h3>Novo</h3>
+                    <h3>equipamento</h3>
                     <br>
                     <a class="button btn_cad" href="cad_equip.php">+</a>
                 </div>
