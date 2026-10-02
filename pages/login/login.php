@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
     <section>
         <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
-        <form class="div2" action="" method="post">
+        <form action="" method="post">
             <h2>Login do usuário</h2>
             <br>
             <div class="box_input">
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <i class="fa-solid fa-lock"></i>
                 <input type="password" name="senha" placeholder="Senha" minlength="8" required>
             </div>
-            <?php if (isset($erroSenha)) echo "<p class='info'><strong>$erroSenha</strong></p>" ?>
+            <?php if (isset($erroSenha)) echo "<p style='text-align: center;' class='info'><strong>$erroSenha</strong></p>" ?>
             <br>
             <p style="text-align: center;">Esqueceu sua senha?<a href="red_senha.php">redefini-la</a></p>
             <br>

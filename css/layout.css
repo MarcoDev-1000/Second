@@ -1,6 +1,6 @@
 body {
     display: grid;
-    grid-template-columns: 10% 1fr;
+    grid-template-rows: 10% 1fr;
     grid-template-columns: min-content 1fr;
     grid-template-areas:
         "header header"
@@ -14,6 +14,7 @@ header {
     display: flex;
     background: #08045c;
     align-items: center;
+    padding: 0 20px;
 }
 
 header span {

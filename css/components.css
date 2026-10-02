@@ -87,6 +87,11 @@ button,
     background-color: #FF9696;
 }
 
+.ver_forte {
+    color: #ffabab;
+    background-color: #ff0000;
+}
+
 .box_button {
     display: flex;
     flex-direction: row;

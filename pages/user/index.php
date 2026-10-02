@@ -10,12 +10,8 @@ if (session_status() == PHP_SESSION_NONE) {
     exit;
 } */
 
-if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    require_once __DIR__ . "/../../script/nova_agenda.php";
-}
-
 $result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
-$result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
+$result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
@@ -70,6 +66,8 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
 
                     echo "<div
                            class='agenda'
+                           data-id-usuario='" . htmlspecialchars($agenda['id_usuario'], ENT_QUOTES, 'UTF-8') . "'
+                           data-id-agenda='" . htmlspecialchars($agenda['id_agenda'], ENT_QUOTES, 'UTF-8') . "'
                            data-status='" . htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') . "'
                            data-class-status='" . $class_status . "'
                            data-titulo='" . htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
@@ -161,7 +159,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                 <strong class="msg_ok"><?php if (isset($msgOk)) echo $msgOk ?></strong>
                 <div class="box_button">
                     <button type="button" class="vermelho" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
-                    <button type="submit" class="verde">Adicionar</button>
+                    <a href="../../script/nova_agenda.php" class="button verde">Adicionar</a>
                 </div>
             </form>
         </dialog>
@@ -170,7 +168,7 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                 <h3>Informações do agendamento</h3>
                 <button type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
             </div>
-            <div class="info_agendamento">
+            <form class="info_agendamento" method="POST">
                 <label class="info_titulo">
                     <h4>Título</h4>
                     <p id="info_titulo"></p>
@@ -209,33 +207,81 @@ $result_agendas = $conn->query("SELECT a.titulo_agenda, a.status, a.data_ini, a.
                     <p id="info_usuario"></p>
                     <small id="info_email"></small>
                 </label>
+                <input type="hidden" name="id_agenda" id="id_agenda" value="">
                 <div class="box_button">
-                    <?php if ($id_usu_agenda != $_SESSION['id_usuario']) echo "<button type='button' class='vermelho' onclick=\"document.getElementById('modal_list_event').close()\">Fechar</button>" ?>
-                    <?php if ($id_usu_agenda == $_SESSION['id_usuario']) echo "<button type='button' class='vermelho'>Excluir</button>" ?>
-                    <?php if ($id_usu_agenda == $_SESSION['id_usuario']) echo "<button type='button' class='amarelo'>Editar</button>" ?>
+                    <button type="button" class="vermelho" id="btn_fechar" onclick="document.getElementById('modal_list_event').close()">Fechar</button>
+                    <button type="button" class="amarelo" id="btn_editar" style="display: none;">Editar</button>
+                    <button type="button" class="ver_forte" id="btn_excluir" style="display: none;">Excluir</button>
                 </div>
-            </div>
+            </form>
         </dialog>
     </main>
     <script>
         const agendas = document.querySelectorAll(".agenda");
+
+        const modal = document.getElementById("modal_list_event");
+        const formulario = document.querySelector(".info_agendamento");
+
+        const idAgendaInput = document.getElementById("id_agenda");
+
+        const btnEditar = document.getElementById("btn_editar");
+        const btnExcluir = document.getElementById("btn_excluir");
+
+        const idUsuarioLogado = <?= json_encode((int)($_SESSION['id_usuario'] ?? 0)) ?>;
+
         agendas.forEach(function(agenda) {
             agenda.addEventListener("click", function() {
+
+                const idAgenda = agenda.dataset.idAgenda;
+                const idCriador = Number(agenda.dataset.idUsuario);
+
+                idAgendaInput.value = idAgenda;
+
                 document.getElementById("info_titulo").textContent = agenda.dataset.titulo;
                 document.getElementById("info_status").textContent = agenda.dataset.status;
                 document.getElementById("info_status").className = agenda.dataset.classStatus;
+
                 document.getElementById("info_data_ini").textContent = agenda.dataset.dataIni;
                 document.getElementById("info_hora_ini").textContent = agenda.dataset.horaIni;
+
                 document.getElementById("info_data_fim").textContent = agenda.dataset.dataFim;
                 document.getElementById("info_hora_fim").textContent = agenda.dataset.horaFim;
+
                 document.getElementById("info_sala").textContent = agenda.dataset.sala;
                 document.getElementById("info_descricao").textContent = agenda.dataset.descricao;
+
                 document.getElementById("info_usuario").textContent = agenda.dataset.usuario;
                 document.getElementById("info_email").textContent = agenda.dataset.email;
-                document.getElementById("modal_list_event").showModal();
-            })
+
+                const ehCriador = idCriador === idUsuarioLogado;
+
+                btnEditar.style.display = ehCriador ? "inline-block" : "none";
+                btnExcluir.style.display = ehCriador ? "inline-block" : "none";
+
+                modal.showModal();
+            });
+        });
+
+        btnEditar.addEventListener("click", function() {
+            const idAgenda = idAgendaInput.value;
+
+            window.location.href = "../../script/editar_agenda.php?id=" + encodeURIComponent(idAgenda);
+        });
+
+        btnExcluir.addEventListener("click", function() {
+            const idAgenda = idAgendaInput.value;
+
+            if (!confirm("Tem certeza que deseja excluir esta agenda?")) {
+                return;
+            }
+
+            formulario.action = "../../script/excluir_agenda.php";
+            formulario.method = "POST";
+
+            formulario.submit();
         });
     </script>
+
 </body>
 
 </html>

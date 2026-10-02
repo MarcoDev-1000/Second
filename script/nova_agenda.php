@@ -1,8 +1,5 @@
 <?php
 
-require_once __DIR__ . "/conexao.php";
-require_once __DIR__ . "/google_calendar.php";
-
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -11,6 +8,9 @@ if (!isset($_SESSION['id_usuario'])) {
     header("Location: ../login/login.php");
     exit;
 }
+
+require_once __DIR__ . "/conexao.php";
+require_once __DIR__ . "/google_calendar.php";
 
 $id_usuario = intval($_SESSION['id_usuario']);
 $sala = intval($_POST['sala'] ?? 0);
@@ -82,6 +82,8 @@ $stmt->close();
 
 $service = obterGoogleCalendar($conn, $id_usuario);
 if (!$service) {
+    header("Location: ../../script/google_login.php");
+    exit;
     $sql_delete = "DELETE FROM agenda
                    WHERE id_agenda = ?";
     $stmt_delete = $conn->prepare($sql_delete);
