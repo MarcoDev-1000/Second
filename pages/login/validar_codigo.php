@@ -73,28 +73,27 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 <body>
     <section>
         <img class="logo" src="../../img/logofirjan.ico" alt="Logo da firjan">
-        <div class="div1">
+        <div>
             <h2>Digite o código</h2>
             <br>
             <p>para ajudar a proteger a sua conta, nós queremos confirmar se é realmente você que está tentando fazer login.</p>
         </div>
-        <div class="div2">
+        <form action="" method="POST">
             <p>Acaba de ser enviado um código de verificação para <?php echo htmlspecialchars($_SESSION['email'], ENT_QUOTES, "UTF-8") ?></p>
-            <form action="" method="POST">
-                <input type="number"
-                    id="cod"
-                    name="cod"
-                    maxlength="6"
-                    inputmode="numeric"
-                    placeholder="000000"
-                    required>
-                <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?><br>
-                <div class="box_button">
-                    <a class="button" href="red_senha.php">Voltar</a>
-                    <button type="submit">Confirmar</button>
-                </div>
-            </form>
-        </div>
+            <br>
+            <input type="number"
+                id="cod"
+                name="cod"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="000000"
+                required>
+            <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?><br>
+            <div class="box_button">
+                <a class="button" href="red_senha.php">Voltar</a>
+                <button type="submit">Confirmar</button>
+            </div>
+        </form>
     </section>
 </body>
 

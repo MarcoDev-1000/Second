@@ -46,15 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="../../css/union.css">
     <link rel="stylesheet" href="../../css/styleForm.css">
     <?php include("../../includes/website_icon.php") ?>
-    <style>
-        section {
-            grid-template-areas:
-                "img img"
-                "div2 div2"
-            ;
-            width: 30%;
-        }
-    </style>
 </head>
 
 <body>
@@ -75,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
             <?php if (isset($erroSenha)) echo "<p class='info'><strong>$erroSenha</strong></p>" ?>
             <br>
-            <p>Esqueceu sua senha?<a href="red_senha.php">redefini-la</a></p>
+            <p style="text-align: center;">Esqueceu sua senha?<a href="red_senha.php">redefini-la</a></p>
             <br>
             <br>
             <button type="submit">Entrar</button>

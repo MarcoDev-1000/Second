@@ -9,29 +9,14 @@ body {
 }
 
 section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-        "img img"
-        "div1 div2";
+    display: flex;
+    flex-direction: column;
     gap: 0 3rem;
-    width: 75%;
+    width: 30%;
     min-width: 319px;
     background-color: #FFFFFF;
     padding: 3rem 2rem;
     border-radius: 5px;
-}
-
-.logo {
-    grid-area: img;
-}
-
-.div1 {
-    grid-area: div1;
-}
-
-.div2 {
-    grid-area: div2;
 }
 
 form {
@@ -40,6 +25,10 @@ form {
     flex-direction: column;
     padding: 1.5rem 0;
     min-width: 255px;
+}
+
+form p {
+    text-align: left;
 }
 
 legend {

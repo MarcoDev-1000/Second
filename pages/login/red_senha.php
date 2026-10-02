@@ -51,12 +51,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
     <section>
         <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
-        <div class="div1">
+        <div>
             <h2>Redefinir senha</h2>
             <br>
             <p>Você esqueceu a sua senha? nós vamos ajuda-lo a ter acesso a sua conta novamente</p>
         </div>
-        <form class="div2" action="" method="post">
+        <form action="" method="post">
             <p>Digite o seu email cadastrado para receber um código</p>
             <br>
             <div class="box_input">
