@@ -13,9 +13,6 @@ jobs:
       - name: Baixar código
         uses: actions/checkout@v6
 
-      - name: Instalar dependências do Composer
-        run: composer install --no-dev --optimize-autoloader
-
       - name: Enviar arquivos para InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
@@ -24,6 +21,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           server-dir: /htdocs/
+          dangerous-clean-slate: true
           exclude: |
             **/.git*
             **/.git*/**
