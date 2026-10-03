@@ -38,12 +38,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($resultCheck && $resultCheck->num_rows === 0) {
             $msgErro = "Setor inválido";
             $stmtCheck->close();
-            exit;
         }
-        $stmtCheck->close();
     } else {
         $msgErro = "Erro ao verificar o setor";
-        exit;
     }
 
     if (empty($nome) || empty($email) || ($id_usuario === 0 && empty($senha))) {
@@ -77,7 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (isset($stmt) && $stmt && $stmt->execute()) {
-        $msgOk = "Usuário " . $editMode ? 'salvar' : 'cadastrar' . " com sucesso!";
+        header("Location: cad_usuario.php?success=1");
     } else {
         $msgErro = "Erro a " .  $editMode ? 'salvar' : 'cadastrar' . " o usuário";
     }
@@ -119,13 +116,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <input list="sel_set" name="setor" placeholder="Selecione o setor" required
                     value="<?php echo $editMode ? htmlspecialchars($editUser['setor'], ENT_QUOTES) : ''; ?>">
                 <datalist id="sel_set">
-                    <?php
-                    $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
-                    $result_set = $conn->query($sql_set);
-                    while ($row = $result_set->fetch_assoc()) {
-                        echo "<option value='{$row['id_setor']}'>{$row['nome_set']}</option>";
-                    }
-                    ?>
+                    <select name="setor">
+                        <?php
+                        $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
+                        $result_set = $conn->query($sql_set);
+                        while ($row = $result_set->fetch_assoc()) {
+                            echo "<option value='{$row['id_setor']}'>{$row['nome_set']}</option>";
+                        }
+                        ?>
+                    </select>
                 </datalist>
                 <label>Email:</label>
                 <input type="email" name="email" required value="<?php echo $editMode ? htmlspecialchars($editUser['email'], ENT_QUOTES) : ''; ?>">
