@@ -115,6 +115,13 @@ tr:hover {
     background: #0056b3;
 }
 
+.title_box {
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    align-items: center;
+}
+
 @media only screen and (max-width: 703px) {
     body {
         display: flex;

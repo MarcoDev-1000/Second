@@ -124,6 +124,9 @@ dialog::backdrop {
     background: rgba(0, 0, 0, 0.5);
 }
 
+.icon_info {
+    padding: 10px
+}
 
 @keyframes aparecer {
     from {
