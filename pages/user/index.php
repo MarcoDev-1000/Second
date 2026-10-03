@@ -1,14 +1,7 @@
 <?php
 
+require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
-
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
-/* if (!isset($_SESSION["id_usuario"])) {
-    header("Location: ../login/login.php");
-    exit;
-} */
 
 $result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
 $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
@@ -216,6 +209,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
             </form>
         </dialog>
     </main>
+    <script src="../../script/funcoes.js"></script>
     <script>
         const agendas = document.querySelectorAll(".agenda");
 

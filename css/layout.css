@@ -5,7 +5,7 @@ body {
     grid-template-areas:
         "header header"
         "nav main";
-    background: #EEEEEE;
+    background: #e3e9f7;
     min-height: 100dvh;
 }
 
@@ -24,24 +24,57 @@ header span {
 }
 
 nav {
-    grid-area: nav;
     display: flex;
     flex-direction: column;
-    width: 100%;
-    min-width: 125px;
-    height: auto;
+    justify-content: space-between;
+    grid-area: nav;
+    height: 100dvh;
+    min-width: 150px;
     background: #08045c;
+    padding: 10px;
+    transition: all .7s ease;
 }
 
-nav a {
-    text-decoration: none;
-    color: white;
+.nav_list {
+    display: flex;
+    flex-direction: column;
+    list-style-type: none;
+    gap: 5px;
+    transition: all .7s ease;
+}
+
+.nav_item {
+    display: flex;
+    align-items: center;
     padding: 12px;
-    font-size: 13px;
+    border-radius: 6px;
 }
 
-nav a:hover {
+.nav_item.active {
     background: #1d1890;
+}
+
+.nav_item:hover {
+    background: #6f6bb4;
+}
+
+.nav_link {
+    display: flex;
+    align-items: center;
+    color: white;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.nav_link i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
 }
 
 main {
@@ -90,14 +123,14 @@ tr:hover {
     background: #fff;
     padding: 20px;
     border-radius: 8px;
-    width: 300px;
+    max-width: 25%;
+    min-width: 300px;
     text-align: center;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     font-family: Arial, sans-serif;
 }
 
 .alert-box h2 {
-    margin: 0 0 10px;
     font-size: 18px;
     color: #333;
 }
@@ -118,22 +151,40 @@ tr:hover {
 .title_box {
     display: flex;
     flex-direction: row;
-    text-align: center;
-    align-items: center;
+}
+
+nav.abrirNav {
+    min-width: 137px;
+}
+
+nav.abrirNav .item_descricao {
+    width: 100%;
+}
+
+nav.abrirNav .nav_link {
+    justify-content: flex-start;
+    gap: 5px;
 }
 
 @media only screen and (max-width: 703px) {
-    body {
-        display: flex;
-        flex-direction: column;
-    }
 
     header span {
         display: block;
     }
 
-    nav a,
     nav {
-        display: none;
+        min-width: 0px;
+        transition: all .7s ease;
+    }
+
+    .nav.link {
+        justify-content: center;
+    }
+
+    .item_descricao {
+        white-space: nowrap;
+        width: 0px;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }

@@ -1,3 +1,8 @@
+document.getElementById("abrirMenu").addEventListener("click", function () {
+  var nav = document.querySelector("nav");
+  nav.classList.toggle("abrirNav");
+});
+
 function showAlert(titulo, msg) {
   document.getElementById("alertTitulo").textContent = titulo;
   document.getElementById("alertMsg").textContent = msg;

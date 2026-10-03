@@ -9,3 +9,14 @@
     flex-direction: row;
     border-radius: 10px;
 }
+
+.barra_pesquisa input {
+    box-shadow: none;
+    border: none;
+    border-radius: none;
+}
+
+i {
+    width: 20px;
+    height: 20px;
+}

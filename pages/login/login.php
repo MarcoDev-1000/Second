@@ -1,5 +1,8 @@
 <?php
-session_start();
+
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
 
 require_once __DIR__ . "/../../script/conexao.php";
 
@@ -64,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <i class="fa-solid fa-lock"></i>
                 <input type="password" name="senha" placeholder="Senha" minlength="8" required>
             </div>
-            <?php if (isset($erroSenha)) echo "<p style='text-align: center;' class='info'><strong>$erroSenha</strong></p>" ?>
+            <?php if (isset($erroSenha)) echo "<p class='info'><strong>$erroSenha</strong></p>" ?>
             <br>
             <p style="text-align: center;">Esqueceu sua senha?<a href="red_senha.php">redefini-la</a></p>
             <br>

@@ -25,6 +25,11 @@ textarea {
     padding: 10px;
 }
 
+.title_box i {
+    font-size: 1.125rem;
+    margin-right: 10px;
+}
+
 .box_input input {
     box-shadow: none;
     padding: 10px 10px 10px 0px;
@@ -122,10 +127,6 @@ dialog[open] {
 
 dialog::backdrop {
     background: rgba(0, 0, 0, 0.5);
-}
-
-.icon_info {
-    padding: 10px
 }
 
 @keyframes aparecer {

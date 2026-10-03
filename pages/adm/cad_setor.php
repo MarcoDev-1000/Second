@@ -1,4 +1,6 @@
 <?php
+
+require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {

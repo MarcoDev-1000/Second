@@ -1,8 +1,8 @@
 <?php
 
+require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
 
-// If ?id= is provided, load user to edit
 $editMode = false;
 $editUser = null;
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {

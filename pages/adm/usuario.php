@@ -1,19 +1,6 @@
 <?php
 
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
-
-/*
-if (!isset($_SESSION["id_usuario"])) {
-    header("Location: ../login/login.php");
-    exit;
-}
-if ($_SESSION['adm_permissao'] != 1) {
-    header("Location: ../user/index.php");
-    exit;
-    }
-*/
+require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "GET") {
@@ -73,7 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
             <form action="" method="get">
                 <div class="barra_pesquisa">
                     <button class="pesquisa" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                    <input style="border: none;" type="text" name="pesquisa" placeholder="Nome, Email ou Setor">
+                    <input type="text" name="pesquisa" placeholder="Nome, Email ou Setor">
                 </div>
             </form>
             <table>
