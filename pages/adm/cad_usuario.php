@@ -29,15 +29,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $senha = isset($_POST["senha"]) ? trim($_POST["senha"]) : '';
     $status = isset($_POST["status"]) ? (int) $_POST["status"] : 1;
 
+    $sqlCheck = "SELECT nome_set FROM setores WHERE nome_set = ?";
+    $stmtCheck = $conn->prepare($sqlCheck);
+    if ($stmtCheck) {
+        $stmtCheck->bind_param("s", $setor);
+        $stmtCheck->execute();
+        $resultCheck = $stmtCheck->get_result();
+        if ($resultCheck && $resultCheck->num_rows === 0) {
+            $msgErro = "Setor inválido";
+            $stmtCheck->close();
+            exit;
+        }
+        $stmtCheck->close();
+    } else {
+        $msgErro = "Erro ao verificar o setor";
+        exit;
+    }
+
     if (empty($nome) || empty($email) || ($id_usuario === 0 && empty($senha))) {
         $msgErro = "Campos obrigatórios não preenchidos";
-    }
-
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $msgErro_email = "Email inválido";
-    }
-
-    if ($id_usuario > 0) {
+    } elseif ($id_usuario > 0) {
         // Update existing user. Password is optional — only update if provided.
         if ($senha !== '') {
             $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
