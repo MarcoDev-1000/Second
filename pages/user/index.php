@@ -11,6 +11,15 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                                 ON u.id_usuario = a.id_usuario
                                 ORDER BY data_ini ASC");
 
+$hoje = new DateTime("now", new DateTimeZone('America/Sao_Paulo'));
+$formatador = new IntlDateFormatter(
+    'pt_BR',
+    IntlDateFormatter::FULL,
+    IntlDateFormatter::NONE,
+    'America/Sao_Paulo',
+    IntlDateFormatter::GREGORIAN,
+    "EEEE, d 'de' MMMM 'de' yyyy"
+);
 ?>
 
 <!DOCTYPE html>
@@ -30,6 +39,10 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
     <?php include("../../includes/nav_user.php") ?>
     <main>
         <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
+        <div class="data">
+            <i class="fa-regular fa-calendar"></i>
+            <h3 id="data_atual"><?php echo $formatador->format($hoje); ?></h3>
+        </div>
         <button onclick="document.getElementById('modal_add_event').showModal()">Criar agendamento</button>
         <br>
         <br>

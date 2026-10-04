@@ -1,5 +1,8 @@
 <nav>
     <ul class="nav_list">
+        <div class="perfil">
+            <img class="foto_perfil" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
+        </div>
         <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'index.php') echo 'active'; ?>">
             <a class="nav_link" href="index.php">
                 <i class="fa-solid fa-house"></i>

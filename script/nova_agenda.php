@@ -21,24 +21,33 @@ $data_final = $_POST['data_final'] ?? '';
 $hora_final = $_POST['hora_final'] ?? '';
 $descricao = trim($_POST['descricao'] ?? 'Sem descrição');
 
-$data_inicio_format = DateTime::createFromFormat('Y-m-d', $data_inicio);
-$data_final_format = DateTime::createFromFormat('Y-m-d', $data_final);
-
-
-if (!$data_inicio_format || $data_inicio_format->format('Y-m-d') !== $data_inicio) {
-    header("Location: index.php?erro=data_inicio");
-    exit;
+function validarData(string $data)
+{
+    $data = trim($data);
+    $dataFormatada = DateTime::createFromFormat('!Y-m-d', $data);
+    if (!$dataFormatada) {
+        return false;
+    }
+    $erros = DateTime::getLastErrors();
+    if ($erros !== false && ($erros['warning_count'] > 0 || $erros['error_count'] > 0)) {
+        return false;
+    }
+    return $dataFormatada->format('Y-m-d') === $data;
 }
 
-if (!$data_final_format || $data_final_format->format('Y-m-d') !== $data_final) {
-    header("Location: index.php?erro=data_final");
+if (!validarData($data_inicio)) {
+    header("Location: ../pages/user/index.php?erro=data_inicio");
+    exit;
+}
+if (!validarData($data_final)) {
+    header("Location: ../pages/user/index.php?erro=data_final");
     exit;
 }
 
 $ini = new DateTime("$data_inicio $hora_inicio", new DateTimeZone("America/Sao_paulo"));
 $fim = new DateTime("$data_final $hora_final", new DateTimeZone("America/Sao_paulo"));
 if ($fim <= $ini) {
-    header("Location: index.php?erro=horario");
+    header("Location: ../pages/user/index.php?erro=horario");
     exit;
 }
 
@@ -58,7 +67,7 @@ $row = $result->fetch_assoc();
 if (!$row) {
     $result->free();
     $stmt_sala->close();
-    header("Location: index.php?erro=sala");
+    header("Location: ../pages/user/index.php?erro=sala");
     exit;
 }
 
@@ -73,7 +82,7 @@ $stmt->bind_param("iissss", $id_usuario, $sala, $titulo, $dateTime_ini, $dateTim
 
 if (!$stmt->execute()) {
     $stmt->close();
-    header("Location: index.php?erro=agendamento");
+    header("Location: ../pages/user/index.php?erro=agendamento");
     exit;
 }
 
@@ -90,7 +99,7 @@ if (!$service) {
     $stmt_delete->bind_param("i", $id_agenda);
     $stmt_delete->execute();
     $stmt_delete->close();
-    header("Location: index.php?erro=google_nao_conectado");
+    header("Location: ../pages/user/index.php?erro=google_nao_conectado");
     exit;
 }
 
@@ -126,7 +135,7 @@ try {
     $stmt_delete->bind_param("i", $id_agenda);
     $stmt_delete->execute();
     $stmt_delete->close();
-    header("Location: index.php?erro=google_evento");
+    header("Location: ../pages/user/index.php?erro=google_evento");
     exit;
 }
 
@@ -138,5 +147,5 @@ $stmt_update = $conn->prepare($sql_update);
 $stmt_update->bind_param("si", $id_google_event, $id_agenda);
 $stmt_update->execute();
 $stmt_update->close();
-header("Location: index.php?sucesso=agenda_criada");
+header("Location: ../pages/user/index.php?sucesso=agenda_criada");
 exit;
