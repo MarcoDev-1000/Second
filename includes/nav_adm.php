@@ -34,6 +34,7 @@
 
     </ul>
     <ul class="nav_list">
+        <hr>
         <li class="nav_item">
             <a class="nav_link" href="../../script/logout.php" onclick="return confirm('Você tem certeza que deseja sair?')">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
