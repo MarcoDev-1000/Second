@@ -20,17 +20,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if ($row = $result->fetch_assoc()) {
         if (password_verify($senha, $row['senha'])) {
             if ((int)$row['adm_permissao'] === 1) {
-                $_SESSION['id_usuario'] = $row['id_usuario'];
-                $_SESSION['nome'] = $row['nome'];
+                $_SESSION['id_usuario'] = $row['id_usuario'] ?? null;
+                $_SESSION['nome'] = $row['nome'] ?? "Visitante";
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
-                $_SESSION['nome_set'] = $row['nome_set'];
+                $_SESSION['nome_set'] = $row['nome_set'] ?? "Não informado";
                 header("Location: ../adm/index.php");
                 exit;
             } else {
-                $_SESSION['id_usuario'] = $row['id_usuario'];
-                $_SESSION['nome'] = $row['nome'];
+                $_SESSION['id_usuario'] = $row['id_usuario'] ?? null;
+                $_SESSION['nome'] = $row['nome'] ?? "Visitante";
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
-                $_SESSION['nome_set'] = $row['nome_set'];
+                $_SESSION['nome_set'] = $row['nome_set'] ?? "Não informado";
                 header("Location: ../user/index.php");
                 exit;
             }

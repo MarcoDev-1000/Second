@@ -38,7 +38,7 @@ $formatador = new IntlDateFormatter(
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!</h2>
+        <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8'); ?>!</h2>
         <div class="data">
             <i class="fa-regular fa-calendar"></i>
             <h3 id="data_atual"><?php echo $formatador->format($hoje); ?></h3>

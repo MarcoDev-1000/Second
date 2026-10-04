@@ -21,7 +21,7 @@ if ($id_agenda <= 0) {
     exit;
 }
 
-$sql = "SELECT google_event_id
+$sql = "SELECT id_google_event
         FROM agenda
         WHERE id_agenda = ?
         AND id_usuario = ?";

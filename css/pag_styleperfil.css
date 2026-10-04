@@ -1,0 +1,139 @@
+.perfil-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.perfil-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.perfil-identificacao {
+    min-width: 0;
+}
+
+.perfil-identificacao h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.perfil-identificacao p {
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+}
+
+.perfil-content {
+    padding: 32px 38px;
+}
+
+.perfil-section-title {
+    color: #17324d;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 22px;
+}
+
+.perfil-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 35px;
+}
+
+.perfil-item {
+    min-width: 0;
+}
+
+.perfil-label {
+    display: block;
+    color: #78899a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.perfil-item p {
+    color: #263d52;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Separador */
+
+.perfil-divider {
+    height: 1px;
+    background: #e9eef3;
+    margin: 32px 0;
+}
+
+/* Ações */
+
+.perfil-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 38px;
+    background: #f8fafc;
+    border-top: 1px solid #e9eef3;
+}
+
+.perfil-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.perfil-button span {
+    font-size: 1.1rem;
+}
+
+.perfil-button:hover {
+    transform: translateY(-2px);
+}
+
+.perfil-button:focus-visible {
+    outline: 3px solid #6baee7;
+    outline-offset: 3px;
+}
+
+.perfil-button-primary {
+    color: #fff;
+    background: #2369a6;
+    box-shadow: 0 3px 8px rgba(35, 105, 166, 0.15);
+}
+
+.perfil-button-primary:hover {
+    background: #185486;
+}
+
+.perfil-button-secondary {
+    color: #24435e;
+    background: #fff;
+    border: 1px solid #cbd7e2;
+}
+
+.perfil-button-secondary:hover {
+    background: #edf3f8;
+}

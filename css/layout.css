@@ -111,7 +111,7 @@ nav {
 main {
     display: flex;
     flex-direction: column;
-    min-width: 50dvw;
+    width: 100%;
     grid-area: main;
     padding: 25px 40px;
 }

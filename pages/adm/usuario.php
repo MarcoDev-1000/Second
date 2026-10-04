@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                          u.status
                   FROM usuarios u
                   INNER JOIN setores s
-                      ON u.setor = s.id_setor
+                      ON u.id_setor = s.id_setor
                   WHERE u.nome LIKE ?
                      OR s.nome_set LIKE ?
                      OR u.email LIKE ?";

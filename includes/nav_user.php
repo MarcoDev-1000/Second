@@ -1,6 +1,6 @@
 <nav>
     <ul class="nav_list">
-        <a href="perfil.php" class="perfil">
+        <a href="perfil.php" title="Perfil do usuário" class="perfil">
             <img class="foto_perfil" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
             <div class="descricao_perfil">
                 <span class="nome_perfil"><?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, "UTF-8") ?></span>

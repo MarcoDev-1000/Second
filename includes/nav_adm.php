@@ -1,6 +1,6 @@
 <nav>
     <ul class="nav_list">
-        <a href="perfil.php" class="perfil">
+        <a href="perfil.php" title="Perfil do usuário" class="perfil">
             <img class="foto_perfil" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
             <div class="descricao_perfil">
                 <span class="nome_perfil"><?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, "UTF-8") ?></span>
@@ -14,7 +14,7 @@
             </a>
         </li>
         <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'calendario.php') echo 'active'; ?>">
-            <a class="nav_link" href="">
+            <a class="nav_link" href="calendario.php">
                 <i class="fa-regular fa-calendar"></i>
                 <span class="item_descricao">Calendário</span>
             </a>
@@ -26,7 +26,7 @@
             </a>
         </li>
         <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'configuracao.php') echo 'active'; ?>">
-            <a class="nav_link" href="">
+            <a class="nav_link" href="configuracao.php">
                 <i class="fa-solid fa-gear"></i>
                 <span class="item_descricao">Configurações</span>
             </a>
