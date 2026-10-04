@@ -91,8 +91,6 @@ $stmt->close();
 
 $service = obterGoogleCalendar($conn, $id_usuario);
 if (!$service) {
-    header("Location: ../script/google_login.php");
-    exit;
     $sql_delete = "DELETE FROM agenda
                    WHERE id_agenda = ?";
     $stmt_delete = $conn->prepare($sql_delete);
