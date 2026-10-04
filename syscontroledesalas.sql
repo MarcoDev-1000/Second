@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS `setores` (
 CREATE TABLE IF NOT EXISTS `usuarios` (
    `id_usuario` int AUTO_INCREMENT PRIMARY KEY,
    `nome` varchar(100) NOT NULL,
-   `setor` int NOT NULL,
+   `id_setor` int NOT NULL,
    `email` varchar(100) UNIQUE NOT NULL,
    `tel` char(11) DEFAULT NULL,
    `data_nasc` date DEFAULT NULL,

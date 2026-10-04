@@ -54,7 +54,6 @@ textarea {
     gap: clamp(2%, 2dvw, 10%);
 }
 
-
 button,
 .button {
     text-decoration-line: none;
@@ -109,24 +108,6 @@ button,
 .pesquisa {
     width: 0;
     padding: 0;
-}
-
-dialog {
-    margin: auto;
-    width: 50dvw;
-    padding: 20px;
-    text-align: center;
-    border: none;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-dialog[open] {
-    animation: aparecer 0.7 ease;
-}
-
-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.5);
 }
 
 @keyframes aparecer {

@@ -1,8 +1,12 @@
 <nav>
     <ul class="nav_list">
-        <div class="perfil">
+        <a href="perfil.php" class="perfil">
             <img class="foto_perfil" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
-        </div>
+            <div class="descricao_perfil">
+                <span class="nome_perfil"><?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, "UTF-8") ?></span>
+                <p class="setor_perfil"><?php echo htmlspecialchars($_SESSION['nome_set'], ENT_QUOTES, "UTF-8") ?></p>
+            </div>
+        </a>
         <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'index.php') echo 'active'; ?>">
             <a class="nav_link" href="index.php">
                 <i class="fa-solid fa-house"></i>

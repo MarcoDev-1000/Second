@@ -10,7 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = $_POST['email'] ?? '';
     $senha = $_POST['senha'] ?? '';
 
-    $sql = "SELECT id_usuario, nome, senha, adm_permissao FROM usuarios WHERE email = ?";
+    $sql = "SELECT u.id_usuario, u.nome, u.senha, u.adm_permissao, s.nome_set FROM usuarios u
+            inner join setores s on u.id_setor = s.id_setor
+            WHERE u.email = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("s", $email);
     $stmt->execute();
@@ -21,12 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $_SESSION['id_usuario'] = $row['id_usuario'];
                 $_SESSION['nome'] = $row['nome'];
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
+                $_SESSION['nome_set'] = $row['nome_set'];
                 header("Location: ../adm/index.php");
                 exit;
             } else {
                 $_SESSION['id_usuario'] = $row['id_usuario'];
                 $_SESSION['nome'] = $row['nome'];
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
+                $_SESSION['nome_set'] = $row['nome_set'];
                 header("Location: ../user/index.php");
                 exit;
             }

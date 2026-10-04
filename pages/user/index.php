@@ -122,7 +122,7 @@ $formatador = new IntlDateFormatter(
                 <h3>Adicionando evento</h3>
                 <button onclick="document.getElementById('modal_add_event').close()">&#88;</button>
             </div>
-            <form action="" method="post">
+            <form action="../../script/nova_agenda.php" method="post">
                 <label class="info_titulo">
                     Título: <br>
                     <input type="text" name="titulo" required>
@@ -165,7 +165,7 @@ $formatador = new IntlDateFormatter(
                 <strong class="msg_ok"><?php if (isset($msgOk)) echo $msgOk ?></strong>
                 <div class="box_button">
                     <button type="button" class="vermelho" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
-                    <a href="../../script/nova_agenda.php" class="button verde">Adicionar</a>
+                    <button class="button verde">Adicionar</button>
                 </div>
             </form>
         </dialog>
