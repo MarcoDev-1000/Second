@@ -56,6 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
+        <h2>Usuários</h2>
         <section>
             <form action="" method="get">
                 <div class="barra_pesquisa">

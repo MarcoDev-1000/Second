@@ -20,7 +20,6 @@ header {
 header span {
     display: none;
     font-size: 25px;
-    color: white;
 }
 
 nav {
@@ -41,6 +40,7 @@ nav {
     justify-content: center;
     align-items: center;
     margin-bottom: 20px;
+    gap: 10px;
     text-decoration: none;
 }
 
@@ -75,7 +75,6 @@ nav {
 .nav_item {
     display: flex;
     align-items: center;
-    padding: 12px;
     border-radius: 6px;
     cursor: pointer;
 }
@@ -94,6 +93,7 @@ nav {
     color: white;
     width: 100%;
     height: 100%;
+    padding: 12px;
     text-decoration: none;
     font-size: 14px;
 }
@@ -224,6 +224,10 @@ nav.abrirNav .perfil {
 
     .nav.link {
         justify-content: center;
+    }
+
+    nav.abrirNav .perfil {
+        gap: 0;
     }
 
     .item_descricao {

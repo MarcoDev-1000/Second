@@ -52,22 +52,24 @@ if ($usuario['adm_permissao'] == 1) {
 <body>
     <?php include("../../includes/header.php"); ?>
     <?php include("../../includes/nav_adm.php"); ?>
-
     <main>
         <h2>Perfil do usuário</h2>
-        <section class="perfil-card">
+        <section class="active perfil_menu">
             <div class="perfil-actions">
-                <a class="perfil-button perfil-button-primary" href="editar_perfil.php">
-                    <span>✎</span>
+                <a class="button perfil-button perfil-button-primary" href="editar_perfil.php">
+                    <i class="fa-regular fa-pen-to-square"></i>
                     Editar perfil
                 </a>
 
-                <a class="perfil-button perfil-button-secondary" href="alterar_senha.php">
-                    <span>⚿</span>
+                <a class="button perfil-button perfil-button-secondary" href="alterar_senha.php">
+                    <i class="fa-solid fa-key"></i>
                     Alterar senha
                 </a>
             </div>
-            <div class="perfil-banner">
+            <div class="perfil_banner">
+                <div class="perfil_foto">
+                    <img class="perfil-avatar" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
+                </div>
                 <div class="perfil-identificacao">
                     <h3>
                         <?php echo htmlspecialchars($usuario['nome'], ENT_QUOTES, 'UTF-8'); ?>
@@ -123,6 +125,12 @@ if ($usuario['adm_permissao'] == 1) {
                     </div>
                 </div>
             </div>
+        </section>
+        <section class="perfil_nova_senha">
+
+        </section>
+        <section class="perfil_editar">
+
         </section>
     </main>
     <?php include("../../includes/mensagem.php") ?>

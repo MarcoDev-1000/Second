@@ -56,16 +56,21 @@ textarea {
 
 button,
 .button {
-    text-decoration-line: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     background-color: white;
     text-align: center;
     border: none;
     color: inherit;
-    font-size: 14px;
+    font-size: 0.9rem;
     border-radius: 6px;
     padding: 10px;
     width: 100%;
+    min-height: 44px;
     box-shadow: 0px 6px 4px 0px #00000030;
+    font-weight: 600;
 }
 
 .status {
