@@ -125,6 +125,8 @@ if ($usuario['adm_permissao'] == 1) {
             </div>
         </section>
     </main>
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>

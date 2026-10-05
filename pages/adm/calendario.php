@@ -22,7 +22,8 @@ require_once __DIR__ . "/../../script/conexao.php";
     <main>
 
     </main>
-
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>

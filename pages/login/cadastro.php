@@ -113,6 +113,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <p>Já tem conta? <a href="login.php">Faça login</a></p>
         </form>
     </section>
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>

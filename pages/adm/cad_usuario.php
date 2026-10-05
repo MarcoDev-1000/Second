@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
         // Create new user
         $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO usuarios (nome, email, setor, adm_permissao, senha, status) VALUES (?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO usuarios (nome, email, id_setor, adm_permissao, senha, status) VALUES (?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
         if ($stmt) {
             $stmt->bind_param("ssiisi", $nome, $email, $setor, $adm, $senhaHash, $status);
@@ -150,7 +150,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </form>
         </section>
     </main>
-
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>

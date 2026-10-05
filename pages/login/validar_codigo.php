@@ -95,6 +95,8 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             </div>
         </form>
     </section>
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>

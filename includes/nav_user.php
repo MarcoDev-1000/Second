@@ -2,7 +2,7 @@
     <ul class="nav_list">
         <a href="perfil.php" title="Perfil do usuário" class="perfil">
             <img class="foto_perfil" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
-            <div class="descricao_perfil">
+            <div class="item_descricao descricao_perfil">
                 <span class="nome_perfil"><?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, "UTF-8") ?></span>
                 <p class="setor_perfil"><?php echo htmlspecialchars($_SESSION['nome_set'], ENT_QUOTES, "UTF-8") ?></p>
             </div>

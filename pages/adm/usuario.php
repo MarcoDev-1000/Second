@@ -46,9 +46,9 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Usuários - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleIndex.css">
-    <link rel="stylesheet" href="../../css/pag_usuarioadm.css">
+    <link rel="stylesheet" href="../../css/union.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/pag_usuarioadm.css?v=<?php echo time() ?>">
     <?php include("../../includes/website_icon.php") ?>
 </head>
 
@@ -99,7 +99,8 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
             </table>
         </section>
     </main>
-
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>

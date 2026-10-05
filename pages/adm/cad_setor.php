@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         </section>
     </main>
     <?php include("../../includes/mensagem.php") ?>
-    <script src="/script/script.js"></script>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>

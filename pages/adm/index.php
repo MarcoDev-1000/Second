@@ -137,7 +137,8 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
             </div>
         </section>
     </main>
-    <script src="../../script/funcoes.js"></script>
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>
