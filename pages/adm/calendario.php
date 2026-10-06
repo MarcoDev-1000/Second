@@ -20,7 +20,7 @@ require_once __DIR__ . "/../../script/conexao.php";
 
 <body>
     <?php include("../../includes/header.php") ?>
-    <?php include("../../includes/nav_user.php") ?>
+    <?php include("../../includes/nav_adm.php") ?>
     <main>
         <div id='calendar'></div>
     </main>
