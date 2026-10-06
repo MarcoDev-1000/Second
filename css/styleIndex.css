@@ -78,8 +78,19 @@ h2 {
   justify-content: space-between;
 }
 
-.div_header button {
-  width: 1rem;
+.btn-modal-close {
+  padding: 10px;
+  width: 30px;
+  border: 1px solid #0000009c;
+  box-shadow: none;
+  transition: all 0.5s ease;
+}
+
+.btn-modal-close:hover {
+  transform: scale(1.08);
+  color: #a42020;
+  background-color: #FF9696;
+  border: none;
 }
 
 .info_agendamento {

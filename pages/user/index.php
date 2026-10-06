@@ -120,7 +120,7 @@ $formatador = new IntlDateFormatter(
         <dialog id="modal_add_event">
             <div class="div_header">
                 <h3>Adicionando evento</h3>
-                <button onclick="document.getElementById('modal_add_event').close()">&#88;</button>
+                <button class="btn-modal-close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
             </div>
             <form action="../../script/nova_agenda.php" method="post">
                 <label class="info_titulo">
@@ -172,7 +172,7 @@ $formatador = new IntlDateFormatter(
         <dialog id="modal_list_event">
             <div class="div_header">
                 <h3>Informações do agendamento</h3>
-                <button type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
+                <button class="btn-modal-close" type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
             </div>
             <form class="info_agendamento" method="POST">
                 <label class="info_titulo">
