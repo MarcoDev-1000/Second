@@ -27,3 +27,4 @@ jobs:
             **/.github/**
             **/.env
             **/.env.*
+            **/.vendor.*
