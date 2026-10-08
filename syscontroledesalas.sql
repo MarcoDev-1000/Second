@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
    `adm_permissao` tinyint(1) NOT NULL,
    `senha` varchar(255) NOT NULL,
    `status` tinyint(1) DEFAULT '1',
-   CONSTRAINT `usuarios_ibfk_1` FOREIGN KEY (`setor`) REFERENCES `setores` (`id_setor`)
+   CONSTRAINT `usuarios_ibfk_1` FOREIGN KEY(`id_setor`) REFERENCES `setores` (`id_setor`)
  ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `salas` (

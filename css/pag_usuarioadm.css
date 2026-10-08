@@ -1,43 +1,72 @@
 .pesquisa {
-    padding: 10px;
-    width: 2rem;
-    box-shadow: none;
+  padding: 10px;
+  width: 2rem;
+  box-shadow: none;
 }
 
 .barra_pesquisa {
-    display: flex;
-    flex-direction: row;
-    border-radius: 10px;
+  display: flex;
+  flex-direction: row;
+  border-radius: 10px;
 }
 
 .barra_pesquisa input {
-    box-shadow: none;
-    border: none;
-    border-radius: none;
+  box-shadow: none;
+  border: none;
+  border-radius: none;
 }
 
 i {
-    width: 20px;
-    height: 20px;
+  width: 20px;
+  height: 20px;
 }
 
 th,
 td {
-    padding: 8px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
 }
 
 th {
-    background-color: #08045c;
-    color: #fff;
-    padding: 10px;
+  background-color: #bdbdbd;
+  color: #fff;
+  padding: 10px;
 }
 
-tr:nth-child(1) {
-    border-radius: 10px 10px 0 0;
+tr {
+  background-color: #f1f1f1;
+  transition: all 0.5s ease;
 }
 
-tr:hover {
-    background-color: #f9f9f9;
+.body_content:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.body_content:hover {
+  background-color: #dddcdc;
+  transform: scale(1.02);
+}
+
+.action {
+  width: 44px;
+  background-color: transparent;
+  box-shadow: none;
+  transition: all 0.5s ease;
+}
+
+.action i {
+  font-size: 22px;
+}
+
+.edit:hover {
+  color: #a2a420;
+  background-color: #fffd96;
+  transform: scale(1.02);
+}
+
+.del:hover {
+  color: #ffabab;
+  background-color: #ff0000;
+  transform: scale(1.02);
 }

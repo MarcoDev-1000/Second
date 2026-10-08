@@ -12,9 +12,9 @@ require_once __DIR__ . "/../../script/conexao.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configurações - Firjan</title>
 
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleIndex.css">
-    <link rel="stylesheet" href="../../css/pag_styleconfig.css">
+    <link rel="stylesheet" href="../../css/union.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/pag_styleconfig.css?v=<?php echo time() ?>">
 
     <?php include("../../includes/website_icon.php") ?>
 </head>

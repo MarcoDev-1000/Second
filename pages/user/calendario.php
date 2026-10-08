@@ -11,7 +11,7 @@ require_once __DIR__ . "/../../script/conexao.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendário - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
+    <link rel="stylesheet" href="../../css/union.css?v=<?php echo time() ?>">
     <link rel='stylesheet' href='../../script/fullcalendar/dist/skeleton.css' />
     <link rel='stylesheet' href='../../script/fullcalendar/dist/themes/classic/theme.css' />
     <link rel='stylesheet' href='../../script/fullcalendar/dist/themes/classic/palette.css' />

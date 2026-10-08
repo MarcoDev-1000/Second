@@ -87,8 +87,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de usuários - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleIndex.css">
+    <link rel="stylesheet" href="../../css/union.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
     <?php include("../../includes/website_icon.php") ?>
     <style>
         form {
@@ -114,7 +114,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     value="<?php echo $editMode ? htmlspecialchars($editUser['nome'], ENT_QUOTES) : ''; ?>">
                 <label>Setor:</label>
                 <input list="sel_set" name="setor" placeholder="Selecione o setor" required
-                    value="<?php echo $editMode ? htmlspecialchars($editUser['setor'], ENT_QUOTES) : ''; ?>">
+                    value="<?php echo $editMode ? htmlspecialchars($editUser['id_setor'], ENT_QUOTES) : ''; ?>">
                 <datalist id="sel_set">
                     <select name="setor">
                         <?php

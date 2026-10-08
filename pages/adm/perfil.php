@@ -42,9 +42,9 @@ if ($usuario['adm_permissao'] == 1) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil - Firjan</title>
 
-    <link rel="stylesheet" href="../../css/union.css">
-    <link rel="stylesheet" href="../../css/styleIndex.css">
-    <link rel="stylesheet" href="../../css/pag_styleperfil.css">
+    <link rel="stylesheet" href="../../css/union.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/pag_styleperfil.css?v=<?php echo time() ?>">
 
     <?php include("../../includes/website_icon.php"); ?>
 </head>

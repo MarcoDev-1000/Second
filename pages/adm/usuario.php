@@ -64,40 +64,159 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                     <input type="text" name="pesquisa" placeholder="Nome, Email ou Setor">
                 </div>
             </form>
-            <table>
-                <tbody>
-                    <?php
-                    if ($result->num_rows > 0) {
-                        echo "<tr>
+            
+            <div>
+                <table>
+                    <tbody>
+                        <?php
+                        if ($result->num_rows > 0) {
+                            echo "<tr>
                          <th scope='col'>Nome</th>
                          <th scope='col'>Setor</th>
                          <th scope='col'>Status</th>
                          <th scope='col'>Ações</th>
                      </tr>";
-                        while ($row = $result->fetch_assoc()) {
+                            while ($usuarios = $result->fetch_assoc()) {
 
-                            if ((int)$row['status'] == 1) {
-                                $row['status'] = "Ativo";
-                            } else {
-                                $row['status'] = "Inativo";
-                            }
+                                if ((int)$usuarios['status'] == 1) {
+                                    $class_status = "status verde";
+                                    $usuarios['status'] = "Ativo";
+                                } else {
+                                    $class_status = "status vermelho";
+                                    $usuarios['status'] = "Inativo";
+                                }
 
-                            echo "<tr>
-                             <td>" . $row['nome'] . "<br>" . $row['email'] . "</td>
-                             <td>" . $row['nome_set'] . "</td>
-                             <td>" . $row['status'] . "</td>
+                                echo "<tr class='body_content'>
+                             <td><h3>" . $usuarios['nome'] . "</h3><small>" . $usuarios['email'] . "</small></td>
+                             <td>" . $usuarios['nome_set'] . "</td>
+                             <td><span class='status " . $class_status . "'>" . $usuarios['status'] . "</span></td>
                              <td>
-                                    <a class='button' href='cad_usuario.php?id=" . $row['id_usuario'] . "'>Editar</a>
-                                    <a class='button' href='../../script/excluir_usuario.php?id=" . $row['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\">Excluir</a>
+                                    <a class='button action edit' href='cad_usuario.php?id=" . $usuarios['id_usuario'] . "'><i class='fa-regular fa-pen-to-square'></i></a>
+                                    <a class='button action del' href='../../script/excluir_usuario.php?id=" . $usuarios['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\"><i class='fa-regular fa-trash-can'></i></a>
                              </td>
                          </tr>";
+                            }
+                        } else {
+                            echo "<p>Nenhuma conta foi encontrada</p>";
                         }
-                    } else {
-                        echo "<p>Nenhuma conta foi encontrada</p>";
-                    }
-                    ?>
-                </tbody>
-            </table>
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <table>
+                    <tbody>
+                        <?php
+                        if ($result->num_rows > 0) {
+                            echo "<tr>
+                         <th scope='col'>Nome</th>
+                         <th scope='col'>Setor</th>
+                         <th scope='col'>Status</th>
+                         <th scope='col'>Ações</th>
+                     </tr>";
+                            while ($usuarios = $result->fetch_assoc()) {
+
+                                if ((int)$usuarios['status'] == 1) {
+                                    $class_status = "status verde";
+                                    $usuarios['status'] = "Ativo";
+                                } else {
+                                    $class_status = "status vermelho";
+                                    $usuarios['status'] = "Inativo";
+                                }
+
+                                echo "<tr class='body_content'>
+                             <td><h3>" . $usuarios['nome'] . "</h3><small>" . $usuarios['email'] . "</small></td>
+                             <td>" . $usuarios['nome_set'] . "</td>
+                             <td><span class='status " . $class_status . "'>" . $usuarios['status'] . "</span></td>
+                             <td>
+                                    <a class='button action edit' href='cad_usuario.php?id=" . $usuarios['id_usuario'] . "'><i class='fa-regular fa-pen-to-square'></i></a>
+                                    <a class='button action del' href='../../script/excluir_usuario.php?id=" . $usuarios['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\"><i class='fa-regular fa-trash-can'></i></a>
+                             </td>
+                         </tr>";
+                            }
+                        } else {
+                            echo "<p>Nenhuma conta foi encontrada</p>";
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <table>
+                    <tbody>
+                        <?php
+                        if ($result->num_rows > 0) {
+                            echo "<tr>
+                         <th scope='col'>Nome</th>
+                         <th scope='col'>Setor</th>
+                         <th scope='col'>Status</th>
+                         <th scope='col'>Ações</th>
+                     </tr>";
+                            while ($usuarios = $result->fetch_assoc()) {
+
+                                if ((int)$usuarios['status'] == 1) {
+                                    $class_status = "status verde";
+                                    $usuarios['status'] = "Ativo";
+                                } else {
+                                    $class_status = "status vermelho";
+                                    $usuarios['status'] = "Inativo";
+                                }
+
+                                echo "<tr class='body_content'>
+                             <td><h3>" . $usuarios['nome'] . "</h3><small>" . $usuarios['email'] . "</small></td>
+                             <td>" . $usuarios['nome_set'] . "</td>
+                             <td><span class='status " . $class_status . "'>" . $usuarios['status'] . "</span></td>
+                             <td>
+                                    <a class='button action edit' href='cad_usuario.php?id=" . $usuarios['id_usuario'] . "'><i class='fa-regular fa-pen-to-square'></i></a>
+                                    <a class='button action del' href='../../script/excluir_usuario.php?id=" . $usuarios['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\"><i class='fa-regular fa-trash-can'></i></a>
+                             </td>
+                         </tr>";
+                            }
+                        } else {
+                            echo "<p>Nenhuma conta foi encontrada</p>";
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <table>
+                    <tbody>
+                        <?php
+                        if ($result->num_rows > 0) {
+                            echo "<tr>
+                         <th scope='col'>Nome</th>
+                         <th scope='col'>Setor</th>
+                         <th scope='col'>Status</th>
+                         <th scope='col'>Ações</th>
+                     </tr>";
+                            while ($usuarios = $result->fetch_assoc()) {
+
+                                if ((int)$usuarios['status'] == 1) {
+                                    $class_status = "status verde";
+                                    $usuarios['status'] = "Ativo";
+                                } else {
+                                    $class_status = "status vermelho";
+                                    $usuarios['status'] = "Inativo";
+                                }
+
+                                echo "<tr class='body_content'>
+                             <td><h3>" . $usuarios['nome'] . "</h3><small>" . $usuarios['email'] . "</small></td>
+                             <td>" . $usuarios['nome_set'] . "</td>
+                             <td><span class='status " . $class_status . "'>" . $usuarios['status'] . "</span></td>
+                             <td>
+                                    <a class='button action edit' href='cad_usuario.php?id=" . $usuarios['id_usuario'] . "'><i class='fa-regular fa-pen-to-square'></i></a>
+                                    <a class='button action del' href='../../script/excluir_usuario.php?id=" . $usuarios['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\"><i class='fa-regular fa-trash-can'></i></a>
+                             </td>
+                         </tr>";
+                            }
+                        } else {
+                            echo "<p>Nenhuma conta foi encontrada</p>";
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
     <?php include("../../includes/mensagem.php") ?>
