@@ -5,6 +5,7 @@ require_once __DIR__ . "/../../script/conexao.php";
 $result_salas = $conn->prepare("SELECT * FROM salas ORDER BY numero ASC");
 $result_salas->execute();
 $result_salas = $result_salas->get_result();
+$result_salas = $result_salas->fetch_assoc();
 $result_agendas = $conn->prepare("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
@@ -107,17 +108,20 @@ $formatador = new IntlDateFormatter(
             <div class="salas">
                 <?php
 
-                if ($result_salas->num_rows > 0) {
-                    while ($salas = $result_salas->fetch_assoc()) {
+                if (count($result_salas) > 0) {
+
+                    foreach ($result_salas as $sala) {
+
                         echo "<div class='sala'>";
-                        echo "<h4>" . $salas['nome_sala'] . "</h4>";
-                        echo "<p>" . $salas['numero'] . "</p>";
+                        echo "<h4>" . htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') . "</h4>";
+                        echo "<p>" . htmlspecialchars($sala['numero'], ENT_QUOTES, 'UTF-8') . "</p>";
                         echo "</div>";
                     }
-                    $result_salas->close();
                 } else {
+
                     echo "<p>Nenhuma sala foi cadastrada, contate ao seu administrador</p>";
                 }
+
                 ?>
             </div>
         </section>
@@ -135,13 +139,21 @@ $formatador = new IntlDateFormatter(
                     Sala: <br>
                     <select name="sala" required>
                         <?php
-                        if ($result_salas->num_rows > 0) {
-                            while ($sala_ag = $result_salas->fetch_assoc()) {
-                                echo "<option value='{$sala_ag['id_sala']}'>{$sala_ag['nome_sala']} - {$sala_ag['numero']}</option>";
+                        if (count($result_salas) > 0) {
+                            foreach ($result_salas as $sala_ag) {
+
+                                echo "<option value='" .
+                                    htmlspecialchars($sala_ag['id_sala'], ENT_QUOTES, 'UTF-8') .
+                                    "'>" .
+                                    htmlspecialchars($sala_ag['nome_sala'], ENT_QUOTES, 'UTF-8') .
+                                    " - " .
+                                    htmlspecialchars($sala_ag['numero'], ENT_QUOTES, 'UTF-8') .
+                                    "</option>";
                             }
                         } else {
                             echo "<option value='0'>Nenhuma sala foi encontrada</option>";
-                        } ?>
+                        }
+                        ?>
                     </select>
                 </label>
                 <label class="info_data_ini">
