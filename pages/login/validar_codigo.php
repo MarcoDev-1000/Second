@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             <p>para ajudar a proteger a sua conta, nós queremos confirmar se é realmente você que está tentando fazer login.</p>
         </div>
         <form action="" method="POST">
-            <p>Acaba de ser enviado um código de verificação para <?php echo htmlspecialchars($_SESSION['email'], ENT_QUOTES, "UTF-8") ?></p>
+            <p>Acaba de ser enviado um código de verificação para <strong><?php echo htmlspecialchars($_SESSION['email'], ENT_QUOTES, "UTF-8") ?></strong></p>
             <br>
             <input type="number"
                 id="cod"
@@ -88,6 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                 inputmode="numeric"
                 placeholder="000000"
                 required>
+            <br>
             <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?><br>
             <div class="box_button">
                 <a class="button" href="red_senha.php">Voltar</a>

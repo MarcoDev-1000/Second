@@ -41,6 +41,11 @@ legend {
     padding: 0.5rem;
 }
 
+small {
+    color: rgb(95, 95, 95);
+    font-size: 13px;
+}
+
 form button {
     background: #1d1890;
     color: #ffffff;

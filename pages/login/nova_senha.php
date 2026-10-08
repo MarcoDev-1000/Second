@@ -17,6 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
     $stmt = $conn->prepare("UPDATE usuarios SET senha = ? WHERE id_usuario = ?");
     $stmt->bind_param("si", $senhaHash, $_SESSION['id_usuario']);
+
     if ($stmt->execute()) {
         unset($_SESSION["id_usuario"]);
         unset($_SESSION["nome"]);
@@ -42,11 +43,22 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 </head>
 
 <body>
-    <section>
+    <section aria-labelledby="titulo-pagina">
+        <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
+        <div>
+            <h2 id="titulo-pagina">Crie uma nova senha</h2>
+            <br>
+            <p>Seu código foi verificado com sucesso! Agora, escolha uma nova senha para acessar sua conta</p>
+        </div>
         <form action="" method="POST">
-            <label>Nova senha:</label>
-            <input type="password" name="senha" required>
-            <button type="submit">Salvar</button>
+            <p>Redefinição de senha</p>
+            <br>
+            <input type="password" name="senha" placeholder="Digite sua nova senha" autocomplete="new-password" required>
+            <br>
+            <small>Escolha uma senha segura e evite utilizar senhas que você já usa em outros serviços</small>
+            <br>
+            <br>
+            <button type="submit">Salvar nova senha</button>
         </form>
     </section>
     <?php include("../../includes/mensagem.php") ?>
