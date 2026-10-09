@@ -41,7 +41,7 @@ try {
     // Remetente
     $mail->setFrom(
         'secondfirjan@gmail.com',
-        'Sistema de Agendamento Second Firjan'
+        'Second Firjan'
     );
 
     // Destinatário
