@@ -7,7 +7,7 @@ $result = $conn->prepare($sql);
 $result->execute();
 $result = $result->get_result();
 $eventos = [];
-if ($row = $result->fetch_assoc()) {
+while ($row = $result->fetch_assoc()) {
     extract($row);
 
     $eventos[] = [
@@ -17,3 +17,6 @@ if ($row = $result->fetch_assoc()) {
         'end' => $data_fim,
     ];
 }
+
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode($eventos, JSON_UNESCAPED_UNICODE);
