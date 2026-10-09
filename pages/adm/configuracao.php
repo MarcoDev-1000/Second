@@ -51,7 +51,7 @@ require_once __DIR__ . "/../../script/conexao.php";
                     </p>
                 </article>
 
-                <article class="config-card">
+                <!--                 <article class="config-card">
                     <div class="config-card-top">
                         <div class="config-card-icon">
                             <i class="fa-regular fa-calendar"></i>
@@ -68,7 +68,7 @@ require_once __DIR__ . "/../../script/conexao.php";
                         Estabeleça limites de duração, antecedência
                         e outras regras para os eventos.
                     </p>
-                </article>
+                </article> -->
 
             </div>
         </section>
