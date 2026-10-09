@@ -33,7 +33,7 @@ $formatador = new IntlDateFormatter(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css?v=<?php echo time() ?>">
+    <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
     <?php include("../../includes/website_icon.php") ?>
 </head>

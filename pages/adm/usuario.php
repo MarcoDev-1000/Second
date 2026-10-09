@@ -46,10 +46,9 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Usuários - Firjan</title>
-    <link rel="stylesheet" href="../../css/union.css?v=<?php echo time() ?>">
+    <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
     <link rel="stylesheet" href="../../css/pag_usuarioadm.css?v=<?php echo time() ?>">
-    <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
@@ -64,7 +63,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                     <input type="text" name="pesquisa" placeholder="Nome, Email ou Setor">
                 </div>
             </form>
-            
+
             <div>
                 <table>
                     <tbody>
