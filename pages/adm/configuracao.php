@@ -72,9 +72,7 @@ require_once __DIR__ . "/../../script/conexao.php";
 
             </div>
         </section>
-
-        <!-- GERENCIAMENTO -->
-        <section class="config-section">
+        <!--<section class="config-section">
 
             <div class="config-section-header">
                 <div class="config-section-icon">
@@ -166,50 +164,48 @@ require_once __DIR__ . "/../../script/conexao.php";
                 </article>
 
             </div>
-        </section>
+         </section>
+                <section class="config-section">
 
-        <!-- INFORMAÇÕES -->
-        <section class="config-section">
+                    <div class="config-section-header">
+                        <div class="config-section-icon">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
 
-            <div class="config-section-header">
-                <div class="config-section-icon">
-                    <i class="fa-solid fa-circle-info"></i>
-                </div>
+                        <div>
+                            <h3>Informações</h3>
+                            <p>Detalhes sobre o sistema.</p>
+                        </div>
+                    </div>
 
-                <div>
-                    <h3>Informações</h3>
-                    <p>Detalhes sobre o sistema.</p>
-                </div>
-            </div>
+                    <div class="config-info">
+                        <div>
+                            <span class="config-info-label">
+                                Sistema
+                            </span>
+                            <strong>
+                                Controle de Salas
+                            </strong>
+                        </div>
 
-            <div class="config-info">
-                <div>
-                    <span class="config-info-label">
-                        Sistema
-                    </span>
-                    <strong>
-                        Controle de Salas
-                    </strong>
-                </div>
+                        <div>
+                            <span class="config-info-label">
+                                Projeto
+                            </span>
+                            <strong>
+                                Projeto Integrador - SENAI
+                            </strong>
+                        </div>
 
-                <div>
-                    <span class="config-info-label">
-                        Projeto
-                    </span>
-                    <strong>
-                        Projeto Integrador - SENAI
-                    </strong>
-                </div>
-
-                <div>
-                    <span class="config-info-label">
-                        Versão
-                    </span>
-                    <strong>
-                        1.0.0
-                    </strong>
-                </div>
-            </div>
+                        <div>
+                            <span class="config-info-label">
+                                Versão
+                            </span>
+                            <strong>
+                                1.0.0
+                            </strong>
+                        </div>
+                    </div> -->
 
         </section>
 
