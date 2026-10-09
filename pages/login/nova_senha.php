@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         <form action="" method="POST">
             <p>Redefinição de senha</p>
             <br>
-            <div class="box_button">
+            <div class="box_input">
                 <i class="fa-solid fa-user-lock"></i>
                 <input type="password" name="senha" placeholder="Digite sua nova senha" autocomplete="new-password" required>
             </div>
