@@ -29,16 +29,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $senha = isset($_POST["senha"]) ? trim($_POST["senha"]) : '';
     $status = isset($_POST["status"]) ? (int) $_POST["status"] : 1;
 
-    $sqlCheck = "SELECT nome_set FROM setores WHERE nome_set = ?";
+
+    $sqlCheck = "SELECT id_setor FROM setores WHERE id_setor = ?";
     $stmtCheck = $conn->prepare($sqlCheck);
+
     if ($stmtCheck) {
-        $stmtCheck->bind_param("s", $id_setor);
+        $stmtCheck->bind_param("i", $id_setor);
         $stmtCheck->execute();
+
         $resultCheck = $stmtCheck->get_result();
-        if ($resultCheck && $resultCheck->num_rows === 0) {
+
+        if (!$resultCheck || $resultCheck->num_rows === 0) {
             $msgErro = "Setor inválido";
-            $stmtCheck->close();
         }
+
+        $stmtCheck->close();
     } else {
         $msgErro = "Erro ao verificar o setor";
     }
@@ -76,7 +81,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($stmt) && $stmt && $stmt->execute()) {
         header("Location: cad_usuario.php?success=1");
     } else {
-        $msgErro = "Erro a " .  $editMode ? 'salvar' : 'cadastrar' . " o usuário";
+        $msgErro = "Erro ao " .
+            ($id_usuario > 0 ? "salvar" : "cadastrar") .
+            " o usuário";
     }
 }
 ?>
@@ -112,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     title="O seu nome não deve conter números e caracteres especiais" required
                     value="<?php echo $editMode ? htmlspecialchars($editUser['nome'], ENT_QUOTES) : ''; ?>">
                 <label for="setor">Setor:</label>
-                <select name="setor" id="setor" required>
+                <select name="id_setor" id="setor" required>
                     <option value="">Selecione o setor</option>
                     <?php
                     $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
