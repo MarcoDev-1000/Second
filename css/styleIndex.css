@@ -45,9 +45,15 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: white;
-  width: 500px;
+  width: 100%;
   padding: 15px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sala {
+  gap: 12px;
+  border: 1px solid #0000009c;
+  width: 205px;
 }
 
 .avisos {
@@ -59,11 +65,6 @@ h2 {
 
 .titulo {
   color: gray;
-}
-
-.sala {
-  gap: 12px;
-  border: 1px solid #0000009c;
 }
 
 .sala img {
@@ -169,4 +170,11 @@ form {
 
 .box_button {
   grid-area: box_button;
+}
+
+@media only screen and (max-width: 703px) {
+  .salas {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }

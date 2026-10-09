@@ -79,6 +79,11 @@ nav {
     cursor: pointer;
 }
 
+.item_descricao {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .nav_item.active {
     background: #1d1890;
 }
@@ -241,7 +246,5 @@ nav.abrirNav .perfil {
     .item_descricao {
         white-space: nowrap;
         width: 0px;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 }

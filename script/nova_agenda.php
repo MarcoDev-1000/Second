@@ -137,12 +137,8 @@ if ($fim <= $ini) {
     exit;
 }
 
-$agora = new DateTime(
-    "now",
-    $timezone
-);
+$agora = new DateTime("now", $timezone);
 if ($ini < $agora) {
-
     header(
         "Location: ../pages/user/index.php?erro=data_passada"
     );
