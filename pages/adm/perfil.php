@@ -101,7 +101,7 @@ if ($usuario['adm_permissao'] == 1) {
                     <div class="perfil-item">
                         <span class="perfil-label">Telefone</span>
                         <p>
-                            <?php echo htmlspecialchars($usuario['tel'], ENT_QUOTES, 'UTF-8'); ?>
+                            <?php echo htmlspecialchars($usuario['tel'] ?? '', ENT_QUOTES, 'UTF-8'); ?>
                         </p>
                     </div>
                 </div>
