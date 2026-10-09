@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     <section aria-labelledby="titulo-pagina">
         <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
         <div>
-            <h2 id="titulo-pagina">Crie uma nova senha</h2>
+            <h2 id="titulo-pagina">Nova senha</h2>
             <br>
             <p>Seu código foi verificado com sucesso! Agora, escolha uma nova senha para acessar sua conta</p>
         </div>
