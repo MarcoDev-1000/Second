@@ -24,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id_usuario = isset($_POST['id_usuario']) ? (int) $_POST['id_usuario'] : 0;
     $nome = trim($_POST["nome"]);
     $email = trim($_POST["email"]);
-    $setor = isset($_POST["setor"]) ? (int) $_POST["setor"] : 0;
+    $id_setor = isset($_POST["id_setor"]) ? (int) $_POST["id_setor"] : 0;
     $adm = isset($_POST["adm"]) ? (int) $_POST["adm"] : 0;
     $senha = isset($_POST["senha"]) ? trim($_POST["senha"]) : '';
     $status = isset($_POST["status"]) ? (int) $_POST["status"] : 1;
@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $sqlCheck = "SELECT nome_set FROM setores WHERE nome_set = ?";
     $stmtCheck = $conn->prepare($sqlCheck);
     if ($stmtCheck) {
-        $stmtCheck->bind_param("s", $setor);
+        $stmtCheck->bind_param("s", $id_setor);
         $stmtCheck->execute();
         $resultCheck = $stmtCheck->get_result();
         if ($resultCheck && $resultCheck->num_rows === 0) {
@@ -51,16 +51,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         // Update existing user. Password is optional — only update if provided.
         if ($senha !== '') {
             $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-            $sql = "UPDATE usuarios SET nome = ?, email = ?, setor = ?, adm_permissao = ?, senha = ?, status = ? WHERE id_usuario = ?";
+            $sql = "UPDATE usuarios SET nome = ?, email = ?, id_setor = ?, adm_permissao = ?, senha = ?, status = ? WHERE id_usuario = ?";
             $stmt = $conn->prepare($sql);
             if ($stmt) {
-                $stmt->bind_param("ssiisii", $nome, $email, $setor, $adm, $senhaHash, $status, $id_usuario);
+                $stmt->bind_param("ssiisii", $nome, $email, $id_setor, $adm, $senhaHash, $status, $id_usuario);
             }
         } else {
-            $sql = "UPDATE usuarios SET nome = ?, email = ?, setor = ?, adm_permissao = ?, status = ? WHERE id_usuario = ?";
+            $sql = "UPDATE usuarios SET nome = ?, email = ?, id_setor = ?, adm_permissao = ?, status = ? WHERE id_usuario = ?";
             $stmt = $conn->prepare($sql);
             if ($stmt) {
-                $stmt->bind_param("ssiiii", $nome, $email, $setor, $adm, $status, $id_usuario);
+                $stmt->bind_param("ssiiii", $nome, $email, $id_setor, $adm, $status, $id_usuario);
             }
         }
     } else {
@@ -69,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $sql = "INSERT INTO usuarios (nome, email, id_setor, adm_permissao, senha, status) VALUES (?, ?, ?, ?, ?, ?)";
         $stmt = $conn->prepare($sql);
         if ($stmt) {
-            $stmt->bind_param("ssiisi", $nome, $email, $setor, $adm, $senhaHash, $status);
+            $stmt->bind_param("ssiisi", $nome, $email, $id_setor, $adm, $senhaHash, $status);
         }
     }
 
@@ -111,20 +111,26 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <input type="text" name="nome" pattern="[A-Za-zÀ-ÿ\s]+"
                     title="O seu nome não deve conter números e caracteres especiais" required
                     value="<?php echo $editMode ? htmlspecialchars($editUser['nome'], ENT_QUOTES) : ''; ?>">
-                <label>Setor:</label>
-                <input list="sel_set" name="setor" placeholder="Selecione o setor" required
-                    value="<?php echo $editMode ? htmlspecialchars($editUser['id_setor'], ENT_QUOTES) : ''; ?>">
-                <datalist id="sel_set">
-                    <select name="setor">
-                        <?php
-                        $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
-                        $result_set = $conn->query($sql_set);
-                        while ($row = $result_set->fetch_assoc()) {
-                            echo "<option value='{$row['id_setor']}'>{$row['nome_set']}</option>";
-                        }
-                        ?>
-                    </select>
-                </datalist>
+                <label for="setor">Setor:</label>
+                <select name="setor" id="setor" required>
+                    <option value="">Selecione o setor</option>
+                    <?php
+                    $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
+                    $result_set = $conn->query($sql_set);
+
+                    while ($row = $result_set->fetch_assoc()) {
+                        $idSetor = (int) $row['id_setor'];
+                        $nomeSetor = htmlspecialchars($row['nome_set'], ENT_QUOTES, 'UTF-8');
+
+                        $selected = (
+                            $editMode &&
+                            (int) $editUser['setor'] === $idSetor
+                        ) ? 'selected' : '';
+
+                        echo "<option value='{$idSetor}' {$selected}>{$nomeSetor}</option>";
+                    }
+                    ?>
+                </select>
                 <label>Email:</label>
                 <input type="email" name="email" required value="<?php echo $editMode ? htmlspecialchars($editUser['email'], ENT_QUOTES) : ''; ?>">
                 <?php if (isset($msgErro_email)) echo "<p class='msg_erro'><strong>$msgErro_email</strong></p>" ?>

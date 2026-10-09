@@ -26,10 +26,23 @@ h2 {
 }
 
 .data {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
   margin: 15px 0;
   font-size: 12px;
   border: 1px solid #ccc;
   padding: 6px;
+}
+
+button,
+.button {
+  transition: all 0.5s ease;
+}
+
+button:hover,
+.button:hover {
+  transform: scale(1.04);
 }
 
 .conteudo {
@@ -92,6 +105,10 @@ h2 {
   color: #a42020;
   background-color: #FF9696;
   border: none;
+}
+
+dialog {
+  background-color: #EDEEEC;
 }
 
 .info_agendamento {

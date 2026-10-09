@@ -42,13 +42,17 @@ $formatador = new IntlDateFormatter(
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8'); ?>!</h2>
-        <div class="data">
-            <i class="fa-regular fa-calendar"></i>
-            <h3 id="data_atual"><?php echo $formatador->format($hoje); ?></h3>
-        </div>
-        <button onclick="document.getElementById('modal_add_event').showModal()">Criar agendamento</button>
+        <section class="header">
+            <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8'); ?>!</h2>
+            <div class="data">
+                <i class="fa-regular fa-calendar"></i>
+                <h3 id="data_atual"><?php echo $formatador->format($hoje); ?></h3>
+            </div>
+            <button onclick="document.getElementById('modal_add_event').showModal()">Criar agendamento</button>
+        </section>
         <br>
+        <br>
+        <h3>Agendamentos pendentes</h3>
         <br>
         <section class="agendas">
             <?php
@@ -93,7 +97,7 @@ $formatador = new IntlDateFormatter(
                          <h4>" . htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "</h4>
                          <small>" . htmlspecialchars($agenda['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($agenda['numero'], ENT_QUOTES, "UTF-8") . "</small>
                          <div class='data'>
-                              <i class='fa-regular fa-calendar'></i> " . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . ", às " . htmlspecialchars($horaIni_f, ENT_QUOTES, "UTF-8") . "</div>
+                              <i class='fa-regular fa-calendar'></i><p> " . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . ", às " . htmlspecialchars($horaIni_f, ENT_QUOTES, "UTF-8") . "</p></div>
                          <span class='" . $class_status . "'>" . htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') . "</span>
                          </div>";
                 }
@@ -102,22 +106,28 @@ $formatador = new IntlDateFormatter(
             }
             ?>
         </section>
-        <h3 class="titulo">Salas deste andar</h3>
-        <hr>
-        <div class="salas">
-            <?php
-            if (count($salas) > 0) {
-                foreach ($salas as $sala) {
-                    echo "<div class='sala'>";
-                    echo "<h4>" . htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') . "</h4>";
-                    echo "<p>" . htmlspecialchars((string) $sala['numero'], ENT_QUOTES, 'UTF-8') . "</p>";
-                    echo "</div>";
+        <br>
+        <br>
+        <section>
+            <div>
+                <h3 class="titulo">Salas deste andar</h3>
+                <hr>
+            </div>
+            <div class="salas">
+                <?php
+                if (count($salas) > 0) {
+                    foreach ($salas as $sala) {
+                        echo "<div class='sala'>";
+                        echo "<h4>" . htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') . "</h4>";
+                        echo "<p>" . htmlspecialchars((string) $sala['numero'], ENT_QUOTES, 'UTF-8') . "</p>";
+                        echo "</div>";
+                    }
+                } else {
+                    echo "<p>Nenhuma sala cadastrada neste andar.</p>";
                 }
-            } else {
-                echo "<p>Nenhuma sala cadastrada neste andar.</p>";
-            }
-            ?>
-        </div>
+                ?>
+            </div>
+        </section>
         </section>
         <dialog id="modal_add_event">
             <div class="div_header">

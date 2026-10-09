@@ -31,8 +31,8 @@ nav {
     min-width: 150px;
     background: #08045c;
     padding: 10px;
-    transition: all .7s ease;
     border-radius: 0px 12px 12px 0px;
+    transition: all 0.7s;
 }
 
 .perfil {
@@ -69,7 +69,6 @@ nav {
     flex-direction: column;
     list-style-type: none;
     gap: 5px;
-    transition: all .7s ease;
 }
 
 .nav_item {
@@ -131,6 +130,7 @@ dialog {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 50%;
+    min-width: 410px;
     max-width: 700px;
     max-height: 90vh;
     padding: 20px;
@@ -173,6 +173,8 @@ dialog::backdrop {
 .alert-box h2 {
     font-size: 18px;
     color: #333;
+    padding: 0;
+    margin: 0;
 }
 
 .alert-box button {
@@ -239,7 +241,7 @@ nav.abrirNav .perfil {
     }
 
     nav.abrirNav .perfil {
-        gap: 10;
+        gap: 10px;
         justify-content: flex-start;
     }
 
