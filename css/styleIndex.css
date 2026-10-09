@@ -12,7 +12,7 @@ h2 {
 .agenda {
   cursor: pointer;
   background: white;
-  width: 220px;
+  width: 250px;
   padding: 15px;
   box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.15);
 }
@@ -103,12 +103,12 @@ button:hover,
 .btn-modal-close:hover {
   transform: scale(1.08);
   color: #a42020;
-  background-color: #FF9696;
+  background-color: #ff9696;
   border: none;
 }
 
 dialog {
-  background-color: #EDEEEC;
+  background-color: #edeeec;
 }
 
 .info_agendamento {

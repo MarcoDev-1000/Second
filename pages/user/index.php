@@ -42,84 +42,178 @@ $formatador = new IntlDateFormatter(
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <section class="header">
-            <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8'); ?>!</h2>
-            <div class="data">
-                <i class="fa-regular fa-calendar"></i>
-                <h3 id="data_atual"><?php echo $formatador->format($hoje); ?></h3>
-            </div>
-            <button onclick="document.getElementById('modal_add_event').showModal()">Criar agendamento</button>
-        </section>
-        <br>
-        <br>
-        <h3>Agendamentos pendentes</h3>
-        <br>
-        <section class="agendas">
-            <?php
-            if ($result_agendas->num_rows > 0) {
-                while ($agenda = $result_agendas->fetch_assoc()) {
-                    $dataIni = new DateTime($agenda['data_ini']);
-                    $dataFim = new DateTime($agenda['data_fim']);
-
-                    $dataIni_f = $dataIni->format("d/m/Y");
-                    $dataFim_f = $dataFim->format("d/m/Y");
-                    $horaIni_f = $dataIni->format("H:i");
-                    $horaFim_f = $dataFim->format("H:i");
-
-                    if ($agenda['status'] == "Agendado") {
-                        $class_status = "status verde";
-                    } elseif ($agenda['status'] == "Em andamento") {
-                        $class_status = "status amarelo";
-                    } elseif ($agenda['status'] == "Cancelado") {
-                        $class_status = "status vermelho";
-                    } else {
-                        $class_status = '';
-                    }
-
-                    $id_usu_agenda = $agenda['id_usuario'];
-
-                    echo "<div
-                           class='agenda'
-                           data-id-usuario='" . htmlspecialchars($agenda['id_usuario'], ENT_QUOTES, 'UTF-8') . "'
-                           data-id-agenda='" . htmlspecialchars($agenda['id_agenda'], ENT_QUOTES, 'UTF-8') . "'
-                           data-status='" . htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') . "'
-                           data-class-status='" . $class_status . "'
-                           data-titulo='" . htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
-                           data-data-fim='" . htmlspecialchars($dataFim_f, ENT_QUOTES, 'UTF-8') . "'
-                           data-hora-fim='" . htmlspecialchars($horaFim_f, ENT_QUOTES, 'UTF-8') . "'
-                           data-sala='" . htmlspecialchars($agenda['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($agenda['numero'], ENT_QUOTES, 'UTF-8') . "'
-                           data-data-ini='" . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . "'
-                           data-hora-ini='" . htmlspecialchars($horaIni_f, ENT_QUOTES, 'UTF-8') . "'
-                           data-usuario='" . htmlspecialchars($agenda['nome'], ENT_QUOTES, 'UTF-8') . "'
-                           data-descricao='" . htmlspecialchars($agenda['descricao'], ENT_QUOTES, 'UTF-8') . "'
-                           data-email='" . htmlspecialchars($agenda['email'], ENT_QUOTES, 'UTF-8') . "'
-                        >
-                         <h4>" . htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "</h4>
-                         <small>" . htmlspecialchars($agenda['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " . htmlspecialchars($agenda['numero'], ENT_QUOTES, "UTF-8") . "</small>
-                         <div class='data'>
-                              <i class='fa-regular fa-calendar'></i><p> " . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . ", às " . htmlspecialchars($horaIni_f, ENT_QUOTES, "UTF-8") . "</p></div>
-                         <span class='" . $class_status . "'>" . htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') . "</span>
-                         </div>";
-                }
-            } else {
-                echo "<p>Nenhum agendamento disponível até o momento...</p>";
-            }
-            ?>
-        </section>
-        <br>
-        <br>
-        <section>
+        <section class="header" aria-labelledby="titulo-dashboard">
             <div>
-                <h3 class="titulo">Salas deste andar</h3>
+                <h2 id="titulo-dashboard">
+                    Bem-vindo,
+                    <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!
+                </h2>
+
+                <p>
+                    Organize seus compromissos e acompanhe seus agendamentos.
+                </p>
+
+                <div class="data">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    <h3 id="data_atual">
+                        <?php echo $formatador->format($hoje); ?>
+                    </h3>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                onclick="document.getElementById('modal_add_event').showModal()"
+                aria-haspopup="dialog"
+                aria-controls="modal_add_event">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                Criar agendamento
+            </button>
+        </section>
+        <br>
+        <section id="agendamentos" aria-labelledby="titulo-agendamentos">
+            <div>
+                <h3 id="titulo-agendamentos">Agendamentos</h3>
+                <p>
+                    Consulte os compromissos e confira seus horários e salas.
+                </p>
+                <br>
+            </div>
+
+            <div class="agendas">
+                <?php
+                if ($result_agendas->num_rows > 0) {
+
+                    while ($agenda = $result_agendas->fetch_assoc()) {
+
+                        $dataIni = new DateTime($agenda['data_ini']);
+                        $dataFim = new DateTime($agenda['data_fim']);
+
+                        $dataIni_f = $dataIni->format("d/m/Y");
+                        $dataFim_f = $dataFim->format("d/m/Y");
+                        $horaIni_f = $dataIni->format("H:i");
+                        $horaFim_f = $dataFim->format("H:i");
+
+                        if ($dataIni == $hoje) {
+                            $dataIni = 'Hoje';
+                        }
+
+                        if ($agenda['status'] == "Agendado") {
+                            $class_status = "status verde";
+                        } elseif ($agenda['status'] == "Em andamento") {
+                            $class_status = "status amarelo";
+                        } elseif ($agenda['status'] == "Cancelado") {
+                            $class_status = "status vermelho";
+                        } else {
+                            $class_status = "status";
+                        }
+
+                        echo "<div
+                        class='agenda'
+                        tabindex='0'
+                        role='button'
+                        aria-label='Consultar agendamento: " .
+                            htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                        data-id-usuario='" .
+                            htmlspecialchars($agenda['id_usuario'], ENT_QUOTES, 'UTF-8') . "'
+                        data-id-agenda='" .
+                            htmlspecialchars($agenda['id_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                        data-status='" .
+                            htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') . "'
+                        data-class-status='" .
+                            htmlspecialchars($class_status, ENT_QUOTES, 'UTF-8') . "'
+                        data-titulo='" .
+                            htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                        data-data-fim='" .
+                            htmlspecialchars($dataFim_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-hora-fim='" .
+                            htmlspecialchars($horaFim_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-sala='" .
+                            htmlspecialchars($agenda['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " .
+                            htmlspecialchars($agenda['numero'], ENT_QUOTES, 'UTF-8') . "'
+                        data-data-ini='" .
+                            htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-hora-ini='" .
+                            htmlspecialchars($horaIni_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-usuario='" .
+                            htmlspecialchars($agenda['nome'], ENT_QUOTES, 'UTF-8') . "'
+                        data-descricao='" .
+                            htmlspecialchars($agenda['descricao'], ENT_QUOTES, 'UTF-8') . "'
+                        data-email='" .
+                            htmlspecialchars($agenda['email'], ENT_QUOTES, 'UTF-8') . "'
+                    >";
+
+                        echo "<h4>" .
+                            htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') .
+                            "</h4>";
+
+                        echo "<p><i class='fa-solid fa-door-open' aria-hidden='true'></i> " .
+                            htmlspecialchars($agenda['nome_sala'], ENT_QUOTES, 'UTF-8') .
+                            " - " .
+                            htmlspecialchars($agenda['numero'], ENT_QUOTES, 'UTF-8') .
+                            "</p>";
+
+                        echo "<div class='data'>
+                        <i class='fa-regular fa-calendar' aria-hidden='true'></i>
+                        <p>" . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') .
+                            " às " .
+                            htmlspecialchars($horaIni_f, ENT_QUOTES, 'UTF-8') .
+                            " até " .
+                            htmlspecialchars($horaFim_f, ENT_QUOTES, 'UTF-8') .
+                            "</p>
+                    </div>";
+
+                        echo "<span class='" .
+                            htmlspecialchars($class_status, ENT_QUOTES, 'UTF-8') .
+                            "'>" .
+                            htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') .
+                            "</span>";
+
+                        echo "</div>";
+                    }
+                } else {
+                    echo "<div class='estado-vazio'>
+                            <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
+                            <h4>Nenhum agendamento encontrado</h4>
+                            <br>
+                            <p>
+                              Você ainda não tem agendamentos para consultar.
+                              Que tal criar um novo?
+                            </p>
+                            <br>
+                            <button type='button'onclick=\"document.getElementById('modal_add_event').showModal()\">Criar agendamento</button>
+                          </div>";
+                }
+                ?>
+            </div>
+        </section>
+        <br>
+        <section id="salas" aria-labelledby="titulo-salas">
+            <div>
+                <h3 class="titulo" id="titulo-salas">
+                    Salas deste andar
+                </h3>
+                <p>
+                    Confira as salas cadastradas antes de fazer seu agendamento.
+                </p>
                 <hr>
             </div>
+            <br>
             <div class="salas">
                 <?php
                 if (count($salas) > 0) {
+
                     foreach ($salas as $sala) {
                         echo "<div class='sala'>";
-                        echo "<h4>" . htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') . "</h4>";
-                        echo "<p>" . htmlspecialchars((string) $sala['numero'], ENT_QUOTES, 'UTF-8') . "</p>";
+
+                        echo "<h4>" .
+                            htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') .
+                            "</h4>";
+
+                        echo "<p>Número: " .
+                            htmlspecialchars((string) $sala['numero'], ENT_QUOTES, 'UTF-8') .
+                            "</p>";
+
                         echo "</div>";
                     }
                 } else {
@@ -127,7 +221,6 @@ $formatador = new IntlDateFormatter(
                 }
                 ?>
             </div>
-        </section>
         </section>
         <dialog id="modal_add_event">
             <div class="div_header">
