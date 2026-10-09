@@ -2,18 +2,19 @@
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
 
-$result_salas = $conn->prepare("SELECT * FROM salas ORDER BY numero ASC");
-$result_salas->execute();
-$result_salas = $result_salas->get_result();
-$result_salas = $result_salas->fetch_assoc();
-$result_agendas = $conn->prepare("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
+$result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
+$salas = [];
+while ($linha = $result_salas->fetch_assoc()) {
+    $salas[] = $linha;
+}
+
+$result_salas->free();
+$result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
                                 ON u.id_usuario = a.id_usuario
                                 ORDER BY data_ini ASC");
-$result_agendas->execute();
-$result_agendas = $result_agendas->get_result();
 
 $hoje = new DateTime("now", new DateTimeZone('America/Sao_Paulo'));
 $formatador = new IntlDateFormatter(
@@ -35,7 +36,6 @@ $formatador = new IntlDateFormatter(
     <title>Home - Firjan</title>
     <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
-    <?php include("../../includes/website_icon.php") ?>
 </head>
 
 <body>
@@ -102,28 +102,22 @@ $formatador = new IntlDateFormatter(
             }
             ?>
         </section>
-        <section class="conteudo">
-            <h3 class="titulo">Salas deste andar</h3>
-            <hr>
-            <div class="salas">
-                <?php
-
-                if (count($result_salas) > 0) {
-
-                    foreach ($result_salas as $sala) {
-
-                        echo "<div class='sala'>";
-                        echo "<h4>" . htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') . "</h4>";
-                        echo "<p>" . htmlspecialchars($sala['numero'], ENT_QUOTES, 'UTF-8') . "</p>";
-                        echo "</div>";
-                    }
-                } else {
-
-                    echo "<p>Nenhuma sala foi cadastrada, contate ao seu administrador</p>";
+        <h3 class="titulo">Salas deste andar</h3>
+        <hr>
+        <div class="salas">
+            <?php
+            if (count($salas) > 0) {
+                foreach ($salas as $sala) {
+                    echo "<div class='sala'>";
+                    echo "<h4>" . htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') . "</h4>";
+                    echo "<p>" . htmlspecialchars((string) $sala['numero'], ENT_QUOTES, 'UTF-8') . "</p>";
+                    echo "</div>";
                 }
-
-                ?>
-            </div>
+            } else {
+                echo "<p>Nenhuma sala cadastrada neste andar.</p>";
+            }
+            ?>
+        </div>
         </section>
         <dialog id="modal_add_event">
             <div class="div_header">
@@ -139,15 +133,15 @@ $formatador = new IntlDateFormatter(
                     Sala: <br>
                     <select name="sala" required>
                         <?php
-                        if (count($result_salas) > 0) {
-                            foreach ($result_salas as $sala_ag) {
+                        if (count($salas) > 0) {
+                            foreach ($salas as $sala) {
 
                                 echo "<option value='" .
-                                    htmlspecialchars($sala_ag['id_sala'], ENT_QUOTES, 'UTF-8') .
+                                    htmlspecialchars($sala['id_sala'], ENT_QUOTES, 'UTF-8') .
                                     "'>" .
-                                    htmlspecialchars($sala_ag['nome_sala'], ENT_QUOTES, 'UTF-8') .
+                                    htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') .
                                     " - " .
-                                    htmlspecialchars($sala_ag['numero'], ENT_QUOTES, 'UTF-8') .
+                                    htmlspecialchars($sala['numero'], ENT_QUOTES, 'UTF-8') .
                                     "</option>";
                             }
                         } else {

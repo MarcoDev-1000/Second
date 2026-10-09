@@ -228,8 +228,14 @@ nav.abrirNav .perfil {
         justify-content: center;
     }
 
+    .perfil {
+        justify-content: center;
+        gap: 0px;
+    }
+
     nav.abrirNav .perfil {
-        gap: 0;
+        gap: 10;
+        justify-content: flex-start;
     }
 
     .item_descricao {
