@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/atualiza_status_agenda.php";
 
 $result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
 $salas = [];
@@ -94,17 +95,20 @@ $formatador = new IntlDateFormatter(
                         $horaIni_f = $dataIni->format("H:i");
                         $horaFim_f = $dataFim->format("H:i");
 
-                        if ($dataIni == $hoje) {
-                            $dataIni = 'Hoje';
-                        }
-
                         if ($agenda['status'] == "Agendado") {
+                            $class_icon_s = "fa-regular fa-clock";
                             $class_status = "status verde";
                         } elseif ($agenda['status'] == "Em andamento") {
+                            $class_icon_s = "fa-regular fa-clock";
                             $class_status = "status amarelo";
                         } elseif ($agenda['status'] == "Cancelado") {
+                            $class_icon_s = "fa-regular fa-circle-xmark";
                             $class_status = "status vermelho";
+                        } elseif ($agenda['status'] == "Concluido") {
+                            $class_icon_s = "fa-regular fa-circle-check";
+                            $class_status = "status cinza";
                         } else {
+                            $class_icon_s = "";
                             $class_status = "status";
                         }
 
@@ -122,6 +126,8 @@ $formatador = new IntlDateFormatter(
                             htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') . "'
                         data-class-status='" .
                             htmlspecialchars($class_status, ENT_QUOTES, 'UTF-8') . "'
+                        data-icon-status='" .
+                            htmlspecialchars($class_icon_s, ENT_QUOTES, 'UTF-8') . "'
                         data-titulo='" .
                             htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
                         data-data-fim='" .
@@ -165,7 +171,10 @@ $formatador = new IntlDateFormatter(
 
                         echo "<span class='" .
                             htmlspecialchars($class_status, ENT_QUOTES, 'UTF-8') .
-                            "'>" .
+                            "'>
+                        <i class='" .
+                            htmlspecialchars($class_icon_s, ENT_QUOTES, 'UTF-8') .
+                            "'></i>" .
                             htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') .
                             "</span>";
 
@@ -293,7 +302,9 @@ $formatador = new IntlDateFormatter(
                 </label>
                 <label class="info_status">
                     <h4>Status</h4>
-                    <p class="" id="info_status"></p>
+                    <span class="" id="info_status">
+                        <i id="icon_status" class=""></i>
+                    </span>
                 </label>
                 <label class="info_data_ini">
                     <h4>Data de início</h4>
@@ -352,6 +363,7 @@ $formatador = new IntlDateFormatter(
                 document.getElementById("info_titulo").textContent = agenda.dataset.titulo;
                 document.getElementById("info_status").textContent = agenda.dataset.status;
                 document.getElementById("info_status").className = agenda.dataset.classStatus;
+                document.getElementById("icon_status").className = agenda.dataset.iconStatus;
                 document.getElementById("info_data_ini").textContent = agenda.dataset.dataIni;
                 document.getElementById("info_hora_ini").textContent = agenda.dataset.horaIni;
                 document.getElementById("info_data_fim").textContent = agenda.dataset.dataFim;

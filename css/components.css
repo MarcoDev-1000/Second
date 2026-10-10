@@ -103,6 +103,11 @@ button,
     background-color: #ff0000;
 }
 
+.cinza {
+    color: #000000;
+    background-color: #bbbaba;
+}
+
 .box_button {
     display: flex;
     flex-direction: row;
