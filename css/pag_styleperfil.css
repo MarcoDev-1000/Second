@@ -1,9 +1,9 @@
-.perfil_menu {
+.perfil_menu_pag {
     border-radius: 16px;
     overflow: hidden;
 }
 
-.perfil_banner {
+.perfil_banner_pag {
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
@@ -12,7 +12,7 @@
     margin-bottom: 20px;
 }
 
-.perfil-avatar {
+.perfil-avatar_pag {
     display: flex;
     align-items: center;
     justify-content: center;

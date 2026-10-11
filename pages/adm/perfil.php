@@ -51,7 +51,7 @@ if ($usuario['adm_permissao'] == 1) {
     <?php include("../../includes/nav_adm.php"); ?>
     <main>
         <h2>Perfil do usuário</h2>
-        <section class="active perfil_menu">
+        <section class="perfil_menu_pag">
             <div class="perfil-actions">
                 <a class="button perfil-button perfil-button-primary" href="editar_perfil.php">
                     <i class="fa-regular fa-pen-to-square"></i>
@@ -63,9 +63,9 @@ if ($usuario['adm_permissao'] == 1) {
                     Alterar senha
                 </a>
             </div>
-            <div class="perfil_banner">
+            <div class="perfil_banner_pag">
                 <div class="perfil_foto">
-                    <img class="perfil-avatar" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
+                    <img class="perfil-avatar_pag" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
                 </div>
                 <div class="perfil-identificacao">
                     <h3>

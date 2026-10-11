@@ -138,5 +138,12 @@
             showAlert(titulo, msg);
         }
 
+        if (params.get("google") == "conectado") {
+            let titulo = "Conta conectada";
+            let msg = "Sua conta google foi conectada com sucesso";
+
+            showAlert(titulo, msg);
+        }
+
     }
 </script>
