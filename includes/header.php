@@ -44,9 +44,11 @@
                 <i class="fa-solid fa-user-pen"></i>
                 <span class="titulo">Editar perfil</span>
             </a>
-            <a href="<?= htmlspecialchars($linkGoogle, ENT_QUOTES, 'UTF-8') ?>">
-                <i class="fa-brands fa-google"></i>
-                <span class="titulo">Conectar ao Google</span>
+            <a class="link_google" href="<?= htmlspecialchars($linkGoogle, ENT_QUOTES, 'UTF-8') ?>">
+                <div>
+                    <i class="fa-brands fa-google"></i>
+                    <span class="titulo">Conectar ao Google</span>
+                </div>
                 <span class="status <?= $clss_status ?>"><?= $status_google ?></span>
             </a>
         </div>

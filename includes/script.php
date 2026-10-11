@@ -137,6 +137,9 @@
 
             showAlert(titulo, msg);
         }
+    }
+
+    if (params.has("google")) {
 
         if (params.get("google") == "conectado") {
             let titulo = "Conta conectada";
@@ -144,6 +147,5 @@
 
             showAlert(titulo, msg);
         }
-
     }
 </script>
