@@ -1,72 +1,215 @@
-.pesquisa {
-  padding: 10px;
-  width: 2rem;
-  box-shadow: none;
+.gerenciar_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.gerenciar_header h2 {
+  margin-bottom: 6px;
+}
+
+.gerenciar_header p,
+.gerenciar_titulo p {
+  margin: 0;
+  color: #686868;
+}
+
+.btn_cadastrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #005CA9;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn_cadastrar:hover {
+  background: #003B70;
+}
+
+.gerenciar_nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 6px;
+  border: 1px solid #D9E1E8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.gerenciar_tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #454545;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color .2s, color .2s;
+}
+
+.gerenciar_tab:hover {
+  background: #EAF3FA;
+  color: #003B70;
+}
+
+.gerenciar_tab.selecionado {
+  background: #005CA9;
+  color: #fff;
+}
+
+.gerenciar_conteudo {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #D9E1E8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.gerenciar_titulo {
+  margin-bottom: 20px;
+}
+
+.gerenciar_titulo h3 {
+  margin: 0 0 6px;
+}
+
+.gerenciar_pesquisa {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .barra_pesquisa {
   display: flex;
-  flex-direction: row;
-  border-radius: 10px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #D9E1E8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.barra_pesquisa i {
+  color: #005CA9;
+  box-shadow: none;
 }
 
 .barra_pesquisa input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  outline: none;
+  background: transparent;
   box-shadow: none;
-  border: none;
-  border-radius: none;
 }
 
-i {
-  width: 20px;
-  height: 20px;
-}
-
-th,
-td {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
-}
-
-th {
-  background-color: #bdbdbd;
-  color: #fff;
-  padding: 10px;
-}
-
-tr {
-  background-color: #f1f1f1;
-  transition: all 0.5s ease;
-}
-
-.body_content:nth-child(even) {
-  background-color: #f9f9f9;
-}
-
-.body_content:hover {
-  background-color: #dddcdc;
-  transform: scale(1.02);
-}
-
-.action {
+.btn_buscar {
+  box-shadow: none;
+  height: 44px;
   width: 44px;
-  background-color: transparent;
+}
+
+.gerenciar_conteudo table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.gerenciar_conteudo th,
+.gerenciar_conteudo td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #E5EAF0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.gerenciar_conteudo th {
+  background: #F2F5F8;
+  color: #003B70;
+  font-size: 13px;
+}
+
+.gerenciar_conteudo td small {
+  display: inline-block;
+  margin-top: 4px;
+  color: #686868;
+  overflow-wrap: anywhere;
+}
+
+.gerenciar_conteudo .acoes {
+  white-space: nowrap;
+}
+
+.button.action {
+  height: 44px;
+  width: 44px;
   box-shadow: none;
-  transition: all 0.5s ease;
 }
 
-.action i {
-  font-size: 22px;
-}
-
-.edit:hover {
+.button.action.edit:hover {
   color: #a2a420;
   background-color: #fffd96;
-  transform: scale(1.02);
 }
 
-.del:hover {
+.button.action.del:hover {
   color: #ffabab;
   background-color: #ff0000;
-  transform: scale(1.02);
+}
+
+.gerenciar_conteudo .sem_registros {
+  padding: 32px 16px;
+  text-align: center;
+  color: #686868;
+}
+
+.sem_registros i {
+  color: #005CA9;
+  font-size: 24px;
+}
+
+@media (max-width: 600px) {
+  .gerenciar_header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .btn_cadastrar {
+    width: 100%;
+  }
+
+  .gerenciar_nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gerenciar_tab {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .gerenciar_conteudo {
+    padding: 12px;
+  }
+
+  .gerenciar_pesquisa {
+    flex-direction: column;
+  }
+
+  .btn_buscar {
+    width: 100%;
+  }
 }

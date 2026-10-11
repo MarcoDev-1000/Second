@@ -19,10 +19,10 @@
                 <span class="item_descricao">Calendário</span>
             </a>
         </li>
-        <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'usuario.php') echo 'active'; ?>">
-            <a class="nav_link" href="usuario.php">
-                <i class="fa-regular fa-user"></i>
-                <span class="item_descricao">Usuários</span>
+        <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'registros.php') echo 'active'; ?>">
+            <a class="nav_link" href="registros.php">
+                <i class="fa-regular fa-folder"></i>
+                <span class="item_descricao">Registros</span>
             </a>
         </li>
         <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'configuracao.php') echo 'active'; ?>">

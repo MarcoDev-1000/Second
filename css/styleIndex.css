@@ -22,10 +22,6 @@ main p {
   overflow-wrap: anywhere;
 }
 
-main button {
-  cursor: pointer;
-}
-
 main button:hover,
 main .button:hover {
   filter: brightness(0.96);

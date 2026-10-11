@@ -125,9 +125,10 @@ header #abrirMenu {
     font-size: 12px;
 }
 
-.perfil_menu a {
+.perfil_menu a,
+.perfil_menu div {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
     min-width: 0;
     padding: 12px;
@@ -137,9 +138,12 @@ header #abrirMenu {
     text-decoration: none;
 }
 
+.perfil_menu div {
+    padding: 0;
+}
+
 .perfil_menu .link_google {
     flex-direction: column;
-    align-items: flex-start;
 }
 
 .perfil_menu a i {
