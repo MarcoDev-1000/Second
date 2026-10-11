@@ -118,9 +118,9 @@ $config = [
             'especificacoes',
             'status'
         ],
-        'editar' => 'cad_equipamento.php',
+        'editar' => 'cad_equip.php',
         'excluir' => '../../script/delete/excluir_equipamento.php',
-        'cadastro' => 'cad_equipamento.php'
+        'cadastro' => 'cad_equip.php'
     ]
 ];
 
