@@ -1,5 +1,9 @@
 <?php
-session_start();
+
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
 $tempo_maximo = 30 * 60;
 
 if (isset($_SESSION['ultimo_acesso'])) {

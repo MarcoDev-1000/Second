@@ -148,4 +148,14 @@
             showAlert(titulo, msg);
         }
     }
+
+    if (params.has("msg")) {
+
+        if (params.get("msg") == "sessao_expirada") {
+            let titulo = "Você foi desconectado";
+            let msg = "Sua sessão expirou, é necessário logar novamente";
+
+            showAlert(titulo, msg);
+        }
+    }
 </script>

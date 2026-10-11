@@ -378,7 +378,7 @@ $formatador = new IntlDateFormatter(
 
         btnEditar.addEventListener("click", function() {
             const idAgenda = idAgendaInput.value;
-            window.location.href = "../../script/editar_agenda.php?id=" + encodeURIComponent(idAgenda);
+            window.location.href = "../../script/edit/editar_agenda.php?id=" + encodeURIComponent(idAgenda);
         });
 
         btnExcluir.addEventListener("click", function() {
@@ -386,7 +386,7 @@ $formatador = new IntlDateFormatter(
             if (!confirm("Tem certeza que deseja excluir esta agenda?")) {
                 return;
             }
-            formulario.action = "../../script/excluir_agenda.php";
+            formulario.action = "../../script/delete/excluir_agenda.php";
             formulario.method = "POST";
             formulario.submit();
         });

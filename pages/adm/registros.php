@@ -49,7 +49,7 @@ $config = [
         ",
         'campos' => ['nome', 'detalhe', 'setor', 'status'],
         'editar' => 'cad_usuario.php',
-        'excluir' => '../../script/excluir_usuario.php',
+        'excluir' => '../../script/delete/excluir_usuario.php',
         'cadastro' => 'cad_usuario.php'
     ],
 
@@ -68,7 +68,7 @@ $config = [
         ",
         'campos' => ['nome', 'status'],
         'editar' => 'cad_setor.php',
-        'excluir' => '../../script/excluir_setor.php',
+        'excluir' => '../../script/delete/excluir_setor.php',
         'cadastro' => 'cad_setor.php'
     ],
 
@@ -91,7 +91,7 @@ $config = [
         ",
         'campos' => ['nome', 'numero', 'capacidade', 'descricao'],
         'editar' => 'cad_sala.php',
-        'excluir' => '../../script/excluir_sala.php',
+        'excluir' => '../../script/delete/excluir_sala.php',
         'cadastro' => 'cad_sala.php'
     ],
 
@@ -119,7 +119,7 @@ $config = [
             'status'
         ],
         'editar' => 'cad_equipamento.php',
-        'excluir' => '../../script/excluir_equipamento.php',
+        'excluir' => '../../script/delete/excluir_equipamento.php',
         'cadastro' => 'cad_equipamento.php'
     ]
 ];
@@ -247,7 +247,7 @@ function renderizarStatus($valor, string $ativo, string $inativo): void
     <main>
         <div class="gerenciar_header">
             <div>
-                <h2>Gerenciar cadastros</h2>
+                <h2>Gerenciar registros</h2>
                 <p>Consulte, edite e organize os registros do sistema.</p>
             </div>
             <a class="button btn_cadastrar"

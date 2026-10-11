@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/conexao.php";
+require_once __DIR__ . "/../conexao.php";
 
 if (!isset($_GET['id'])) {
     die("ID não informado.");
@@ -11,5 +11,5 @@ $stmt = $conn->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-header("Location: ../pages/adm/usuario.php");
+header("Location: ../../pages/adm/registros.php");
 exit;
