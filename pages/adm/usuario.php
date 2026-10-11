@@ -65,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
             </form>
 
             <div>
-                <table>
+                <table class="table_responsiva">
                     <tbody>
                         <?php
                         if ($result->num_rows > 0) {
@@ -88,7 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                                 echo "<tr class='body_content'>
                              <td><h3>" . $usuarios['nome'] . "</h3><small>" . $usuarios['email'] . "</small></td>
                              <td>" . $usuarios['nome_set'] . "</td>
-                             <td><span class='status " . $class_status . "'>" . $usuarios['status'] . "</span></td>
+                             <td><span class='" . $class_status . "'>" . $usuarios['status'] . "</span></td>
                              <td>
                                     <a class='button action edit' href='cad_usuario.php?id=" . $usuarios['id_usuario'] . "'><i class='fa-regular fa-pen-to-square'></i></a>
                                     <a class='button action del' href='../../script/excluir_usuario.php?id=" . $usuarios['id_usuario'] . "' onclick=\"return confirm('Deseja excluir este usuário?')\"><i class='fa-regular fa-trash-can'></i></a>

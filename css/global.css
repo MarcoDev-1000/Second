@@ -1,7 +1,13 @@
+@import url(variavel.css);
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
 }
 
 body {
@@ -19,4 +25,11 @@ header span {
 
 h2 {
     font-size: 1.5625rem;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }

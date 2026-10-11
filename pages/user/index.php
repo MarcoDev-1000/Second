@@ -15,6 +15,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
                                 ON u.id_usuario = a.id_usuario
+                                WHERE a.status != 'Concluido'
                                 ORDER BY data_ini ASC");
 
 $hoje = new DateTime("now", new DateTimeZone('America/Sao_Paulo'));
@@ -44,16 +45,12 @@ $formatador = new IntlDateFormatter(
     <?php include("../../includes/nav_user.php") ?>
     <main>
         <section class="header" aria-labelledby="titulo-dashboard">
-            <div>
+            <div class="cumprimento">
                 <h2 id="titulo-dashboard">
                     Bem-vindo,
                     <?php echo htmlspecialchars($_SESSION['nome'] ?? "Visitante", ENT_QUOTES, 'UTF-8'); ?>!
                 </h2>
-
-                <p>
-                    Organize seus compromissos e acompanhe seus agendamentos.
-                </p>
-
+                <p>Organize seus compromissos e acompanhe seus agendamentos.</p>
                 <div class="data">
                     <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                     <h3 id="data_atual">
@@ -61,7 +58,6 @@ $formatador = new IntlDateFormatter(
                     </h3>
                 </div>
             </div>
-
             <button
                 type="button"
                 onclick="document.getElementById('modal_add_event').showModal()"
@@ -96,16 +92,16 @@ $formatador = new IntlDateFormatter(
                         $horaFim_f = $dataFim->format("H:i");
 
                         if ($agenda['status'] == "Agendado") {
-                            $class_icon_s = "fa-regular fa-clock";
+                            $class_icon_s = "fa-regular fa-calendar-check verde";
                             $class_status = "status verde";
                         } elseif ($agenda['status'] == "Em andamento") {
-                            $class_icon_s = "fa-regular fa-clock";
+                            $class_icon_s = "fa-regular fa-clock amarelo";
                             $class_status = "status amarelo";
                         } elseif ($agenda['status'] == "Cancelado") {
-                            $class_icon_s = "fa-regular fa-circle-xmark";
+                            $class_icon_s = "fa-regular fa-circle-xmark vermelho";
                             $class_status = "status vermelho";
                         } elseif ($agenda['status'] == "Concluido") {
-                            $class_icon_s = "fa-regular fa-circle-check";
+                            $class_icon_s = "fa-regular fa-circle-check cinza";
                             $class_status = "status cinza";
                         } else {
                             $class_icon_s = "";
@@ -234,7 +230,7 @@ $formatador = new IntlDateFormatter(
         <dialog id="modal_add_event">
             <div class="div_header">
                 <h3>Adicionando evento</h3>
-                <button class="btn-modal-close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
+                <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
             </div>
             <form action="../../script/nova_agenda.php" method="post">
                 <label class="info_titulo">
@@ -293,7 +289,7 @@ $formatador = new IntlDateFormatter(
         <dialog id="modal_list_event">
             <div class="div_header">
                 <h3>Informações do agendamento</h3>
-                <button class="btn-modal-close" type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
+                <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
             </div>
             <form class="info_agendamento" method="POST">
                 <label class="info_titulo">
@@ -302,8 +298,9 @@ $formatador = new IntlDateFormatter(
                 </label>
                 <label class="info_status">
                     <h4>Status</h4>
-                    <span class="" id="info_status">
+                    <span class="" id="label_status">
                         <i id="icon_status" class=""></i>
+                        <span id="info_status"></span>
                     </span>
                 </label>
                 <label class="info_data_ini">
@@ -362,7 +359,7 @@ $formatador = new IntlDateFormatter(
                 idAgendaInput.value = idAgenda;
                 document.getElementById("info_titulo").textContent = agenda.dataset.titulo;
                 document.getElementById("info_status").textContent = agenda.dataset.status;
-                document.getElementById("info_status").className = agenda.dataset.classStatus;
+                document.getElementById("label_status").className = agenda.dataset.classStatus;
                 document.getElementById("icon_status").className = agenda.dataset.iconStatus;
                 document.getElementById("info_data_ini").textContent = agenda.dataset.dataIni;
                 document.getElementById("info_hora_ini").textContent = agenda.dataset.horaIni;

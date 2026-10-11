@@ -1,144 +1,286 @@
-h2 {
-  margin-bottom: 25px;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.agendas {
-  display: flex;
-  background-color: #ffffff;
-  gap: 18px;
-  padding: 1rem;
+main h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
-.agenda {
-  cursor: pointer;
-  background: white;
-  width: 250px;
-  padding: 15px;
-  box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.15);
-}
-
-.agenda h4 {
+main h3 {
+  margin-top: 0;
   margin-bottom: 8px;
+  font-size: 1.2rem;
 }
 
-.agenda small {
-  color: gray;
+main p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.status {
-  gap: 10px;
+main button {
+  cursor: pointer;
+}
+
+main button:hover,
+main .button:hover {
+  filter: brightness(0.96);
+}
+
+main button:focus-visible,
+main .agenda:focus-visible {
+  outline: 3px solid #8b5cf6;
+  outline-offset: 3px;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.cumprimento {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.cumprimento p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.header>button {
+  flex: 0 1 auto;
+  min-height: 44px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--btn);
+  color: #fff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.header>button:hover {
+  background: var(--btn-hover);
 }
 
 .data {
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 10px;
-  margin: 15px 0;
-  font-size: 12px;
-  border: 1px solid #ccc;
-  padding: 6px;
+  min-width: 0;
+  margin: 14px 0;
+  padding: 10px 12px;
+  border: 1px solid #e1e1e1;
+  border-radius: 8px;
+  background: #fafafa;
 }
 
-.header .data {
-  font-size: 14px;
+.data i {
+  flex-shrink: 0;
 }
 
-button,
-.button {
-  transition: all 0.5s ease;
+#data_atual {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
-button:hover,
-.button:hover {
-  transform: scale(1.04);
-}
-
-.conteudo {
+#agendamentos {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-top: 25px;
-  background-color: #ffffff;
-  padding: 1rem;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f8f8fa;
+}
+
+#agendamentos>div:first-child p,
+#salas>div:first-child p {
+  margin: 0;
+  color: #707070;
+}
+
+.agendas {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e7e3ed;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.agenda:hover {
+  border-color: var(--cor-borda);
+  box-shadow: 0 4px 14px rgba(70, 40, 110, 0.12);
+}
+
+.agenda h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.agenda p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.agenda .data {
+  width: 100%;
+  margin: 4px 0;
+  padding: 9px;
+  font-size: 0.8rem;
+}
+
+.agenda .data p {
+  min-width: 0;
+}
+
+.estado-vazio {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 28px 18px;
+  border: 1px dashed #d2c7e6;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
+.estado-vazio>i {
+  color: var(--azul);
+  font-size: 2rem;
+}
+
+.estado-vazio h4 {
+  margin: 12px 0;
+}
+
+.estado-vazio p {
+  color: var(--cor-texto-secundario);
+}
+
+.estado-vazio button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 7px;
+  background: var(--btn);
+  color: #fff;
+}
+
+#salas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin-top: 24px;
+}
+
+#salas .titulo {
+  color: #454545;
+}
+
+#salas hr {
+  margin-top: 16px;
+  border: 0;
+  border-top: 1px solid #dedede;
 }
 
 .salas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: white;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 16px;
   width: 100%;
-  padding: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .sala {
-  gap: 12px;
-  border: 1px solid #0000009c;
-  width: 205px;
-}
-
-.avisos {
-  flex: 1;
-  background: white;
-  padding: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.titulo {
-  color: gray;
-}
-
-.sala img {
   width: 100%;
-  height: 80px;
-  object-fit: cover;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e1dbea;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sala:hover {
+  border-color: var(--cor-borda);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+}
+
+.sala h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.sala p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
 }
 
 .div_header {
   display: flex;
-  flex-direction: row;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-.btn-modal-close {
-  padding: 10px;
-  width: 30px;
-  border: 1px solid #0000009c;
-  box-shadow: none;
-  transition: all 0.5s ease;
+.div_header h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
 }
 
-.btn-modal-close:hover {
-  transform: scale(1.08);
-  color: #a42020;
-  background-color: #ff9696;
-  border: none;
-}
-
-dialog {
-  background-color: #edeeec;
-}
-
-.info_agendamento {
+dialog form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  grid-template-areas:
-    "titulo status"
-    "data_ini data_fim"
-    "hora_ini hora_fim"
-    "sala descr"
-    "linha linha"
-    "usuario usuario"
-    "box_button box_button";
-  gap: 2rem;
-}
-
-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
     "titulo sala"
     "data_ini data_fim"
@@ -146,15 +288,48 @@ form {
     "descr descr"
     "msg msg"
     "box_button box_button";
-  gap: 0.7rem;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+dialog form>label {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+dialog form input:not([type="hidden"]),
+dialog form select,
+dialog form textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 7px;
+  padding: 10px 12px;
+  border: 1px solid #d4d0db;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--cor-texto);
+}
+
+dialog form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+dialog form input:focus,
+dialog form select:focus,
+dialog form textarea:focus {
+  border-color: var(--cor-borda);
+  outline: 2px solid rgba(121, 82, 179, 0.15);
 }
 
 .info_titulo {
   grid-area: titulo;
-}
-
-.info_status {
-  grid-area: status;
 }
 
 .info_sala {
@@ -181,26 +356,264 @@ form {
   grid-area: descr;
 }
 
-.info_linha {
-  grid-area: linha;
-}
-
-.info_usuario {
-  grid-area: usuario;
-}
-
 .msg_erro,
 .msg_ok {
   grid-area: msg;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .box_button {
   grid-area: box_button;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 8px;
 }
 
-@media only screen and (max-width: 703px) {
+.box_button button {
+  min-height: 42px;
+  max-width: 100%;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+#modal_list_event {
+  width: min(760px, calc(100% - 32px));
+  max-width: 760px;
+}
+
+.info_agendamento {
+  grid-template-areas:
+    "titulo status"
+    "data_ini data_fim"
+    "hora_ini hora_fim"
+    "sala descr"
+    "linha linha"
+    "usuario usuario"
+    "box_button box_button";
+}
+
+.info_agendamento>label {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ece8f1;
+  border-radius: 8px;
+  background: #fcfbfd;
+}
+
+.info_agendamento>label h4 {
+  margin: 0 0 8px;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.info_agendamento>label p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#label_status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#info_email {
+  display: block;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.info_linha {
+  grid-area: linha;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #e5e1e9;
+}
+
+@media (max-width: 900px) {
+  main {
+    padding: 20px;
+  }
+
+  #agendamentos {
+    padding: 16px;
+  }
+
+  .agendas {
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
   .salas {
-    display: flex;
-    flex-wrap: wrap;
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 14px;
+  }
+
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .cumprimento {
+    flex-basis: auto;
+  }
+
+  .header>button {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .data {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #agendamentos {
+    gap: 14px;
+    padding: 14px;
+    border-radius: 9px;
+  }
+
+  .agendas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .agenda {
+    padding: 15px;
+  }
+
+  .salas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sala {
+    padding: 15px;
+  }
+
+  dialog {
+    width: calc(100% - 20px);
+    max-width: none;
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding: 16px;
+    border-radius: 11px;
+  }
+
+  #modal_list_event {
+    width: calc(100% - 20px);
+    max-width: none;
+  }
+
+  .div_header {
+    margin-bottom: 18px;
+  }
+
+  .div_header h3 {
+    font-size: 1.05rem;
+  }
+
+  dialog form {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "titulo"
+      "sala"
+      "data_ini"
+      "hora_ini"
+      "data_fim"
+      "hora_fim"
+      "descr"
+      "msg"
+      "box_button";
+    gap: 14px;
+  }
+
+  .info_agendamento {
+    grid-template-areas:
+      "titulo"
+      "status"
+      "data_ini"
+      "hora_ini"
+      "data_fim"
+      "hora_fim"
+      "sala"
+      "descr"
+      "linha"
+      "usuario"
+      "box_button";
+  }
+
+  .info_agendamento>label {
+    padding: 11px;
+  }
+
+  .box_button {
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  .box_button button {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  main {
+    padding: 10px;
+  }
+
+  #agendamentos {
+    padding: 10px;
+  }
+
+  .agenda {
+    padding: 12px;
+  }
+
+  dialog {
+    width: calc(100% - 12px);
+    padding: 12px;
+  }
+
+  #modal_list_event {
+    width: calc(100% - 12px);
+  }
+
+  .div_header h3 {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
