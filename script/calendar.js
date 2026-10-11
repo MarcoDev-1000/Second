@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
     navLinks: true, // can click day/week names to navigate views
     selectable: true,
     selectMirror: true,
-/*     select: function (info) { 
+    /*     select: function (info) { 
       var title = prompt("Event Title:");
       if (title) {
         calendar.addEvent({
@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       calendar.unselect();
     }, */
-/*     eventClick: function (info) {
+    /*     eventClick: function (info) {
       if (confirm("Are you sure you want to delete this event?")) {
         info.event.remove();
       }
