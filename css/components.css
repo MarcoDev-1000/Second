@@ -50,10 +50,22 @@ textarea {
 }
 
 .box_button {
+    grid-area: box_button;
     display: flex;
-    justify-content: space-between;
-    width: 100%;
-    gap: clamp(2%, 2dvw, 10%);
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    margin-top: 8px;
+}
+
+.box_button button {
+    min-height: 42px;
+    max-width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
 }
 
 button,

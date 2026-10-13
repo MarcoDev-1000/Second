@@ -50,7 +50,12 @@ if ($usuario['adm_permissao'] == 1) {
     <?php include("../../includes/header.php"); ?>
     <?php include("../../includes/nav_adm.php"); ?>
     <main>
-        <h2>Perfil do usuário</h2>
+        <section class="gerenciar_header">
+            <div>
+                <h2>perfil do usuário</h2>
+                <p>Consulte, edite e altere a senha da sua conta</p>
+            </div>
+        </section>
         <section class="perfil_menu_pag">
             <div class="perfil-actions">
                 <a class="button perfil-button perfil-button-primary" href="editar_perfil.php">

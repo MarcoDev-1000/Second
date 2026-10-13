@@ -34,44 +34,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Cadastro de equipamentos - Firjan</title>
     <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
-    <style>
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 0.50rem;
-        }
-    </style>
+    <link rel="stylesheet" href="../../css/pag_cad.css?v=<?php echo time() ?>">
 </head>
 
 <body>
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <h2>Cadastro de equipamentos</h2>
-        <section>
-            <h3>Criar equipamentos</h3><br>
-            <form action="" method="POST">
-                <label>
-                    <h4>Nome do equipamento:</h4><br>
-                    <input type="text" name="nome_equip" placeholder="Ex.: 'Computador'" required>
-                    <?php if (isset($msgErro_nome)) echo "<p class='msg_erro'><strong>$msgErro_nome</strong></p>" ?>
-                </label>
-                <label>
-                    <h4>Categoria</h4>
-                    <input type="text" name="categ" placeholder="Ex.: 'Eletrônico'" required>
-                    <?php if (isset($msgErro_categ)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
-                </label>
-                <label>
-                    <h4>Especificações:</h4>
-                    <textarea name="espec" rows="4" cols="50" placeholder="Escreva as especificações e/ou propriedades do equipamento"></textarea>
-                    <?php if (isset($msgErro_espec)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
-                </label>
+        <section class="gerenciar_header">
+            <div>
+                <h2>Cadastro de equipamentos</h2>
+                <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
+            </div>
+        </section>
+        <section class="gerenciar_conteudo">
 
-                <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
-                <div class="box_button">
-                    <a class="button vermelho" href="index.php">Voltar</a>
-                    <button type="submit" class="verde">Cadastrar</button>
-                </div>
+            <div class="gerenciar_titulo">
+                <h3>Dados do usuário</h3>
+                <p>Preencha as informações necessárias para realizar o cadastro.</p>
+            </div>
+            <form action="" method="POST">
+                <section>
+                    <h3>Equipamento</h3>
+                    <div>
+                        <label for="nome">Nome do equipamento:</label>
+                        <input type="text" name="nome_equip" id="categ" placeholder="Ex.: 'Computador'" required>
+                        <?php if (isset($msgErro_nome)) echo "<p class='msg_erro'><strong>$msgErro_nome</strong></p>" ?>
+                    </div>
+                    <div>
+                        <label for="categ">Categoria</label>
+                        <input type="text" name="categ" id="categ" placeholder="Ex.: 'Eletrônico'" required>
+                        <?php if (isset($msgErro_categ)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
+                    </div>
+                    <div>
+                        <label for="espec">Especificações:</label>
+                        <textarea name="espec" id="espec" rows="4" cols="50" placeholder="Escreva as especificações e/ou propriedades do equipamento"></textarea>
+                        <?php if (isset($msgErro_espec)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
+                    </div>
+                    <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
+                    <div class="box_button">
+                        <a class="button vermelho" href="index.php">Voltar</a>
+                        <button type="submit" class="verde">Cadastrar</button>
+                    </div>
+                </section>
             </form>
         </section>
     </main>

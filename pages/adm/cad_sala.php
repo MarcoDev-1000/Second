@@ -40,46 +40,58 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Cadastro de salas - Firjan</title>
     <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
-    <style>
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 0.50rem;
-        }
-    </style>
+    <link rel="stylesheet" href="../../css/pag_cad.css?v=<?php echo time() ?>">
 </head>
 
 <body>
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <h2>Cadastro de salas</h2>
+        <section class="gerenciar_header">
+            <div>
+                <h2>Cadastro de salas</h2>
+                <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
+            </div>
+        </section>
+        <section class="gerenciar_conteudo">
 
-        <section>
-            <h3>Criar sala</h3><br>
+            <div class="gerenciar_titulo">
+                <h3>Dados do usuário</h3>
+                <p>Preencha as informações necessárias para realizar o cadastro.</p>
+            </div>
+
             <form action="" method="POST">
-                <label for="nome_sala">Nome:</label>
-                <input type="text" name="nome_sala" id="nome_sala" placeholder="Ex.: 'Laboratório'" required>
-                <?php if (isset($msgErro_nome)) echo "<p class='msg_erro'><strong>$msgErro_nome</strong></p>" ?>
+                <section>
+                    <h3>Sala</h3>
+                    <div>
+                        <label for="nome_sala">Nome da sala:</label>
+                        <input type="text" name="nome_sala" id="nome_sala" placeholder="Ex.: 'Laboratório'" required>
+                    </div>
+                    <?php if (isset($msgErro_nome)) echo "<p class='msg_erro'><strong>$msgErro_nome</strong></p>" ?>
+                    <div>
+                        <label for="num">Número:</label>
+                        <input type="text" name="num" id="num" placeholder="Ex.: '001'" required>
+                        <small>Deve conter apenas números</small>
+                    </div>
+                    <?php if (isset($msgErro_num)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
+                    <div>
+                        <label for="cap">Capacidade:</label>
+                        <input type="text" name="cap" id="cap" placeholder="Ex.: '040'" required>
+                        <small>Deve conter apenas números</small>
+                    </div>
+                    <?php if (isset($msgErro_cap)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
 
-                <label for="num">Número:</label>
-                <input type="text" name="num" id="num" placeholder="Ex.: '001'" required>
-                <small>Deve conter apenas números</small>
-                <?php if (isset($msgErro_num)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
+                    <div>
+                        <label for="descr">Descrição:</label>
+                        <textarea id="descr" name="descr" rows="4" cols="50" placeholder="Digite a sua descrição..."></textarea>
+                    </div>
 
-                <label for="cap">Capacidade:</label>
-                <input type="text" name="cap" id="cap" placeholder="Ex.: '040'" required>
-                <small>Deve conter apenas números</small>
-                <?php if (isset($msgErro_cap)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
-
-                <label for="descr">Descrição:</label>
-                <textarea id="descr" name="descr" rows="4" cols="50" placeholder="Digite a sua descrição..."></textarea>
-
-                <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
-                <div class="box_button">
-                    <a class="button vermelho" href="index.php">Voltar</a>
-                    <button type="submit" class="verde">Cadastrar</button>
-                </div>
+                    <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
+                    <div class="box_button">
+                        <a class="button vermelho" href="index.php">Voltar</a>
+                        <button type="submit" class="verde">Cadastrar</button>
+                    </div>
+                </section>
             </form>
         </section>
     </main>

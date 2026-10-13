@@ -1,0 +1,11 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 20px;
+}
+
+form section div {
+    flex: 0;
+    padding: 10px;
+}

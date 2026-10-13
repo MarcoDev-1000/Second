@@ -121,6 +121,13 @@
 
             showAlert(titulo, msg);
         }
+
+        if (params.get("erro") == "status_conta") {
+            let titulo = "Erro ao entrar";
+            let msg = "Sua conta está inativa no momento e não é permitido o seu acesso ao sistema";
+
+            showAlert(titulo, msg);
+        }
     }
     if (params.has("sucesso")) {
 
@@ -132,6 +139,14 @@
         }
 
         if (params.get("sucesso") == "agenda_excluida") {
+            let titulo = "Exclusão efetuada";
+            let msg = "Agenda excluida com sucesso";
+
+            showAlert(titulo, msg);
+        }
+
+
+        if (params.get("sucesso") == "") {
             let titulo = "Exclusão efetuada";
             let msg = "Agenda excluida com sucesso";
 

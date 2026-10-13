@@ -1,0 +1,366 @@
+@import url(variavel.css);
+
+.btn_cadastrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--btn);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn_cadastrar:hover {
+    background: var(--btn-hover);
+}
+
+.gerenciar_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 6px;
+    border: 1px solid #D9E1E8;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.gerenciar_tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #454545;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color .2s, color .2s;
+}
+
+.gerenciar_tab:hover {
+    background: #EAF3FA;
+    color: #003B70;
+}
+
+.gerenciar_tab.selecionado {
+    background: var(--btn-active);
+    color: #fff;
+}
+
+.gerenciar_pesquisa {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.barra_pesquisa {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #D9E1E8;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.barra_pesquisa i {
+    color: #005CA9;
+    box-shadow: none;
+}
+
+.barra_pesquisa input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.btn_buscar {
+    box-shadow: none;
+    height: 44px;
+    width: 44px;
+}
+
+.gerenciar_conteudo table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.gerenciar_conteudo th,
+.gerenciar_conteudo td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #E5EAF0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.gerenciar_conteudo th {
+    background: #F2F5F8;
+    color: #003B70;
+    font-size: 13px;
+}
+
+.gerenciar_conteudo td small {
+    display: inline-block;
+    margin-top: 4px;
+    color: #686868;
+    overflow-wrap: anywhere;
+}
+
+.gerenciar_conteudo .acoes {
+    white-space: nowrap;
+}
+
+.button.action {
+    height: 44px;
+    width: 44px;
+    box-shadow: none;
+}
+
+.button.action.edit:hover {
+    color: #a2a420;
+    background-color: #fffd96;
+}
+
+.button.action.del:hover {
+    color: #ffabab;
+    background-color: #ff0000;
+}
+
+.gerenciar_conteudo .sem_registros {
+    padding: 32px 16px;
+    text-align: center;
+    color: #686868;
+}
+
+.sem_registros i {
+    color: #005CA9;
+    font-size: 24px;
+}
+
+.btn_cadastrar:hover {
+    background: var(--btn-hover);
+}
+
+.gerenciar_tab:hover {
+    background: #EAF3FA;
+    color: #003B70;
+}
+
+.dialog_editar {
+    width: min(620px, calc(100% - 28px));
+    max-width: 620px;
+    max-height: min(88dvh, 820px);
+    padding: 0;
+    border: 1px solid #D9E1E8;
+    border-radius: 16px;
+    background: #fff;
+    color: #292929;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
+    overflow: auto;
+}
+
+.dialog_editar::backdrop {
+    background: rgb(0 28 54 / 58%);
+    backdrop-filter: blur(2px);
+}
+
+.form_dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px;
+}
+
+.dialog_cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E5EAF0;
+}
+
+.dialog_cabecalho h2 {
+    margin: 0 0 6px;
+    color: #003B70;
+    font-size: 1.35rem;
+}
+
+.dialog_cabecalho p {
+    margin: 0;
+    color: #686868;
+    font-size: .92rem;
+}
+
+.dialog_fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: #F2F5F8;
+    color: #454545;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dialog_fechar:hover {
+    background: #EAF3FA;
+    color: #003B70;
+}
+
+.campos_edicao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo_dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.campo_dialog label {
+    color: #003B70;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.campo_dialog input,
+.campo_dialog select,
+.campo_dialog textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #C8D3DE;
+    border-radius: 8px;
+    background: #fff;
+    color: #292929;
+    font: inherit;
+    outline: none;
+    box-shadow: none;
+}
+
+.campo_dialog textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.campo_dialog input:focus,
+.campo_dialog select:focus,
+.campo_dialog textarea:focus {
+    border-color: #005CA9;
+    box-shadow: 0 0 0 3px rgb(0 92 169 / 14%);
+}
+
+.dialog_acoes {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #E5EAF0;
+}
+
+.dialog_acoes button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialog_cancelar {
+    border: 1px solid #C8D3DE;
+    background: #fff;
+    color: #454545;
+}
+
+.dialog_cancelar:hover {
+    background: #F2F5F8;
+}
+
+.dialog_salvar {
+    border: 1px solid var(--btn, #005CA9);
+    background: var(--btn, #005CA9);
+    color: #fff;
+}
+
+.dialog_salvar:hover {
+    background: var(--btn-hover, #004B87);
+}
+
+@media (max-width: 600px) {
+    .gerenciar_header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn_cadastrar {
+        width: 100%;
+    }
+
+    .gerenciar_nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gerenciar_tab {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    .gerenciar_conteudo {
+        padding: 12px;
+    }
+
+    .gerenciar_pesquisa {
+        flex-direction: column;
+    }
+
+    .btn_buscar {
+        width: 100%;
+    }
+
+    .form_dialog {
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .campos_edicao {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .dialog_acoes {
+        flex-direction: column-reverse;
+    }
+
+    .dialog_acoes button {
+        width: 100%;
+    }
+}

@@ -24,6 +24,41 @@ header {
     padding: 15px 30px;
 }
 
+.gerenciar_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.gerenciar_header h2 {
+    margin-bottom: 6px;
+}
+
+.gerenciar_header p,
+.gerenciar_titulo p {
+    margin: 0;
+    color: #686868;
+}
+
+.gerenciar_conteudo {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #D9E1E8;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.gerenciar_titulo {
+    margin-bottom: 20px;
+}
+
+.gerenciar_titulo h3 {
+    margin: 0 0 6px;
+}
+
 header #abrirMenu {
     display: none;
     font-size: 25px;
@@ -335,6 +370,7 @@ table {
 .table_responsiva {
     width: 100%;
     max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }

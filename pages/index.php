@@ -7,16 +7,15 @@
     <meta name="author" content="João Vitor, Iago, Marco Aurélio, Thally, Raphael">
     <meta name="keywords" content="Second, agendamento, salas, laboratórios, instituições, escola, gerenciamento">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <link rel="stylesheet" href="../../css/union.css"> -->
-    <link rel="stylesheet" href="../../css/pag_inicioindex.css">
+    <?php include("../includes/style.php") ?>
+    <link rel="stylesheet" href="../css/pag_inicioindex.css">
     <title>Second - Agendamento de salas</title>
-    <?php include("../includes/website_icon.php") ?>
 </head>
 
 <body>
     <header>
         <div class="logo">
-            <img class="icon" src="../../img/icon_empresa.png" alt="icone da empresa Second">
+            <img class="icon" src="../img/icon_empresa.png" alt="icone da empresa Second">
             <div>
                 <h1>Second</h1>
                 <small>Cada segundo conta</small>

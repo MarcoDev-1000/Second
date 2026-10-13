@@ -40,34 +40,43 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     <title>Cadastro de setores - Firjan</title>
     <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
-    <style>
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-    </style>
+    <link rel="stylesheet" href="../../css/pag_cad.css?v=<?php echo time() ?>">
 </head>
 
 <body>
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <h2>Cadastro de setores</h2>
+        <section class="gerenciar_header">
+            <div>
+                <h2>Cadastro de setores</h2>
+                <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
+            </div>
+        </section>
+        <section class="gerenciar_conteudo">
 
-        <section>
-            <h3>Setor</h3><br>
+            <div class="gerenciar_titulo">
+                <h3>Dados do usuário</h3>
+                <p>Preencha as informações necessárias para realizar o cadastro.</p>
+            </div>
+
             <form action="" method="POST">
-                <label for="nome_set">Nome:</label>
-                <input type="text" name="nome_set" id="nome_set" placeholder="Ex.: 'Adiministração', 'Secretaria', 'Professor', etc...">
-                <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
-                <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
-                <input type="hidden" name="status" value="1">
-                <small>Ao adicionar um setor, certifique-se que o nome esteja escrito corretamente, para evitar erros de ortografia</small>
-                <div class="box_button">
-                    <a class="button vermelho" href="index.php">Voltar</a>
-                    <button type="submit" class="verde">Cadastrar</button>
-                </div>
+                <section>
+                    <h3>Setor</h3>
+                    <div>
+                        <label for="nome_set">Nome do setor:</label>
+                        <input type="text" name="nome_set" id="nome_set" placeholder="Ex.: 'Adiministração', 'Secretaria', 'Professor', etc...">
+                    </div>
+                    <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
+
+                    <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
+                    <input type="hidden" name="status" value="1">
+                    <small>Ao adicionar um setor, certifique-se que o nome esteja escrito corretamente, para evitar erros de ortografia</small>
+                    <div class="box_button">
+                        <a class="button vermelho" href="index.php">Voltar</a>
+                        <button type="submit" class="verde">Cadastrar</button>
+                    </div>
+                </section>
             </form>
         </section>
     </main>
