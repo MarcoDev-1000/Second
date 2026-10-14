@@ -18,8 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param("sss", $nome_equip, $categ, $espec);
         if ($stmt->execute()) {
             $msgOk = "Equipamento cadastrado com sucesso!";
+            header("Location: cad_equip.php?sucesso=cad");
+            exit;
         } else {
             $msgErro = "Não foi possível cadastrar o equipamento";
+            header("Location: cad_equip.php?erro=cad");
+            exit;
         }
     }
 }
@@ -74,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
                     <div class="box_button">
                         <a class="button vermelho" href="index.php">Voltar</a>
-                        <button type="submit" class="verde">Cadastrar</button>
+                        <button type="submit" class="verde">Cadastrar equipamento</button>
                     </div>
                 </section>
             </form>

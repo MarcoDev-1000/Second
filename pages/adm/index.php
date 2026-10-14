@@ -39,8 +39,13 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
     <main>
         <section class="gerenciar_header">
             <div>
-                <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8'); ?>!</h2>
+                <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? 'Usuário', ENT_QUOTES, 'UTF-8'); ?>!</h2>
                 <p></p>
+            </div>
+        </section>
+        <section>
+            <div>
+
             </div>
         </section>
         <section class="cards_cad">

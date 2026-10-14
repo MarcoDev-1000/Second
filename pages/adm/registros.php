@@ -18,7 +18,7 @@ if (empty($_SESSION['csrf_gerenciar'])) {
 }
 $csrf = $_SESSION['csrf_gerenciar'];
 
-function e($valor): string
+function e(string $valor): string
 {
     return htmlspecialchars((string)($valor ?? ''), ENT_QUOTES, 'UTF-8');
 }
@@ -204,7 +204,7 @@ if ($tipo === 'usuarios') {
     }
 }
 
-function renderizarStatus($valor, string $ativo, string $inativo): void
+function renderizarStatus(int $valor, string $ativo, string $inativo): void
 {
     $statusAtivo = ((int)$valor === 1);
     $classe = $statusAtivo ? 'status verde' : 'status vermelho';
@@ -371,6 +371,10 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
                 <button type="button" class="dialog_fechar" id="fechar_dialog" aria-label="Fechar edição">&times;</button>
             </div>
             <div id="campos_edicao" class="campos_edicao"></div>
+            <div class="info_status">
+                <h3>Atenção!</h3>
+                <p>Ao mudar</p>
+            </div>
             <div class="dialog_acoes">
                 <button type="button" class="dialog_cancelar" id="cancelar_edicao">Cancelar</button>
                 <button type="submit" class="dialog_salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>

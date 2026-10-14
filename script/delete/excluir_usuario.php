@@ -11,5 +11,5 @@ $stmt = $conn->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-header("Location: ../../pages/adm/registros.php");
+header("Location: ../../pages/adm/registros.php?tipo=usuarios");
 exit;

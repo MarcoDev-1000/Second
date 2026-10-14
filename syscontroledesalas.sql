@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS `salas` (
    `id_sala` int AUTO_INCREMENT PRIMARY KEY,
    `nome_sala` varchar(50) NOT NULL,
    `numero` int NOT NULL,
+   `andar` int NOT NULL,
    `capacidade` int NOT NULL,
    `descricao` varchar(255) DEFAULT 'Sem descrição',
    `status_sala` tinyint(1) DEFAULT '1'

@@ -22,8 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
             if ($stmt->execute()) {
                 $msgOk = "Cadastro realizado com sucesso!";
+                header("Location: cad_setor.php?sucesso=cad");
+                exit;
             } else {
                 $msgErro = "Não foi possível cadastrar esse setor";
+                header("Location: cad_setor.php?erro=cad");
+                exit;
             }
         }
     }
@@ -74,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                     <small>Ao adicionar um setor, certifique-se que o nome esteja escrito corretamente, para evitar erros de ortografia</small>
                     <div class="box_button">
                         <a class="button vermelho" href="index.php">Voltar</a>
-                        <button type="submit" class="verde">Cadastrar</button>
+                        <button type="submit" class="verde">Cadastrar setor</button>
                     </div>
                 </section>
             </form>

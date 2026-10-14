@@ -3,28 +3,50 @@
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
 
+$adm = 0;
+$id_setor = 0;
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nome = trim($_POST["nome"]) ?? '';
     $email = trim($_POST["email"]) ?? '';
-    $id_setor = filter_input(INPUT_POST, trim($_POST["id_setor"]), FILTER_VALIDATE_INT) ?? 0;
-    $adm = filter_input(INPUT_POST, trim($_POST["adm"]), FILTER_VALIDATE_INT) ?? 0;
+    $id_setor = filter_input(INPUT_POST, trim($_POST["id_setor"]) ?? 0, FILTER_VALIDATE_INT);
+    $adm = filter_input(INPUT_POST, trim($_POST["adm"]) ?? 0, FILTER_VALIDATE_INT);
     $senha = trim($_POST["senha"]) ?? '';
 
 
-    $sqlCheck = "SELECT id_setor FROM setores WHERE id_setor = ?";
-    $stmtCheck = $conn->prepare($sqlCheck);
+    $sqlCheckSet = "SELECT id_setor FROM setores WHERE id_setor = ?";
+    $stmtCheckSet = $conn->prepare($sqlCheckSet);
 
-    if ($stmtCheck) {
-        $stmtCheck->bind_param("i", $id_setor);
-        $stmtCheck->execute();
+    if ($stmtCheckSet) {
+        $stmtCheckSet->bind_param("i", $id_setor);
+        $stmtCheckSet->execute();
 
-        $resultCheck = $stmtCheck->get_result();
+        $resultCheck = $stmtCheckSet->get_result();
 
         if (!$resultCheck || $resultCheck->num_rows === 0) {
             $msgErro = "Setor inválido";
         }
 
-        $stmtCheck->close();
+        $stmtCheckSet->close();
+    } else {
+        $msgErro = "Erro ao verificar o setor";
+    }
+
+    $sqlCheckEmail = "SELECT email FROM usuarios WHERE email = ?";
+    $stmtCheckEmail = $conn->prepare($sqlCheckEmail);
+
+    if ($stmtCheckEmail) {
+        $stmtCheckEmail->bind_param("s", $email);
+        $stmtCheckEmail->execute();
+
+        $resultCheckEmail = $stmtCheckEmail->get_result();
+        $e = $resultCheckEmail->fetch_assoc();
+
+        if ($email == $e['email']) {
+            $msgErro_email = "Um usuário já possui esse email";
+        }
+
+        $stmtCheckEmail->close();
     } else {
         $msgErro = "Erro ao verificar o setor";
     }
@@ -44,9 +66,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (isset($stmt) && $stmt && $stmt->execute()) {
-        header("Location: cad_usuario.php?success");
+        header("Location: cad_usuario.php?sucesso=cad");
+        exit;
     } else {
         $msgErro = "Erro ao cadastrar o usuário";
+        header("Location: cad_usuario.php?erro=cad");
+        exit;
     }
 }
 ?>
@@ -94,6 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             pattern="[A-Za-zÀ-ÿ\s]+"
                             title="O seu nome não deve conter números e caracteres especiais"
                             autocomplete="name"
+                            value="<?= htmlspecialchars($nome ?? '', ENT_QUOTES, 'UTF-8') ?>"
                             required>
                     </div>
 
@@ -105,6 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             id="email"
                             placeholder="exemplo@empresa.com"
                             autocomplete="email"
+                            value="<?= htmlspecialchars($email ?? '', ENT_QUOTES, 'UTF-8') ?>"
                             required>
                     </div>
 
@@ -127,6 +154,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             while ($row = $result_set->fetch_assoc()) {
                                 $idSetor = (int) $row['id_setor'];
                                 $nomeSetor = htmlspecialchars($row['nome_set'], ENT_QUOTES, 'UTF-8');
+                                if (isset($id_setor) || $id_setor == $idSetor) {
+                                    $select = 'selected';
+                                } else {
+                                    $select = '';
+                                }
 
                                 echo "<option value='{$idSetor}'>{$nomeSetor}</option>";
                             }
@@ -141,8 +173,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <div>
                         <label for="adm">Administrador:</label>
                         <select name="adm" id="adm" required>
-                            <option value="0">Não</option>
-                            <option value="1">Sim</option>
+                            <option value="0" <?= $adm == 0 ? 'selected' : '' ?>>Não</option>
+                            <option value="1" <?= $adm == 1 ? 'selected' : '' ?>>Sim</option>
                         </select>
                     </div>
 

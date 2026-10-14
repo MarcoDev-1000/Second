@@ -6,8 +6,9 @@ require_once __DIR__ . "/../../script/conexao.php";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nome_sala = trim($_POST['nome_sala'] ?? '');
-    $num = trim($_POST['num']);
-    $cap = $_POST['cap'];
+    $num = trim($_POST['num']) ?? 0;
+    $andar = trim($_POST['andar']) ?? 0;
+    $cap = trim($_POST['cap']) ?? 0;
     $descr = trim($_POST['descr'] ?? '');
 
     if ($nome_sala === '') {
@@ -16,16 +17,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $msgErro_num = "Digite apenas números";
     } elseif (!is_numeric($cap)) {
         $msgErro_cap = "Digite apenas números";
+    } elseif (!is_numeric($andar)) {
+        $msgErro_andar = "Digite apenas números";
+    } elseif (strlen($andar) >= 100) {
+        $msgErro_andar = "Esse nível de andar não é valido";
     } else {
-        $sql = "INSERT INTO salas(nome_sala, numero, capacidade, descricao)
-                VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO salas(nome_sala, numero, andar, capacidade, descricao)
+                VALUES (?, ?, ?, ?, ?)";
 
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param('siis', $nome_sala, $num, $cap, $descr);
+        if (!$stmt = $conn->prepare($sql)) {
+            header("Location: cad_sala.php?erro=stmt");
+            exit;
+        }
+        $stmt->bind_param('siiis', $nome_sala, $num, $andar, $cap, $descr);
         if ($stmt->execute()) {
             $msgOk = "Sala cadastrada com sucesso!";
+            header("Location: cad_sala.php?sucesso=cad");
+            exit;
         } else {
-            echo "Erro!" . $stmt->error;
+            $msgErro = "Não foi posssível realizar o cadastro dessa sala";
+            header("Location: cad_sala.php?erro=cad");
+            exit;
         }
     }
 }
@@ -65,31 +77,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <h3>Sala</h3>
                     <div>
                         <label for="nome_sala">Nome da sala:</label>
-                        <input type="text" name="nome_sala" id="nome_sala" placeholder="Ex.: 'Laboratório'" required>
+                        <input type="text" name="nome_sala" id="nome_sala" placeholder="Ex.: 'Laboratório'"
+                            value="<?= htmlspecialchars($nome_sala ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                     </div>
                     <?php if (isset($msgErro_nome)) echo "<p class='msg_erro'><strong>$msgErro_nome</strong></p>" ?>
                     <div>
                         <label for="num">Número:</label>
-                        <input type="text" name="num" id="num" placeholder="Ex.: '001'" required>
+                        <input type="number" name="num" id="num" placeholder="Ex.: '001'"
+                            value="<?= htmlspecialchars($nome_sala ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                         <small>Deve conter apenas números</small>
+                        <?php if (isset($msgErro_num)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
                     </div>
-                    <?php if (isset($msgErro_num)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
+                    <div>
+                        <label for="andar">Andar</label>
+                        <input type="number" name="andar" id="andar" placeholder="Ex.: '1', '2'"
+                            value="<?= htmlspecialchars($andar ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+                        <small>Deve conter apenas números</small>
+                        <?php if (isset($msgErro_andar)) echo "<p class='msg_erro'><strong>$msgErro_andar</strong></p>" ?>
+                    </div>
                     <div>
                         <label for="cap">Capacidade:</label>
-                        <input type="text" name="cap" id="cap" placeholder="Ex.: '040'" required>
+                        <input type="number" name="cap" id="cap" placeholder="Ex.: '040'"
+                            value="<?= htmlspecialchars($cap ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                         <small>Deve conter apenas números</small>
+                        <?php if (isset($msgErro_cap)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
                     </div>
-                    <?php if (isset($msgErro_cap)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
-
                     <div>
                         <label for="descr">Descrição:</label>
-                        <textarea id="descr" name="descr" rows="4" cols="50" placeholder="Digite a sua descrição..."></textarea>
+                        <textarea id="descr" name="descr" rows="4" cols="50"
+                            value="<?= htmlspecialchars($descr ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="Digite a sua descrição..."></textarea>
                     </div>
 
+                    <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
                     <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
                     <div class="box_button">
                         <a class="button vermelho" href="index.php">Voltar</a>
-                        <button type="submit" class="verde">Cadastrar</button>
+                        <button type="submit" class="verde">Cadastrar sala</button>
                     </div>
                 </section>
             </form>

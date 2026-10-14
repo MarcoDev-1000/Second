@@ -52,6 +52,7 @@ textarea {
 .box_button {
     grid-area: box_button;
     display: flex;
+    flex-direction: row;
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 10px;
@@ -90,6 +91,7 @@ button,
 .status {
     gap: 7px;
     max-width: 100%;
+    min-width: 59px;
     overflow-wrap: anywhere;
     display: inline-flex;
     align-items: center;
@@ -123,11 +125,6 @@ button,
 .cinza {
     color: #000000;
     background-color: #bbbaba;
-}
-
-.box_button {
-    display: flex;
-    flex-direction: row;
 }
 
 .barra_pesquisa {

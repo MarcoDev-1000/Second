@@ -11,5 +11,5 @@ $stmt = $conn->prepare("DELETE FROM equipamentos WHERE id_equip = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-header("Location: ../../pages/adm/registros.php");
+header("Location: ../../pages/adm/registros.php?tipo=equipamentos");
 exit;
