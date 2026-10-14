@@ -373,7 +373,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
             <div id="campos_edicao" class="campos_edicao"></div>
             <div class="info_status">
                 <h3>Atenção!</h3>
-                <p>Ao mudar</p>
+                <p>Ao mudar...</p>
             </div>
             <div class="dialog_acoes">
                 <button type="button" class="dialog_cancelar" id="cancelar_edicao">Cancelar</button>
