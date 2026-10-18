@@ -4,13 +4,30 @@ document.getElementById("abrirMenu").addEventListener("click", function () {
 });
 
 function showAlert(titulo, msg) {
-  document.getElementById("alertTitulo").textContent = titulo;
-  document.getElementById("alertMsg").textContent = msg;
-  document.getElementById("customAlert").style.display = "flex";
+  const titulos = document.getElementsByClassName("alertTitulo");
+  const mensagens = document.getElementsByClassName("alertMsg");
+  const alertas = document.getElementsByClassName("customAlert");
+
+  for (const elemento of titulos) {
+    elemento.textContent = titulo;
+  }
+
+  for (const elemento of mensagens) {
+    elemento.textContent = msg;
+  }
+
+  for (const alerta of alertas) {
+    alerta.style.display = "flex";
+  }
 }
 
 function closeAlert() {
-  document.getElementById("customAlert").style.display = "none";
+  const alertas = document.getElementsByClassName("customAlert");
+
+  for (const alerta of alertas) {
+    alerta.style.display = "none";
+  }
+
   history.replaceState({}, document.title, window.location.pathname);
 }
 

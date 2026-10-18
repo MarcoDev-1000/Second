@@ -27,6 +27,7 @@ $formatador = new IntlDateFormatter(
     IntlDateFormatter::GREGORIAN,
     "EEEE, d 'de' MMMM 'de' yyyy"
 );
+
 ?>
 
 <!DOCTYPE html>
@@ -228,6 +229,9 @@ $formatador = new IntlDateFormatter(
             </div>
         </section>
         <dialog id="modal_add_event">
+
+            <?php include("../../includes/mensagem.php") ?>
+
             <div class="div_header">
                 <h3>Adicionando evento</h3>
                 <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
@@ -235,7 +239,8 @@ $formatador = new IntlDateFormatter(
             <form action="../../script/nova_agenda.php" method="post">
                 <label class="info_titulo">
                     Título: <br>
-                    <input type="text" name="titulo" required>
+                    <input type="text" name="titulo"
+                        value="<?= htmlspecialchars($_SESSION['form']['titulo'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                 </label>
                 <label class="info_sala">
                     Sala: <br>
@@ -243,10 +248,15 @@ $formatador = new IntlDateFormatter(
                         <?php
                         if (count($salas) > 0) {
                             foreach ($salas as $sala) {
+                                if ($_SESSION['form']['sala'] == $sala['id_sala']) {
+                                    $select = "selected";
+                                } else {
+                                    $select = '';
+                                }
 
                                 echo "<option value='" .
                                     htmlspecialchars($sala['id_sala'], ENT_QUOTES, 'UTF-8') .
-                                    "'>" .
+                                    "' {$select}>" .
                                     htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') .
                                     " - " .
                                     htmlspecialchars($sala['numero'], ENT_QUOTES, 'UTF-8') .
@@ -260,29 +270,34 @@ $formatador = new IntlDateFormatter(
                 </label>
                 <label class="info_data_ini">
                     Data Inicial: <br>
-                    <input type="date" name="data_inicio" required>
+                    <input type="date" name="data_inicio"
+                        value="<?= htmlspecialchars($_SESSION['form']['data_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                 </label>
                 <label class="info_hora_ini">
                     Horário Inicial:
-                    <input type="time" name="hora_inicio" required>
+                    <input type="time" name="hora_inicio"
+                        value="<?= htmlspecialchars($_SESSION['form']['hora_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                 </label>
                 <label class="info_data_fim">
                     Data Final: <br>
-                    <input type="date" name="data_final" required>
+                    <input type="date" name="data_final"
+                        value="<?= htmlspecialchars($_SESSION['form']['data_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                 </label>
                 <label class="info_hora_fim">
                     Horário Final:
-                    <input type="time" name="hora_final" required>
+                    <input type="time" name="hora_final"
+                        value="<?= htmlspecialchars($_SESSION['form']['hora_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                 </label>
                 <label class="info_descr">
                     Descrição: <br>
-                    <textarea type="text" name="descricao" placeholder="Descreva o seu evento..."></textarea>
+                    <textarea type="text" name="descricao"
+                        value="<?= htmlspecialchars($_SESSION['form']['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="Descreva o seu evento..."></textarea>
                 </label>
                 <strong class="msg_erro"><?php if (isset($msgErro)) echo $msgErro ?></strong>
                 <strong class="msg_ok"><?php if (isset($msgOk)) echo $msgOk ?></strong>
                 <div class="box_button">
                     <button type="button" class="vermelho" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
-                    <button class="button verde">Adicionar</button>
+                    <button type="submit" class="button verde" onclick="return confirm('Você tem certeza que deseja agendar esse evento?')">Adicionar evento</button>
                 </div>
             </form>
         </dialog>
@@ -345,6 +360,13 @@ $formatador = new IntlDateFormatter(
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
     <script>
+        const erro = params.get('erro');
+        const dialog = document.getElementById('modal_add_event');
+
+        if (erro && dialog) {
+            dialog.showModal();
+        }
+
         const agendas = document.querySelectorAll(".agenda");
         const modal = document.getElementById("modal_list_event");
         const formulario = document.querySelector(".info_agendamento");

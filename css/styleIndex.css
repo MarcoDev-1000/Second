@@ -29,7 +29,7 @@ main .button:hover {
 
 main button:focus-visible,
 main .agenda:focus-visible {
-  outline: 3px solid #8b5cf6;
+  outline: 3px solid var(--cor-borda);
   outline-offset: 3px;
 }
 

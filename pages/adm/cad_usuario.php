@@ -9,8 +9,8 @@ $id_setor = 0;
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nome = trim($_POST["nome"]) ?? '';
     $email = trim($_POST["email"]) ?? '';
-    $id_setor = filter_input(INPUT_POST, trim($_POST["id_setor"]) ?? 0, FILTER_VALIDATE_INT);
-    $adm = filter_input(INPUT_POST, trim($_POST["adm"]) ?? 0, FILTER_VALIDATE_INT);
+    $id_setor = trim($_POST["id_setor"]) ?? 0;
+    $adm = trim($_POST["adm"]) ?? 0;
     $senha = trim($_POST["senha"]) ?? '';
 
 
@@ -37,12 +37,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if ($stmtCheckEmail) {
         $stmtCheckEmail->bind_param("s", $email);
-        $stmtCheckEmail->execute();
+        $resultCheckEmail = $stmtCheckEmail->execute();
 
-        $resultCheckEmail = $stmtCheckEmail->get_result();
-        $e = $resultCheckEmail->fetch_assoc();
-
-        if ($email == $e['email']) {
+        if (!$resultCheckEmail) {
             $msgErro_email = "Um usuário já possui esse email";
         }
 
@@ -59,7 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
     $sql = "INSERT INTO usuarios (nome, email, id_setor, adm_permissao, senha)
-            VALUES(?,?,?,?,?,?)";
+            VALUES(?,?,?,?,?)";
     $stmt = $conn->prepare($sql);
     if ($stmt) {
         $stmt->bind_param("ssiis", $nome, $email, $id_setor, $adm, $senhaHash);
@@ -207,85 +204,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         <strong><?= htmlspecialchars($msgOk, ENT_QUOTES, 'UTF-8') ?></strong>
                     </p>
                 <?php endif; ?>
-
                 <div class="box_button">
                     <a class="button vermelho" href="index.php">Voltar</a>
                     <button type="submit" class="verde">Cadastrar usuário</button>
                 </div>
-
             </form>
-
         </section>
-
-        <section class="gerenciar_conteudo">
-
-            <div class="gerenciar_titulo">
-                <h3>Usuários cadastrados</h3>
-                <p>Consulte os usuários registrados no sistema.</p>
-            </div>
-
-            <div class="tabela_responsiva">
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Nome</th>
-                            <th scope="col">E-mail</th>
-                            <th scope="col">Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <?php
-                        $sql_list_usu = "
-                            SELECT nome, email, status
-                            FROM usuarios
-                            ORDER BY nome ASC
-                        ";
-
-                        $result = $conn->query($sql_list_usu);
-
-                        if ($result && $result->num_rows > 0):
-
-                            while ($u = $result->fetch_assoc()):
-                        ?>
-                                <tr>
-                                    <td>
-                                        <?= htmlspecialchars($u['nome'], ENT_QUOTES, 'UTF-8') ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars($u['email'], ENT_QUOTES, 'UTF-8') ?>
-                                    </td>
-
-                                    <td>
-                                        <?php if ((int) $u['status'] === 1): ?>
-                                            <span class="status verde">Ativo</span>
-                                        <?php else: ?>
-                                            <span class="status vermelho">Inativo</span>
-                                        <?php endif; ?>
-                                    </td>
-                                </tr>
-
-                            <?php
-                            endwhile;
-
-                        else:
-                            ?>
-                            <tr>
-                                <td colspan="3" class="sem_registros">
-                                    <i class="fa-regular fa-folder-open"></i>
-                                    <p>Nenhum usuário cadastrado.</p>
-                                </td>
-                            </tr>
-                        <?php endif; ?>
-                    </tbody>
-                </table>
-
-            </div>
-
-        </section>
-
     </main>
 
     <?php include("../../includes/mensagem.php") ?>

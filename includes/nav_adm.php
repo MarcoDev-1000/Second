@@ -25,6 +25,12 @@
                 <span class="item_descricao">Registros</span>
             </a>
         </li>
+        <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'relatorios.php') echo 'active'; ?>">
+            <a class="nav_link" href="relatorios.php">
+                <i class="fa-regular fa-file"></i>
+                <span class="item_descricao">Relatórios</span>
+            </a>
+        </li>
         <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'configuracao.php') echo 'active'; ?>">
             <a class="nav_link" href="configuracao.php">
                 <i class="fa-solid fa-gear"></i>

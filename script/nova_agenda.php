@@ -12,6 +12,7 @@ if (!isset($_SESSION['id_usuario'])) {
 require_once __DIR__ . "/conexao.php";
 require_once __DIR__ . "/google_calendar.php";
 
+
 $id_usuario = intval($_SESSION['id_usuario']);
 $sala = intval($_POST['sala'] ?? 0);
 $titulo = trim($_POST['titulo'] ?? '');
@@ -20,6 +21,16 @@ $hora_inicio = trim($_POST['hora_inicio'] ?? '');
 $data_final = trim($_POST['data_final'] ?? '');
 $hora_final = trim($_POST['hora_final'] ?? '');
 $descricao = trim($_POST['descricao'] ?? 'Sem descrição');
+
+$_SESSION['form'] = [
+    'sala' => $sala,
+    'titulo' => $titulo,
+    'data_inicio' => $data_inicio,
+    'hora_inicio' => $hora_inicio,
+    'data_final' => $data_final,
+    'hora_final' => $hora_final,
+    'descricao' => $descricao,
+];
 
 function validarData(string $data): bool
 {
@@ -160,16 +171,16 @@ $dateTime_fim = $fim->format(
     "Y-m-d H:i"
 );
 
-$service = obterGoogleCalendar(
-    $conn,
-    $id_usuario
-);
+$service = null;
 
-if (!$service) {
-    header(
-        "Location: ../pages/user/index.php?erro=google_nao_conectado"
+try {
+    $service = obterGoogleCalendar(
+        $conn,
+        $id_usuario
     );
-    exit;
+} catch (Throwable $e) {
+    // O Google Calendar é opcional.
+    $service = null;
 }
 
 $conn->begin_transaction();
@@ -276,106 +287,94 @@ try {
     $id_agenda = $conn->insert_id;
     $stmt->close();
 
-    $localizacao = $nome_sala;
+    if ($service) {
+        $id_google_event = null;
 
-    if (!empty($numero_sala)) {
-        $localizacao .= " - Sala " . $numero_sala;
-    }
+        try {
+            $localizacao = $nome_sala;
 
-    $evento = new Google\Service\Calendar\Event();
-    $evento->setSummary(
-        $titulo
-    );
-    $evento->setDescription(
-        $descricao
-    );
-    $evento->setLocation(
-        $localizacao
-    );
+            if (!empty($numero_sala)) {
+                $localizacao .= " - Sala " . $numero_sala;
+            }
 
-    $inicio_evento =
-        new Google\Service\Calendar\EventDateTime();
-    $inicio_evento->setDateTime(
-        $ini->format('Y-m-d\TH:i:sP')
-    );
-    $inicio_evento->setTimeZone(
-        'America/Sao_Paulo'
-    );
-    $evento->setStart(
-        $inicio_evento
-    );
+            $evento = new Google\Service\Calendar\Event();
+            $evento->setSummary($titulo);
+            $evento->setDescription($descricao);
+            $evento->setLocation($localizacao);
 
-    $fim_evento =
-        new Google\Service\Calendar\EventDateTime();
-    $fim_evento->setDateTime(
-        $fim->format('Y-m-d\TH:i:sP')
-    );
-    $fim_evento->setTimeZone(
-        'America/Sao_Paulo'
-    );
-    $evento->setEnd(
-        $fim_evento
-    );
-    try {
+            $inicio_evento =
+                new Google\Service\Calendar\EventDateTime();
 
-        $evento_criado =
-            $service->events->insert(
+            $inicio_evento->setDateTime(
+                $ini->format('Y-m-d\TH:i:sP')
+            );
+            $inicio_evento->setTimeZone('America/Sao_Paulo');
+            $evento->setStart($inicio_evento);
+
+            $fim_evento =
+                new Google\Service\Calendar\EventDateTime();
+
+            $fim_evento->setDateTime(
+                $fim->format('Y-m-d\TH:i:sP')
+            );
+            $fim_evento->setTimeZone('America/Sao_Paulo');
+            $evento->setEnd($fim_evento);
+
+            // Tenta criar o evento no Google.
+            $evento_criado = $service->events->insert(
                 'primary',
                 $evento
             );
-    } catch (Exception $e) {
-        throw new Exception(
-            "Erro ao criar evento no Google."
-        );
-    }
 
-    $id_google_event =
-        $evento_criado->getId();
-    $sql_update = "
-        UPDATE agenda
-        SET id_google_event = ?
-        WHERE id_agenda = ?
-    ";
-    $stmt_update = $conn->prepare(
-        $sql_update
-    );
-    if (!$stmt_update) {
-        try {
-            $service->events->delete(
-                'primary',
-                $id_google_event
-            );
-        } catch (Exception $e) {
-            // Não interrompe o tratamento original
+            $id_google_event = $evento_criado->getId();
+
+            // Salva o ID somente se o evento foi criado.
+            if (!empty($id_google_event)) {
+                $stmt_update = $conn->prepare(
+                    "UPDATE agenda
+                     SET id_google_event = ?
+                     WHERE id_agenda = ?"
+                );
+
+                if ($stmt_update) {
+                    $stmt_update->bind_param(
+                        "si",
+                        $id_google_event,
+                        $id_agenda
+                    );
+
+                    if (!$stmt_update->execute()) {
+                        // O evento não será vinculado ao agendamento.
+                        try {
+                            $service->events->delete(
+                                'primary',
+                                $id_google_event
+                            );
+                        } catch (Throwable $e) {
+                            // Não interrompe o agendamento local.
+                        }
+                    }
+
+                    $stmt_update->close();
+                } else {
+                    // Tenta remover o evento órfão do Google.
+                    try {
+                        $service->events->delete(
+                            'primary',
+                            $id_google_event
+                        );
+                    } catch (Throwable $e) {
+                        // Não interrompe o agendamento local.
+                    }
+                }
+            }
+        } catch (Throwable $e) {
+            // Se o Google falhar, mantém o agendamento local.
         }
-        throw new Exception(
-            "Erro ao salvar evento Google."
-        );
     }
-    $stmt_update->bind_param(
-        "si",
-        $id_google_event,
-        $id_agenda
-    );
-    if (!$stmt_update->execute()) {
-        $stmt_update->close();
-        try {
-            $service->events->delete(
-                'primary',
-                $id_google_event
-            );
-        } catch (Exception $e) {
-            // Não interrompe o tratamento original
-        }
-        throw new Exception(
-            "Erro ao vincular evento Google."
-        );
-    }
-    $stmt_update->close();
     $conn->commit();
-    header(
-        "Location: ../pages/user/index.php?sucesso=agenda_criada"
-    );
+    unset($_SESSION['form']);
+    header("Location: ../pages/user/index.php?sucesso=agenda_criada");
     exit;
 } catch (Exception $e) {
     $conn->rollback();
