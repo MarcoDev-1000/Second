@@ -3,6 +3,8 @@
 
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/atualiza_status_agenda.php";
+
 
 $total_set = $conn->query("SELECT COUNT(*) AS total_setores FROM setores")->fetch_assoc();
 $total_set_at = $conn->query("SELECT COUNT(*) AS total_setores_ativos FROM setores WHERE status_set = 1")->fetch_assoc();
@@ -19,6 +21,20 @@ $total_sala_ina = $conn->query("SELECT COUNT(*) AS total_salas_inativas FROM sal
 $total_equip = $conn->query("SELECT COUNT(*) AS total_equipamentos FROM equipamentos")->fetch_assoc();
 $total_equip_at = $conn->query("SELECT COUNT(*) AS total_equipamentos_ativas FROM equipamentos WHERE status_equip = 1")->fetch_assoc();
 $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas FROM equipamentos WHERE status_equip = 0")->fetch_assoc();
+
+$result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
+$salas = [];
+while ($linha = $result_salas->fetch_assoc()) {
+    $salas[] = $linha;
+}
+
+$result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
+                                INNER JOIN salas s
+                                ON s.id_sala = a.id_sala
+                                INNER JOIN usuarios u
+                                ON u.id_usuario = a.id_usuario
+                                WHERE a.status != 'Concluido'
+                                ORDER BY data_ini ASC");
 ?>
 
 <!DOCTYPE html>
@@ -39,13 +55,11 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
     <main>
         <section class="gerenciar_header">
             <div>
-                <h2>Bem vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? 'Usuário', ENT_QUOTES, 'UTF-8'); ?>!</h2>
-                <p></p>
-            </div>
-        </section>
-        <section>
-            <div>
-
+                <h2>Bem-vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? 'Usuário', ENT_QUOTES, 'UTF-8'); ?>!</h2>
+                <p>
+                    Gerencie os cadastros
+                    e consulte os agendamentos das salas em um só lugar.
+                </p>
             </div>
         </section>
         <section class="cards_cad">
@@ -58,10 +72,12 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                 </div>
                 <br>
                 <div class="infos_cad">
-                    <div class="info_cad">
-                        <p>Total de setores:</p>
-                        <span><?php echo $total_set['total_setores'] ?></span>
-                    </div>
+                    <a href="registros.php?tipo=setores">
+                        <div class="info_cad">
+                            <p>Total de setores:</p>
+                            <span><?php echo $total_set['total_setores'] ?></span>
+                        </div>
+                    </a>
                     <div class="info_cad">
                         <p>Setores ativos:</p>
                         <span><?php echo $total_set_at['total_setores_ativos'] ?></span>
@@ -82,10 +98,12 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                 </div>
                 <br>
                 <div class="infos_cad">
-                    <div class="info_cad">
-                        <p>Total de usuários:</p>
-                        <span><?php echo $total_usu['total_usuarios'] ?></span>
-                    </div>
+                    <a href="registros.php?tipo=usuarios">
+                        <div class="info_cad">
+                            <p>Total de usuários:</p>
+                            <span><?php echo $total_usu['total_usuarios'] ?></span>
+                        </div>
+                    </a>
                     <div class="info_cad">
                         <p>Usuários ativos:</p>
                         <span><?php echo $total_usu_at['total_usuarios_ativos'] ?></span>
@@ -106,10 +124,12 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                 </div>
                 <br>
                 <div class="infos_cad">
-                    <div class="info_cad">
-                        <p>Total de salas:</p>
-                        <span><?php echo $total_sala['total_salas'] ?></span>
-                    </div>
+                    <a href="registros.php?tipo=salas">
+                        <div class="info_cad">
+                            <p>Total de salas:</p>
+                            <span><?php echo $total_sala['total_salas'] ?></span>
+                        </div>
+                    </a>
                     <div class="info_cad">
                         <p>Salas ativas:</p>
                         <span><?php echo $total_sala_at['total_salas_ativas'] ?></span>
@@ -130,10 +150,12 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                 </div>
                 <br>
                 <div class="infos_cad">
-                    <div class="info_cad">
-                        <p>Total de equipamentos:</p>
-                        <span><?php echo $total_equip['total_equipamentos'] ?></span>
-                    </div>
+                    <a href="registros.php?tipo=equipamentos">
+                        <div class="info_cad">
+                            <p>Total de equipamentos:</p>
+                            <span><?php echo $total_equip['total_equipamentos'] ?></span>
+                        </div>
+                    </a>
                     <div class="info_cad">
                         <p>Equipamentos ativos:</p>
                         <span><?php echo $total_equip_at['total_equipamentos_ativas'] ?></span>
@@ -145,9 +167,263 @@ $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas 
                 </div>
             </div>
         </section>
+        <section id="agendamentos" aria-labelledby="titulo-agendamentos">
+            <div>
+                <h3 id="titulo-agendamentos">Agendamentos</h3>
+                <p>
+                    Consulte os compromissos e confira seus horários e salas.
+                </p>
+                <br>
+            </div>
+
+            <div class="agendas">
+                <?php
+                if ($result_agendas->num_rows > 0) {
+
+                    while ($agenda = $result_agendas->fetch_assoc()) {
+
+                        $dataIni = new DateTime($agenda['data_ini']);
+                        $dataFim = new DateTime($agenda['data_fim']);
+
+                        $dataIni_f = $dataIni->format("d/m/Y");
+                        $dataFim_f = $dataFim->format("d/m/Y");
+                        $horaIni_f = $dataIni->format("H:i");
+                        $horaFim_f = $dataFim->format("H:i");
+
+                        if ($agenda['status'] == "Agendado") {
+                            $class_icon_s = "fa-regular fa-calendar-check verde";
+                            $class_status = "status verde";
+                        } elseif ($agenda['status'] == "Em andamento") {
+                            $class_icon_s = "fa-regular fa-clock amarelo";
+                            $class_status = "status amarelo";
+                        } elseif ($agenda['status'] == "Cancelado") {
+                            $class_icon_s = "fa-regular fa-circle-xmark vermelho";
+                            $class_status = "status vermelho";
+                        } elseif ($agenda['status'] == "Concluido") {
+                            $class_icon_s = "fa-regular fa-circle-check cinza";
+                            $class_status = "status cinza";
+                        } else {
+                            $class_icon_s = "";
+                            $class_status = "status";
+                        }
+
+                        echo "<div
+                        class='agenda'
+                        tabindex='0'
+                        role='button'
+                        aria-label='Consultar agendamento: " .
+                            htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                        data-id-usuario='" .
+                            htmlspecialchars($agenda['id_usuario'], ENT_QUOTES, 'UTF-8') . "'
+                        data-id-agenda='" .
+                            htmlspecialchars($agenda['id_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                        data-status='" .
+                            htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') . "'
+                        data-class-status='" .
+                            htmlspecialchars($class_status, ENT_QUOTES, 'UTF-8') . "'
+                        data-icon-status='" .
+                            htmlspecialchars($class_icon_s, ENT_QUOTES, 'UTF-8') . "'
+                        data-titulo='" .
+                            htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') . "'
+                        data-data-fim='" .
+                            htmlspecialchars($dataFim_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-hora-fim='" .
+                            htmlspecialchars($horaFim_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-sala='" .
+                            htmlspecialchars($agenda['nome_sala'], ENT_QUOTES, 'UTF-8') . " - " .
+                            htmlspecialchars($agenda['numero'], ENT_QUOTES, 'UTF-8') . "'
+                        data-data-ini='" .
+                            htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-hora-ini='" .
+                            htmlspecialchars($horaIni_f, ENT_QUOTES, 'UTF-8') . "'
+                        data-usuario='" .
+                            htmlspecialchars($agenda['nome'], ENT_QUOTES, 'UTF-8') . "'
+                        data-descricao='" .
+                            htmlspecialchars($agenda['descricao'], ENT_QUOTES, 'UTF-8') . "'
+                        data-email='" .
+                            htmlspecialchars($agenda['email'], ENT_QUOTES, 'UTF-8') . "'
+                    >";
+
+                        echo "<h4>" .
+                            htmlspecialchars($agenda['titulo_agenda'], ENT_QUOTES, 'UTF-8') .
+                            "</h4>";
+
+                        echo "<p><i class='fa-solid fa-door-open' aria-hidden='true'></i> " .
+                            htmlspecialchars($agenda['nome_sala'], ENT_QUOTES, 'UTF-8') .
+                            " - " .
+                            htmlspecialchars($agenda['numero'], ENT_QUOTES, 'UTF-8') .
+                            "</p>";
+
+                        echo "<div class='data'>
+                        <i class='fa-regular fa-calendar' aria-hidden='true'></i>
+                        <p>" . htmlspecialchars($dataIni_f, ENT_QUOTES, 'UTF-8') .
+                            " às " .
+                            htmlspecialchars($horaIni_f, ENT_QUOTES, 'UTF-8') .
+                            " até " .
+                            htmlspecialchars($horaFim_f, ENT_QUOTES, 'UTF-8') .
+                            "</p>
+                    </div>";
+
+                        echo "<span class='" .
+                            htmlspecialchars($class_status, ENT_QUOTES, 'UTF-8') .
+                            "'>
+                        <i class='" .
+                            htmlspecialchars($class_icon_s, ENT_QUOTES, 'UTF-8') .
+                            "'></i>" .
+                            htmlspecialchars($agenda['status'], ENT_QUOTES, 'UTF-8') .
+                            "</span>";
+
+                        echo "</div>";
+                    }
+                } else {
+                    echo "<div class='estado-vazio'>
+                            <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
+                            <h4>Nenhum agendamento encontrado</h4>
+                            <br>
+                            <p>
+                              Você ainda não tem agendamentos para consultar.
+                              Que tal criar um novo?
+                            </p>
+                            <br>
+                            <button type='button'onclick=\"document.getElementById('modal_add_event').showModal()\">Criar agendamento</button>
+                          </div>";
+                }
+                ?>
+            </div>
+        </section>
     </main>
+    <dialog id="modal_add_event">
+
+        <?php include("../../includes/mensagem.php") ?>
+
+        <div class="div_header">
+            <h3>Adicionando evento</h3>
+            <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
+        </div>
+        <form action="../../script/nova_agenda.php" method="post">
+            <label class="info_titulo">
+                Título: <br>
+                <input type="text" name="titulo"
+                    value="<?= htmlspecialchars($_SESSION['form']['titulo'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_sala">
+                Sala: <br>
+                <select name="sala" required>
+                    <?php
+                    if (count($salas) > 0) {
+                        foreach ($salas as $sala) {
+                            if ($_SESSION['form']['sala'] == $sala['id_sala']) {
+                                $select = "selected";
+                            } else {
+                                $select = '';
+                            }
+
+                            echo "<option value='" .
+                                htmlspecialchars($sala['id_sala'], ENT_QUOTES, 'UTF-8') .
+                                "' {$select}>" .
+                                htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') .
+                                " - " .
+                                htmlspecialchars($sala['numero'], ENT_QUOTES, 'UTF-8') .
+                                "</option>";
+                        }
+                    } else {
+                        echo "<option value='0'>Nenhuma sala foi encontrada</option>";
+                    }
+                    ?>
+                </select>
+            </label>
+            <label class="info_data_ini">
+                Data Inicial: <br>
+                <input type="date" name="data_inicio"
+                    value="<?= htmlspecialchars($_SESSION['form']['data_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_hora_ini">
+                Horário Inicial:
+                <input type="time" name="hora_inicio"
+                    value="<?= htmlspecialchars($_SESSION['form']['hora_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_data_fim">
+                Data Final: <br>
+                <input type="date" name="data_final"
+                    value="<?= htmlspecialchars($_SESSION['form']['data_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_hora_fim">
+                Horário Final:
+                <input type="time" name="hora_final"
+                    value="<?= htmlspecialchars($_SESSION['form']['hora_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_descr">
+                Descrição: <br>
+                <textarea name="descricao" placeholder="Descreva o seu evento...">
+                        <?= htmlspecialchars($_SESSION['form']['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    </textarea>
+            </label>
+            <strong class="msg_erro"><?php if (isset($msgErro)) echo $msgErro ?></strong>
+            <strong class="msg_ok"><?php if (isset($msgOk)) echo $msgOk ?></strong>
+            <div class="box_button">
+                <button type="button" class="vermelho" aria-label="Fechar janela" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
+                <button type="submit" class="button verde" onclick="return confirm('Você tem certeza que deseja agendar esse evento?')">Adicionar evento</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="modal_list_event">
+        <div class="div_header">
+            <h3>Informações do agendamento</h3>
+            <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
+        </div>
+        <form class="info_agendamento" method="POST">
+            <label class="info_titulo">
+                <h4>Título</h4>
+                <p id="info_titulo"></p>
+            </label>
+            <label class="info_status">
+                <h4>Status</h4>
+                <span class="" id="label_status">
+                    <i id="icon_status" class=""></i>
+                    <span id="info_status"></span>
+                </span>
+            </label>
+            <label class="info_data_ini">
+                <h4>Data de início</h4>
+                <p id="info_data_ini"></p>
+            </label>
+            <label class="info_hora_ini">
+                <h4>Hora de início</h4>
+                <p id="info_hora_ini"></p>
+            </label>
+            <label class="info_data_fim">
+                <h4>Data do término</h4>
+                <p id="info_data_fim"></p>
+            </label>
+            <label class="info_hora_fim">
+                <h4>Hora do término</h4>
+                <p id="info_hora_fim"></p>
+            </label>
+            <label class="info_sala">
+                <h4>Sala</h4>
+                <p id="info_sala"></p>
+            </label>
+            <label class="info_descr">
+                <h4>Descrição</h4>
+                <p id="info_descricao"></p>
+            </label>
+            <hr class="info_linha">
+            <label class="info_usuario">
+                <h4>Agendamento do Usuário</h4>
+                <p id="info_usuario"></p>
+                <small id="info_email"></small>
+            </label>
+            <input type="hidden" name="id_agenda" id="id_agenda" value="">
+            <div class="box_button">
+                <button type="button" class="vermelho" id="btn_fechar" onclick="document.getElementById('modal_list_event').close()">Fechar</button>
+                <button type="button" class="amarelo" id="btn_editar" style="display: none;">Editar</button>
+                <button type="button" class="ver_forte" id="btn_excluir" style="display: none;">Excluir</button>
+            </div>
+        </form>
+    </dialog>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+    <?php include("../../script/agendas.php") ?>
 </body>
 
 </html>

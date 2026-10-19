@@ -21,7 +21,15 @@ require_once __DIR__ . "/../../script/conexao.php";
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_user.php") ?>
     <main>
-        <div id='calendar'></div>
+        <section class="gerenciar_header">
+            <div>
+                <h2>Consultar agendas</h2>
+                <p>Analise as agendas pendentes e futuras agendadas.</p>
+            </div>
+        </section>
+        <section class="gerenciar_conteudo">
+            <div id='calendar'></div>
+        </section>
     </main>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>

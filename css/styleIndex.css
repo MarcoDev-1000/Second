@@ -101,7 +101,7 @@ main .agenda:focus-visible {
   min-width: 0;
   padding: 20px;
   border-radius: 12px;
-  background: #f8f8fa;
+  background: var(--cor-fundo-section);
 }
 
 #agendamentos>div:first-child p,

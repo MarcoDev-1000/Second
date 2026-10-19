@@ -228,191 +228,139 @@ $formatador = new IntlDateFormatter(
                 ?>
             </div>
         </section>
-        <dialog id="modal_add_event">
-
-            <?php include("../../includes/mensagem.php") ?>
-
-            <div class="div_header">
-                <h3>Adicionando evento</h3>
-                <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
-            </div>
-            <form action="../../script/nova_agenda.php" method="post">
-                <label class="info_titulo">
-                    Título: <br>
-                    <input type="text" name="titulo"
-                        value="<?= htmlspecialchars($_SESSION['form']['titulo'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
-                </label>
-                <label class="info_sala">
-                    Sala: <br>
-                    <select name="sala" required>
-                        <?php
-                        if (count($salas) > 0) {
-                            foreach ($salas as $sala) {
-                                if ($_SESSION['form']['sala'] == $sala['id_sala']) {
-                                    $select = "selected";
-                                } else {
-                                    $select = '';
-                                }
-
-                                echo "<option value='" .
-                                    htmlspecialchars($sala['id_sala'], ENT_QUOTES, 'UTF-8') .
-                                    "' {$select}>" .
-                                    htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') .
-                                    " - " .
-                                    htmlspecialchars($sala['numero'], ENT_QUOTES, 'UTF-8') .
-                                    "</option>";
-                            }
-                        } else {
-                            echo "<option value='0'>Nenhuma sala foi encontrada</option>";
-                        }
-                        ?>
-                    </select>
-                </label>
-                <label class="info_data_ini">
-                    Data Inicial: <br>
-                    <input type="date" name="data_inicio"
-                        value="<?= htmlspecialchars($_SESSION['form']['data_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
-                </label>
-                <label class="info_hora_ini">
-                    Horário Inicial:
-                    <input type="time" name="hora_inicio"
-                        value="<?= htmlspecialchars($_SESSION['form']['hora_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
-                </label>
-                <label class="info_data_fim">
-                    Data Final: <br>
-                    <input type="date" name="data_final"
-                        value="<?= htmlspecialchars($_SESSION['form']['data_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
-                </label>
-                <label class="info_hora_fim">
-                    Horário Final:
-                    <input type="time" name="hora_final"
-                        value="<?= htmlspecialchars($_SESSION['form']['hora_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
-                </label>
-                <label class="info_descr">
-                    Descrição: <br>
-                    <textarea type="text" name="descricao"
-                        value="<?= htmlspecialchars($_SESSION['form']['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="Descreva o seu evento..."></textarea>
-                </label>
-                <strong class="msg_erro"><?php if (isset($msgErro)) echo $msgErro ?></strong>
-                <strong class="msg_ok"><?php if (isset($msgOk)) echo $msgOk ?></strong>
-                <div class="box_button">
-                    <button type="button" class="vermelho" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
-                    <button type="submit" class="button verde" onclick="return confirm('Você tem certeza que deseja agendar esse evento?')">Adicionar evento</button>
-                </div>
-            </form>
-        </dialog>
-        <dialog id="modal_list_event">
-            <div class="div_header">
-                <h3>Informações do agendamento</h3>
-                <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
-            </div>
-            <form class="info_agendamento" method="POST">
-                <label class="info_titulo">
-                    <h4>Título</h4>
-                    <p id="info_titulo"></p>
-                </label>
-                <label class="info_status">
-                    <h4>Status</h4>
-                    <span class="" id="label_status">
-                        <i id="icon_status" class=""></i>
-                        <span id="info_status"></span>
-                    </span>
-                </label>
-                <label class="info_data_ini">
-                    <h4>Data de início</h4>
-                    <p id="info_data_ini"></p>
-                </label>
-                <label class="info_hora_ini">
-                    <h4>Hora de início</h4>
-                    <p id="info_hora_ini"></p>
-                </label>
-                <label class="info_data_fim">
-                    <h4>Data do término</h4>
-                    <p id="info_data_fim"></p>
-                </label>
-                <label class="info_hora_fim">
-                    <h4>Hora do término</h4>
-                    <p id="info_hora_fim"></p>
-                </label>
-                <label class="info_sala">
-                    <h4>Sala</h4>
-                    <p id="info_sala"></p>
-                </label>
-                <label class="info_descr">
-                    <h4>Descrição</h4>
-                    <p id="info_descricao"></p>
-                </label>
-                <hr class="info_linha">
-                <label class="info_usuario">
-                    <h4>Agendamento do Usuário</h4>
-                    <p id="info_usuario"></p>
-                    <small id="info_email"></small>
-                </label>
-                <input type="hidden" name="id_agenda" id="id_agenda" value="">
-                <div class="box_button">
-                    <button type="button" class="vermelho" id="btn_fechar" onclick="document.getElementById('modal_list_event').close()">Fechar</button>
-                    <button type="button" class="amarelo" id="btn_editar" style="display: none;">Editar</button>
-                    <button type="button" class="ver_forte" id="btn_excluir" style="display: none;">Excluir</button>
-                </div>
-            </form>
-        </dialog>
     </main>
+    <dialog id="modal_add_event">
+
+        <?php include("../../includes/mensagem.php") ?>
+
+        <div class="div_header">
+            <h3>Adicionando evento</h3>
+            <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
+        </div>
+        <form action="../../script/nova_agenda.php" method="post">
+            <label class="info_titulo">
+                Título: <br>
+                <input type="text" name="titulo"
+                    value="<?= htmlspecialchars($_SESSION['form']['titulo'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_sala">
+                Sala: <br>
+                <select name="sala" required>
+                    <?php
+                    if (count($salas) > 0) {
+                        foreach ($salas as $sala) {
+                            if ($_SESSION['form']['sala'] == $sala['id_sala']) {
+                                $select = "selected";
+                            } else {
+                                $select = '';
+                            }
+
+                            echo "<option value='" .
+                                htmlspecialchars($sala['id_sala'], ENT_QUOTES, 'UTF-8') .
+                                "' {$select}>" .
+                                htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') .
+                                " - " .
+                                htmlspecialchars($sala['numero'], ENT_QUOTES, 'UTF-8') .
+                                "</option>";
+                        }
+                    } else {
+                        echo "<option value='0'>Nenhuma sala foi encontrada</option>";
+                    }
+                    ?>
+                </select>
+            </label>
+            <label class="info_data_ini">
+                Data Inicial: <br>
+                <input type="date" name="data_inicio"
+                    value="<?= htmlspecialchars($_SESSION['form']['data_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_hora_ini">
+                Horário Inicial:
+                <input type="time" name="hora_inicio"
+                    value="<?= htmlspecialchars($_SESSION['form']['hora_inicio'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_data_fim">
+                Data Final: <br>
+                <input type="date" name="data_final"
+                    value="<?= htmlspecialchars($_SESSION['form']['data_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_hora_fim">
+                Horário Final:
+                <input type="time" name="hora_final"
+                    value="<?= htmlspecialchars($_SESSION['form']['hora_final'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
+            </label>
+            <label class="info_descr">
+                Descrição: <br>
+                <textarea name="descricao" placeholder="Descreva o seu evento...">
+                    <?= htmlspecialchars($_SESSION['form']['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                </textarea>
+            </label>
+            <strong class="msg_erro"><?php if (isset($msgErro)) echo $msgErro ?></strong>
+            <strong class="msg_ok"><?php if (isset($msgOk)) echo $msgOk ?></strong>
+            <div class="box_button">
+                <button type="button" class="vermelho" aria-label="Fechar janela" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
+                <button type="submit" class="button verde" onclick="return confirm('Você tem certeza que deseja agendar esse evento?')">Adicionar evento</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="modal_list_event">
+        <div class="div_header">
+            <h3>Informações do agendamento</h3>
+            <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_list_event').close()">&#88;</button>
+        </div>
+        <form class="info_agendamento" method="POST">
+            <label class="info_titulo">
+                <h4>Título</h4>
+                <p id="info_titulo"></p>
+            </label>
+            <label class="info_status">
+                <h4>Status</h4>
+                <span class="" id="label_status">
+                    <i id="icon_status" class=""></i>
+                    <span id="info_status"></span>
+                </span>
+            </label>
+            <label class="info_data_ini">
+                <h4>Data de início</h4>
+                <p id="info_data_ini"></p>
+            </label>
+            <label class="info_hora_ini">
+                <h4>Hora de início</h4>
+                <p id="info_hora_ini"></p>
+            </label>
+            <label class="info_data_fim">
+                <h4>Data do término</h4>
+                <p id="info_data_fim"></p>
+            </label>
+            <label class="info_hora_fim">
+                <h4>Hora do término</h4>
+                <p id="info_hora_fim"></p>
+            </label>
+            <label class="info_sala">
+                <h4>Sala</h4>
+                <p id="info_sala"></p>
+            </label>
+            <label class="info_descr">
+                <h4>Descrição</h4>
+                <p id="info_descricao"></p>
+            </label>
+            <hr class="info_linha">
+            <label class="info_usuario">
+                <h4>Agendamento do Usuário</h4>
+                <p id="info_usuario"></p>
+                <small id="info_email"></small>
+            </label>
+            <input type="hidden" name="id_agenda" id="id_agenda" value="">
+            <div class="box_button">
+                <button type="button" class="vermelho" id="btn_fechar" onclick="document.getElementById('modal_list_event').close()">Fechar</button>
+                <button type="button" class="amarelo" id="btn_editar" style="display: none;">Editar</button>
+                <button type="button" class="ver_forte" id="btn_excluir" style="display: none;">Excluir</button>
+            </div>
+        </form>
+    </dialog>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
-    <script>
-        const erro = params.get('erro');
-        const dialog = document.getElementById('modal_add_event');
-
-        if (erro && dialog) {
-            dialog.showModal();
-        }
-
-        const agendas = document.querySelectorAll(".agenda");
-        const modal = document.getElementById("modal_list_event");
-        const formulario = document.querySelector(".info_agendamento");
-        const idAgendaInput = document.getElementById("id_agenda");
-        const btnEditar = document.getElementById("btn_editar");
-        const btnExcluir = document.getElementById("btn_excluir");
-        const idUsuarioLogado = <?= json_encode((int)($_SESSION['id_usuario'] ?? 0)) ?>;
-        agendas.forEach(function(agenda) {
-            agenda.addEventListener("click", function() {
-                const idAgenda = agenda.dataset.idAgenda;
-                const idCriador = Number(agenda.dataset.idUsuario);
-                idAgendaInput.value = idAgenda;
-                document.getElementById("info_titulo").textContent = agenda.dataset.titulo;
-                document.getElementById("info_status").textContent = agenda.dataset.status;
-                document.getElementById("label_status").className = agenda.dataset.classStatus;
-                document.getElementById("icon_status").className = agenda.dataset.iconStatus;
-                document.getElementById("info_data_ini").textContent = agenda.dataset.dataIni;
-                document.getElementById("info_hora_ini").textContent = agenda.dataset.horaIni;
-                document.getElementById("info_data_fim").textContent = agenda.dataset.dataFim;
-                document.getElementById("info_hora_fim").textContent = agenda.dataset.horaFim;
-                document.getElementById("info_sala").textContent = agenda.dataset.sala;
-                document.getElementById("info_descricao").textContent = agenda.dataset.descricao;
-                document.getElementById("info_usuario").textContent = agenda.dataset.usuario;
-                document.getElementById("info_email").textContent = agenda.dataset.email;
-                const ehCriador = idCriador === idUsuarioLogado;
-                btnEditar.style.display = ehCriador ? "inline-block" : "none";
-                btnExcluir.style.display = ehCriador ? "inline-block" : "none";
-                modal.showModal();
-            });
-        });
-
-        btnEditar.addEventListener("click", function() {
-            const idAgenda = idAgendaInput.value;
-            window.location.href = "../../script/edit/editar_agenda.php?id=" + encodeURIComponent(idAgenda);
-        });
-
-        btnExcluir.addEventListener("click", function() {
-            const idAgenda = idAgendaInput.value;
-            if (!confirm("Tem certeza que deseja excluir esta agenda?")) {
-                return;
-            }
-            formulario.action = "../../script/delete/excluir_agenda.php";
-            formulario.method = "POST";
-            formulario.submit();
-        });
-    </script>
+    <?php include("../../script/agendas.php") ?>
 
 </body>
 

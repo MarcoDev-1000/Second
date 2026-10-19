@@ -313,7 +313,7 @@ while ($linha = $resultadoSalas->fetch_assoc()) {
 }
 
 $stmtSalas->close();
-$resultadoOpcoesSalas = $conn->query("SELECT id_sala, nome_sala FROM salas ORDER BY nome_sala");
+$resultadoOpcoesSalas = $conn->query("SELECT id_sala, nome_sala, numero FROM salas ORDER BY nome_sala");
 
 $opcoesSalas = $resultadoOpcoesSalas->fetch_all(MYSQLI_ASSOC);
 $resultadoUsuarios = $conn->query(
@@ -351,7 +351,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relatórios - SENAI</title>
+    <title>Relatórios - Firjan</title>
     <?php include __DIR__ . "/../../includes/style.php"; ?>
     <link rel="stylesheet" href="../../css/styleRelatorios.css?v=<?php echo filemtime(__DIR__ . '/../../css/styleRelatorios.css'); ?>">
 </head>
@@ -413,7 +413,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                             <option
                                 value="<?php echo (int) $sala['id_sala']; ?>"
                                 <?php echo (string) $salaFiltro === (string) $sala['id_sala'] ? 'selected' : ''; ?>>
-                                <?php echo h($sala['nome_sala']); ?>
+                                <?php echo h($sala['nome_sala']) . " - " . h($sala['numero']); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -490,6 +490,21 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                     Inclui salas sem utilização
                 </span>
             </article>
+        </section>
+
+        <section class="relatorios__secao">
+            <h2>Horas reservadas por sala</h2>
+            <p class="secao__descricao">
+                Comparação das horas reservadas no período selecionado.
+            </p>
+
+            <div class="grafico__container">
+                <canvas id="graficoSalas"
+                    role="img"
+                    aria-label="Gráfico de horas reservadas por sala">
+                    Gráfico de horas reservadas por sala.
+                </canvas>
+            </div>
         </section>
 
         <section class="relatorios__secao">
@@ -623,7 +638,83 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
         </section>
 
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+    <script>
+        const salas = <?= json_encode(
+                            array_column($salasRelatorio, 'nome_sala'),
+                            JSON_HEX_TAG | JSON_HEX_APOS |
+                                JSON_HEX_QUOT | JSON_HEX_AMP
+                        ) ?>;
+
+        const minutos = <?= json_encode(
+                            array_map(
+                                'intval',
+                                array_column($salasRelatorio, 'total_minutos')
+                            )
+                        ) ?>;
+
+        const horas = minutos.map(minutos => minutos / 60);
+
+        const contexto = document
+            .getElementById('graficoSalas')
+            .getContext('2d');
+
+        new Chart(contexto, {
+            type: 'bar',
+
+            data: {
+                labels: salas,
+
+                datasets: [{
+                    label: 'Horas reservadas',
+                    data: horas,
+                    backgroundColor: '#08045c',
+                    borderRadius: 6,
+                    maxBarThickness: 48
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: contexto =>
+                                `${contexto.parsed.y.toLocaleString(
+                                'pt-BR',
+                                { maximumFractionDigits: 2 }
+                            )} horas`
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        title: {
+                            display: true,
+                            text: 'Horas reservadas'
+                        }
+                    },
+
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Salas'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 
 </html>
