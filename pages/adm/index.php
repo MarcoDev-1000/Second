@@ -53,7 +53,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <section class="gerenciar_header">
+        <section class="header">
             <div>
                 <h2>Bem-vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? 'Usuário', ENT_QUOTES, 'UTF-8'); ?>!</h2>
                 <p>

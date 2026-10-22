@@ -33,15 +33,6 @@ main .agenda:focus-visible {
   outline-offset: 3px;
 }
 
-.header {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
 .cumprimento {
   display: flex;
   flex-direction: column;
@@ -54,7 +45,7 @@ main .agenda:focus-visible {
   color: var(--cor-texto-secundario);
 }
 
-.header>button {
+.header > button {
   flex: 0 1 auto;
   min-height: 44px;
   padding: 12px 18px;
@@ -66,7 +57,7 @@ main .agenda:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.header>button:hover {
+.header > button:hover {
   background: var(--btn-hover);
 }
 
@@ -103,16 +94,15 @@ main .agenda:focus-visible {
   background: var(--cor-fundo-section);
 }
 
-#agendamentos>div:first-child p,
-#salas>div:first-child p {
+#agendamentos > div:first-child p,
+#salas > div:first-child p {
   margin: 0;
   color: #707070;
 }
 
 .agendas {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 18px;
   width: 100%;
   min-width: 0;
@@ -177,7 +167,7 @@ main .agenda:focus-visible {
   text-align: center;
 }
 
-.estado-vazio>i {
+.estado-vazio > i {
   color: var(--azul);
   font-size: 2rem;
 }
@@ -218,8 +208,7 @@ main .agenda:focus-visible {
 
 .salas {
   display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   gap: 16px;
   width: 100%;
   min-width: 0;
@@ -289,7 +278,7 @@ dialog form {
   margin: 0;
 }
 
-dialog form>label {
+dialog form > label {
   display: block;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -374,7 +363,7 @@ dialog form textarea:focus {
     "box_button box_button";
 }
 
-.info_agendamento>label {
+.info_agendamento > label {
   min-width: 0;
   padding: 12px;
   border: 1px solid #ece8f1;
@@ -382,14 +371,14 @@ dialog form textarea:focus {
   background: #fcfbfd;
 }
 
-.info_agendamento>label h4 {
+.info_agendamento > label h4 {
   margin: 0 0 8px;
   color: #666;
   font-size: 0.85rem;
   font-weight: 600;
 }
 
-.info_agendamento>label p {
+.info_agendamento > label p {
   margin: 0;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -429,13 +418,11 @@ dialog form textarea:focus {
   }
 
   .agendas {
-    grid-template-columns:
-      repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   }
 
   .salas {
-    grid-template-columns:
-      repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   }
 }
 
@@ -455,7 +442,7 @@ dialog form textarea:focus {
     flex-basis: auto;
   }
 
-  .header>button {
+  .header > button {
     width: 100%;
     flex: 0 0 auto;
   }
@@ -541,7 +528,7 @@ dialog form textarea:focus {
       "box_button";
   }
 
-  .info_agendamento>label {
+  .info_agendamento > label {
     padding: 11px;
   }
 
@@ -584,7 +571,6 @@ dialog form textarea:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

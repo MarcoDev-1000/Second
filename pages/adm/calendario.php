@@ -21,7 +21,7 @@ require_once __DIR__ . "/../../script/conexao.php";
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <section class="gerenciar_header">
+        <section class="header">
             <div>
                 <h2>Consultar agendas</h2>
                 <p>Analise as agendas pendentes e futuras agendadas.</p>

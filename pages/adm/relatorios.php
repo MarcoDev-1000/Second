@@ -363,7 +363,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
 
     <main class="relatorios">
 
-        <section class="relatorios__cabecalho">
+        <section class="header">
             <div>
                 <h1>Relatórios de uso das salas</h1>
                 <p>

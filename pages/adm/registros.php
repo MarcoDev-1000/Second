@@ -287,7 +287,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
     <?php include __DIR__ . "/../../includes/header.php"; ?>
     <?php include __DIR__ . "/../../includes/nav_adm.php"; ?>
     <main>
-        <section class="gerenciar_header">
+        <section class="header">
             <div>
                 <h2>Gerenciar registros</h2>
                 <p>Consulte, edite e organize os registros do sistema.</p>

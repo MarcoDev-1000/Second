@@ -21,7 +21,14 @@ require_once __DIR__ . "/../../script/conexao.php";
     <?php include("../../includes/nav_adm.php") ?>
 
     <main>
-        <h2>Configurações</h2>
+        <section class="header">
+            <div>
+                <h2>Configurações</h2>
+                <p>
+
+                </p>
+            </div>
+        </section>
         <section class="config-section">
             <div class="config-section-header">
                 <div class="config-section-icon">

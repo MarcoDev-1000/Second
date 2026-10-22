@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <section class="gerenciar_header">
+        <section class="header">
             <div>
                 <h2>Cadastro de setores</h2>
                 <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
