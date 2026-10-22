@@ -101,6 +101,10 @@
             conectado: {
                 titulo: "Conta conectada",
                 msg: "Sua conta Google foi conectada com sucesso"
+            },
+            desconectado: {
+                titulo: "Conta desconectada",
+                msg: "Sua conta Google foi desconectada com sucesso"
             }
         },
 

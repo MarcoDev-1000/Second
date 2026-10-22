@@ -12,6 +12,14 @@ if (!isset($_SESSION['id_usuario'])) {
     die("Usuário não está logado.");
 }
 
+if (!isset($_GET['state'], $_SESSION['google_oauth_state']) || !hash_equals($_SESSION['google_oauth_state'], $_GET['state'])) {
+    unset($_SESSION['google_oauth_state']);
+    http_response_code(403);
+    exit("Solicitação de autorização inválida.");
+}
+
+unset($_SESSION['google_oauth_state']);
+
 if (!isset($_GET['code'])) {
     die("Código de autorização não recebido.");
 }

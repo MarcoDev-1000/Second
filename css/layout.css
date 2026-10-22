@@ -158,9 +158,10 @@ header #abrirMenu {
 }
 
 .perfil_menu a,
-.perfil_menu div {
+.perfil_menu div,
+#desconectar_google button {
     display: flex;
-    align-items: flex-start;
+    justify-content: flex-start;
     gap: 12px;
     min-width: 0;
     padding: 12px;
@@ -176,6 +177,15 @@ header #abrirMenu {
 
 .perfil_menu .link_google {
     flex-direction: column;
+}
+
+#desconectar_google {}
+
+#desconectar_google button {
+    padding: 0;
+    font-weight: inherit;
+    box-shadow: none;
+    background: transparent;
 }
 
 .perfil_menu a i {

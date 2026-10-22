@@ -68,6 +68,8 @@
     border: 1px solid #e8e4ed;
     border-radius: 12px;
     padding: 22px;
+    text-decoration-line: none;
+    color: inherit;
 
     display: flex;
     flex-direction: column;
@@ -130,8 +132,6 @@
     border-radius: 20px;
     white-space: nowrap;
 }
-
-/* INFORMAÇÕES */
 
 .config-info {
     display: grid;

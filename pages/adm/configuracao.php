@@ -35,21 +35,18 @@ require_once __DIR__ . "/../../script/conexao.php";
 
             <div class="config-grid">
 
-                <article class="config-card">
+                <a href="hora_funcionamento.php" class="config-card">
                     <div class="config-card-top">
                         <div class="config-card-icon">
                             <i class="fa-regular fa-clock"></i>
                         </div>
-                        <span class="config-status">
-                            Em breve
-                        </span>
                     </div>
                     <h4>Horário de funcionamento</h4>
                     <p>
                         Defina os dias e horários em que as salas
                         estarão disponíveis para utilização.
                     </p>
-                </article>
+                </a>
 
                 <!--                 <article class="config-card">
                     <div class="config-card-top">

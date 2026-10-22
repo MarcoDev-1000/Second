@@ -68,7 +68,6 @@ $formatador = new IntlDateFormatter(
                 Criar agendamento
             </button>
         </section>
-        <br>
         <section id="agendamentos" aria-labelledby="titulo-agendamentos">
             <div>
                 <h3 id="titulo-agendamentos">Agendamentos</h3>
@@ -193,7 +192,7 @@ $formatador = new IntlDateFormatter(
                 ?>
             </div>
         </section>
-        <br>
+
         <section id="salas" aria-labelledby="titulo-salas">
             <div>
                 <h3 class="titulo" id="titulo-salas">
@@ -237,7 +236,7 @@ $formatador = new IntlDateFormatter(
             <h3>Adicionando evento</h3>
             <button class="btn_modal_close" type="button" onclick="document.getElementById('modal_add_event').close()">&#88;</button>
         </div>
-        <form action="../../script/nova_agenda.php" method="post">
+        <form action="../../script/nova_agenda.php" method="post" onsubmit="return confirm('Você tem certeza que deseja agendar esse evento?')">
             <label class="info_titulo">
                 Título: <br>
                 <input type="text" name="titulo"
@@ -299,7 +298,7 @@ $formatador = new IntlDateFormatter(
             <strong class="msg_ok"><?php if (isset($msgOk)) echo $msgOk ?></strong>
             <div class="box_button">
                 <button type="button" class="vermelho" aria-label="Fechar janela" onclick="document.getElementById('modal_add_event').close()">Cancelar</button>
-                <button type="submit" class="button verde" onclick="return confirm('Você tem certeza que deseja agendar esse evento?')">Adicionar evento</button>
+                <button type="submit" class="button verde">Adicionar evento</button>
             </div>
         </form>
     </dialog>

@@ -64,6 +64,26 @@ function validarHora(string $hora): bool
     ) === 1;
 }
 
+$data = new DateTime($data_inicio);
+$diaSemana = (int) $data->format('N');
+
+$sql = "SELECT aberto, hora_abertura, hora_fechamento
+        FROM horario_funcionamento
+        WHERE dia_semana = ?";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("i", $diaSemana);
+$stmt->execute();
+
+$horario = $stmt->get_result()->fetch_assoc();
+$stmt->close();
+
+
+if (!$horario || (int) $horario['aberto'] !== 1) {
+    header("Location: ../pages/user/index.php?erro=local_fechado");
+    exit;
+}
+
 if ($sala <= 0) {
     header(
         "Location: ../pages/user/index.php?erro=sala"

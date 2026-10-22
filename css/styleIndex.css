@@ -40,7 +40,6 @@ main .agenda:focus-visible {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-  margin-bottom: 28px;
 }
 
 .cumprimento {
