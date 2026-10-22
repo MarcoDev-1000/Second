@@ -192,6 +192,7 @@ function escapar($valor): string
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configurações - Funcionamento da escola</title>
     <?php include("../../includes/style.php"); ?>
+    <link rel="stylesheet" href="../../css/pag_styleconfig.css">
 </head>
 
 <body>

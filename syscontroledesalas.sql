@@ -73,3 +73,21 @@ CREATE TABLE IF NOT EXISTS `google_contas` (
    `atualizado_em` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
    CONSTRAINT `google_contas_ibfk_1` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`) ON DELETE CASCADE
  ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS horario_funcionamento (
+    id_horario INT AUTO_INCREMENT PRIMARY KEY,
+    dia_semana TINYINT NOT NULL UNIQUE,
+    aberto TINYINT(1) NOT NULL DEFAULT 0,
+    hora_abertura TIME DEFAULT NULL,
+    hora_fechamento TIME DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT IGNORE INTO horario_funcionamento
+    (dia_semana, aberto, hora_abertura, hora_fechamento)
+VALUES
+    (1, 0, NULL, NULL),
+    (2, 0, NULL, NULL),
+    (3, 0, NULL, NULL),
+    (4, 0, NULL, NULL),
+    (5, 0, NULL, NULL),
+    (6, 0, NULL, NULL),
+    (7, 0, NULL, NULL);
