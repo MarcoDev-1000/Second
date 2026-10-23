@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/imagens_sala.php";
 require_once __DIR__ . "/../../script/atualiza_status_agenda.php";
 
 $result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
@@ -10,6 +11,16 @@ while ($linha = $result_salas->fetch_assoc()) {
 }
 
 $result_salas->free();
+
+// Imagens de cada sala (id_sala => [caminhos...]) para o carrossel
+$imagens_salas = [];
+$result_imgs = $conn->query("SELECT id_sala, caminho FROM sala_imagens ORDER BY id_sala, ordem, id");
+if ($result_imgs) {
+    while ($img = $result_imgs->fetch_assoc()) {
+        $imagens_salas[$img['id_sala']][] = $img['caminho'];
+    }
+    $result_imgs->free();
+}
 $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
@@ -209,11 +220,38 @@ $formatador = new IntlDateFormatter(
                 if (count($salas) > 0) {
 
                     foreach ($salas as $sala) {
+                        $imgs = $imagens_salas[$sala['id_sala']] ?? [];
+                        $nome_sala = htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8');
+                        $total_imgs = count($imgs);
+
                         echo "<div class='sala'>";
 
-                        echo "<h4>" .
-                            htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') .
-                            "</h4>";
+                        echo "<div class='carrossel' data-carrossel role='group' aria-roledescription='carrossel' aria-label='Imagens de {$nome_sala}'>";
+                        if ($total_imgs > 0) {
+                            echo "<div class='carrossel_faixa' tabindex='0'>";
+                            foreach ($imgs as $i => $caminho) {
+                                $url = htmlspecialchars(img_sala_url($caminho), ENT_QUOTES, 'UTF-8');
+                                $n = $i + 1;
+                                echo "<img class='carrossel_slide' src='{$url}' alt='{$nome_sala} - imagem {$n} de {$total_imgs}' loading='lazy' draggable='false'>";
+                            }
+                            echo "</div>";
+
+                            if ($total_imgs > 1) {
+                                echo "<button type='button' class='carrossel_btn carrossel_prev' aria-label='Imagem anterior'><i class='fa-solid fa-chevron-left'></i></button>";
+                                echo "<button type='button' class='carrossel_btn carrossel_next' aria-label='Próxima imagem'><i class='fa-solid fa-chevron-right'></i></button>";
+                                echo "<div class='carrossel_pontos'>";
+                                for ($i = 0; $i < $total_imgs; $i++) {
+                                    $n = $i + 1;
+                                    echo "<button type='button' class='carrossel_ponto' aria-label='Ir para a imagem {$n}'></button>";
+                                }
+                                echo "</div>";
+                            }
+                        } else {
+                            echo "<div class='carrossel_vazio'><i class='fa-regular fa-image'></i><span>Sem imagens</span></div>";
+                        }
+                        echo "</div>";
+
+                        echo "<h4>" . $nome_sala . "</h4>";
 
                         echo "<p>Número: " .
                             htmlspecialchars((string) $sala['numero'], ENT_QUOTES, 'UTF-8') .
@@ -359,6 +397,7 @@ $formatador = new IntlDateFormatter(
     </dialog>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+    <script src="../../script/carrossel.js?v=<?php echo time() ?>"></script>
     <?php include("../../script/agendas.php") ?>
 
 </body>
