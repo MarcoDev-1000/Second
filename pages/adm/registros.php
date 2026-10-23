@@ -264,6 +264,10 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
     };
 
     echo "<td class='acoes'>";
+    if ($tipo === 'salas') {
+        echo "<a class='button action' href='imagens_sala.php?id={$id}' aria-label='Gerenciar imagens da sala' title='Imagens da sala'>";
+        echo "<i class='fa-regular fa-images'></i></a> ";
+    }
     echo "<button type='button' class='button action edit btn_editar' aria-label='Editar registro' data-id='{$id}' data-tipo='" . e($tipo) . "' data-registro='" . e(json_encode($dadosEdicao, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . "'>";
     echo "<i class='fa-regular fa-pen-to-square'></i></button> ";
     echo "<a class='button action del' href='" . e($pagina['excluir']) . "?id={$id}' aria-label='Excluir registro' onclick=\"return confirm('Deseja excluir este registro?')\">";
@@ -287,7 +291,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
     <?php include __DIR__ . "/../../includes/header.php"; ?>
     <?php include __DIR__ . "/../../includes/nav_adm.php"; ?>
     <main>
-        <section class="header">
+        <section class="gerenciar_header">
             <div>
                 <h2>Gerenciar registros</h2>
                 <p>Consulte, edite e organize os registros do sistema.</p>
