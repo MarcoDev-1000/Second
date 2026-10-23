@@ -91,3 +91,11 @@ VALUES
     (5, 0, NULL, NULL),
     (6, 0, NULL, NULL),
     (7, 0, NULL, NULL);
+
+CREATE TABLE IF NOT EXISTS `sala_imagens` (
+   `id` int AUTO_INCREMENT PRIMARY KEY,
+   `id_sala` int NOT NULL,
+   `caminho` varchar(255) NOT NULL,
+   `ordem` int NOT NULL DEFAULT '0',
+   CONSTRAINT `sala_imagens_ibfk_1` FOREIGN KEY (`id_sala`) REFERENCES `salas` (`id_sala`) ON DELETE CASCADE
+ ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
