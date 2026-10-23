@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/imagens_sala.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -31,6 +32,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         $stmt->bind_param('siiis', $nome_sala, $num, $andar, $cap, $descr);
         if ($stmt->execute()) {
+            $id_nova_sala = $conn->insert_id;
+            $img = img_sala_salvar($conn, $id_nova_sala, $_FILES['imagens'] ?? []);
+
+            // Se alguma imagem falhou, leva o admin para a tela de imagens da sala
+            if (!empty($img['erros'])) {
+                $_SESSION['img_sala_msg'] = ['ok' => $img['salvas'], 'erros' => $img['erros']];
+                header("Location: imagens_sala.php?id=" . $id_nova_sala);
+                exit;
+            }
+
             $msgOk = "Sala cadastrada com sucesso!";
             header("Location: cad_sala.php?sucesso=cad");
             exit;
@@ -59,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <section class="header">
+        <section class="gerenciar_header">
             <div>
                 <h2>Cadastro de salas</h2>
                 <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
@@ -68,11 +79,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <section class="gerenciar_conteudo">
 
             <div class="gerenciar_titulo">
-                <h3>Dados do usuário</h3>
+                <h3>Dados da Sala</h3>
                 <p>Preencha as informações necessárias para realizar o cadastro.</p>
             </div>
 
-            <form action="" method="POST">
+            <form action="" method="POST" enctype="multipart/form-data">
                 <section>
                     <h3>Sala</h3>
                     <div>
@@ -106,6 +117,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <label for="descr">Descrição:</label>
                         <textarea id="descr" name="descr" rows="4" cols="50"
                             value="<?= htmlspecialchars($descr ?? '', ENT_QUOTES, 'UTF-8') ?>" placeholder="Digite a sua descrição..."></textarea>
+                    </div>
+
+                    <div>
+                        <label for="imagens">Imagens da sala (opcional):</label>
+                        <input type="file" name="imagens[]" id="imagens" accept="image/jpeg,image/png,image/webp" multiple>
+                        <small>JPG, PNG ou WEBP, até 3 MB cada, no máximo <?= IMG_SALA_MAX_SALA ?> imagens</small>
                     </div>
 
                     <?php if (isset($msgErro)) echo "<p class='msg_erro'><strong>$msgErro</strong></p>" ?>
