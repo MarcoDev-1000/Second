@@ -12,7 +12,6 @@ while ($linha = $result_salas->fetch_assoc()) {
 
 $result_salas->free();
 
-// Imagens de cada sala (id_sala => [caminhos...]) para o carrossel
 $imagens_salas = [];
 $result_imgs = $conn->query("SELECT id_sala, caminho FROM sala_imagens ORDER BY id_sala, ordem, id");
 if ($result_imgs) {
@@ -38,6 +37,8 @@ $formatador = new IntlDateFormatter(
     IntlDateFormatter::GREGORIAN,
     "EEEE, d 'de' MMMM 'de' yyyy"
 );
+
+$_SESSION['index'] = 'user';
 
 ?>
 

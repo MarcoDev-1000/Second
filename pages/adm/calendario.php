@@ -15,6 +15,7 @@ require_once __DIR__ . "/../../script/conexao.php";
     <link rel='stylesheet' href='../../script/fullcalendar/dist/skeleton.css' />
     <link rel='stylesheet' href='../../script/fullcalendar/dist/themes/classic/theme.css' />
     <link rel='stylesheet' href='../../script/fullcalendar/dist/themes/classic/palette.css' />
+    <link rel="stylesheet" href="../../css/pag_calendar.css?v=<?= time() ?>">
 </head>
 
 <body>
@@ -22,7 +23,7 @@ require_once __DIR__ . "/../../script/conexao.php";
     <?php include("../../includes/nav_adm.php") ?>
     <main>
         <section class="header">
-            <div>
+            <div class="cumprimento">
                 <h2>Consultar agendas</h2>
                 <p>Analise as agendas pendentes e futuras agendadas.</p>
             </div>

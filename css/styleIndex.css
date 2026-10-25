@@ -4,13 +4,6 @@
   box-sizing: border-box;
 }
 
-main h2 {
-  margin: 0 0 12px;
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
 main h3 {
   margin-top: 0;
   margin-bottom: 8px;
@@ -31,34 +24,6 @@ main button:focus-visible,
 main .agenda:focus-visible {
   outline: 3px solid var(--cor-borda);
   outline-offset: 3px;
-}
-
-.cumprimento {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 280px;
-  min-width: 0;
-}
-
-.cumprimento p {
-  margin: 0;
-  color: var(--cor-texto-secundario);
-}
-
-.header > button {
-  flex: 0 1 auto;
-  min-height: 44px;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 8px;
-  background: var(--btn);
-  color: #fff;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.header > button:hover {
-  background: var(--btn-hover);
 }
 
 .data {
@@ -94,8 +59,8 @@ main .agenda:focus-visible {
   background: var(--cor-fundo-section);
 }
 
-#agendamentos > div:first-child p,
-#salas > div:first-child p {
+#agendamentos>div:first-child p,
+#salas>div:first-child p {
   margin: 0;
   color: #707070;
 }
@@ -167,7 +132,7 @@ main .agenda:focus-visible {
   text-align: center;
 }
 
-.estado-vazio > i {
+.estado-vazio>i {
   color: var(--azul);
   font-size: 2rem;
 }
@@ -278,7 +243,7 @@ dialog form {
   margin: 0;
 }
 
-dialog form > label {
+dialog form>label {
   display: block;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -363,7 +328,7 @@ dialog form textarea:focus {
     "box_button box_button";
 }
 
-.info_agendamento > label {
+.info_agendamento>label {
   min-width: 0;
   padding: 12px;
   border: 1px solid #ece8f1;
@@ -371,14 +336,14 @@ dialog form textarea:focus {
   background: #fcfbfd;
 }
 
-.info_agendamento > label h4 {
+.info_agendamento>label h4 {
   margin: 0 0 8px;
   color: #666;
   font-size: 0.85rem;
   font-weight: 600;
 }
 
-.info_agendamento > label p {
+.info_agendamento>label p {
   margin: 0;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -442,7 +407,7 @@ dialog form textarea:focus {
     flex-basis: auto;
   }
 
-  .header > button {
+  .header>button {
     width: 100%;
     flex: 0 0 auto;
   }
@@ -528,7 +493,7 @@ dialog form textarea:focus {
       "box_button";
   }
 
-  .info_agendamento > label {
+  .info_agendamento>label {
     padding: 11px;
   }
 
@@ -571,6 +536,7 @@ dialog form textarea:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

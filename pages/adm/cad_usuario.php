@@ -91,7 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <main>
         <section class="header">
-            <div>
+            <div class="cumprimento">
                 <h2>Cadastro de usuários</h2>
                 <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
             </div>

@@ -35,6 +35,9 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                                 ON u.id_usuario = a.id_usuario
                                 WHERE a.status != 'Concluido'
                                 ORDER BY data_ini ASC");
+
+$_SESSION['index'] = "adm";
+
 ?>
 
 <!DOCTYPE html>
@@ -54,13 +57,21 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
     <?php include("../../includes/nav_adm.php") ?>
     <main>
         <section class="header">
-            <div>
+            <div class="cumprimento">
                 <h2>Bem-vindo, <?php echo htmlspecialchars($_SESSION['nome'] ?? 'Usuário', ENT_QUOTES, 'UTF-8'); ?>!</h2>
                 <p>
                     Gerencie os cadastros
                     e consulte os agendamentos das salas em um só lugar.
                 </p>
             </div>
+            <button
+                type="button"
+                onclick="document.getElementById('modal_add_event').showModal()"
+                aria-haspopup="dialog"
+                aria-controls="modal_add_event">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                Criar agendamento
+            </button>
         </section>
         <section class="cards_cad">
             <div class="card_cad">

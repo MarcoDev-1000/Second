@@ -22,7 +22,7 @@ require_once __DIR__ . "/../../script/conexao.php";
 
     <main>
         <section class="header">
-            <div>
+            <div class="cumprimento">
                 <h2>Configurações</h2>
                 <p>
 

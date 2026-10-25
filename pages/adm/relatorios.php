@@ -361,11 +361,11 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
     <?php include __DIR__ . "/../../includes/header.php"; ?>
     <?php include __DIR__ . "/../../includes/nav_adm.php"; ?>
 
-    <main class="relatorios">
+    <main>
 
         <section class="header">
-            <div>
-                <h1>Relatórios de uso das salas</h1>
+            <div class="cumprimento">
+                <h2>Relatórios de uso das salas</h2>
                 <p>
                     Consulte os agendamentos e o tempo reservado
                     para cada sala.

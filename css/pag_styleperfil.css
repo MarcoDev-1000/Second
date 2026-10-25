@@ -78,22 +78,21 @@
 }
 
 .perfil-divider {
-    height: 1px;
     background: #e9eef3;
     margin: 32px 0;
 }
 
 .perfil-actions {
     display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
+    flex-direction: row;
     gap: 12px;
-    padding: 22px 38px;
     border-top: 1px solid #e9eef3;
 }
 
 .perfil-button {
     transition: all 0.5s ease;
+    flex: 1 1 50%;
+    gap: 12px;
 }
 
 .perfil-button span {

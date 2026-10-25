@@ -12,4 +12,44 @@
     --cor-texto: #292929;
     --cor-texto-secundario: #686868;
     --cor-borda: #D9E1E8;
+
+
+    /* isso é do hora_funcionamento.php */
+    --func-cor-principal: #005ca9;
+    --func-cor-principal-hover: #004780;
+    --func-cor-texto: #263445;
+    --func-cor-texto-secundario: #667085;
+    --func-cor-fundo: #f5f7fa;
+    --func-cor-superficie: #ffffff;
+    --func-cor-borda: #dce2e9;
+    --func-cor-aberto: #16804a;
+    --func-cor-aberto-fundo: #eaf7ef;
+    --func-cor-fechado: #777f8c;
+    --func-cor-fechado-fundo: #f0f2f5;
+    --func-cor-foco: #80bfff;
+    --func-raio-painel: 16px;
+    --func-raio-item: 12px;
+    --func-raio-controle: 8px;
+    --func-espacamento-pagina: 32px;
+    --func-espacamento-painel: 24px;
+    --func-espacamento-item: 18px;
+    --func-espacamento-interno: 12px;
+    --func-sombra-painel: 0 4px 18px rgb(25 45 70 / 6%);
+    --func-transicao: 180ms ease;
+
+
+    /* isso é do calendário */
+    --fc-border-color: #e2e8f0;
+    --fc-page-bg-color: #ffffff;
+    --fc-neutral-bg-color: #f8fafc;
+    --fc-today-bg-color: #eff6ff;
+    --fc-list-event-hover-bg-color: #f1f5f9;
+
+
+    /* isso é do relatorio */
+    --relatorio-azul: #08045c;
+    --relatorio-fundo: #e3e9f7;
+    --relatorio-texto: #292929;
+    --relatorio-borda: #dce1eb;
+    --relatorio-branco: #ffffff;
 }

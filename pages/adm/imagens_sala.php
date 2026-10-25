@@ -107,12 +107,12 @@ $stmt->close();
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
-        <section class="gerenciar_header">
-            <div>
+        <section class="header">
+            <div class="cumprimento">
                 <h2>Imagens da sala</h2>
                 <p>
                     <?= htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') ?>
-                    (nº <?= (int) $sala['numero'] ?>) 
+                    (nº <?= (int) $sala['numero'] ?>)
                 </p>
             </div>
         </section>

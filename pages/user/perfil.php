@@ -33,6 +33,8 @@ if ($usuario['adm_permissao'] == 1) {
     $usuario['adm_permissao'] = 'Não';
 }
 
+$_SESSION['index'] = 'user';
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -48,90 +50,295 @@ if ($usuario['adm_permissao'] == 1) {
 
 <body>
     <?php include("../../includes/header.php"); ?>
-    <?php include("../../includes/nav_user.php"); ?>
+    <?php include("../../includes/nav_adm.php"); ?>
     <main>
-        <h2>Perfil do usuário</h2>
+        <section class="header">
+            <div class="cumprimento">
+                <h2>Perfil do usuário</h2>
+                <p>Consulte e edite as suas informações pessoais</p>
+            </div>
+        </section>
+
         <section class="perfil_menu_pag">
-            <div class="perfil-actions">
-                <a class="button perfil-button perfil-button-primary" href="editar_perfil.php">
+            <div class="perfil-actions" aria-label="Opções do perfil">
+                <button
+                    type="button"
+                    class="button perfil-button perfil-button-primary"
+                    data-section="perfil-informacoes"
+                    aria-controls="perfil-informacoes"
+                    aria-selected="true">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Meu perfil</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="button perfil-button perfil-button-secondary"
+                    data-section="perfil-editar"
+                    aria-controls="perfil-editar"
+                    aria-selected="false">
                     <i class="fa-regular fa-pen-to-square"></i>
-                    Editar perfil
-                </a>
+                    <span>Editar perfil</span>
+                </button>
 
-                <a class="button perfil-button perfil-button-secondary" href="alterar_senha.php">
+                <button
+                    type="button"
+                    class="button perfil-button perfil-button-secondary"
+                    data-section="perfil-senha"
+                    aria-controls="perfil-senha"
+                    aria-selected="false">
                     <i class="fa-solid fa-key"></i>
-                    Alterar senha
-                </a>
-            </div>
-            <div class="perfil_banner_pag">
-                <div class="perfil_foto">
-                    <img class="perfil-avatar_pag" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
-                </div>
-                <div class="perfil-identificacao">
-                    <h3>
-                        <?php echo htmlspecialchars($usuario['nome'], ENT_QUOTES, 'UTF-8'); ?>
-                    </h3>
-                    <p>
-                        <?php echo htmlspecialchars($usuario['email'], ENT_QUOTES, 'UTF-8'); ?>
-                    </p>
-                </div>
+                    <span>Alterar senha</span>
+                </button>
             </div>
 
-            <div class="perfil-content">
-                <h4 class="perfil-section-title">Informações pessoais</h4>
-                <div class="perfil-info">
-                    <div class="perfil-item">
-                        <span class="perfil-label">Nome completo</span>
-                        <p>
-                            <?php echo htmlspecialchars($usuario['nome'], ENT_QUOTES, 'UTF-8'); ?>
-                        </p>
+            <section id="perfil-informacoes" class="perfil-secao">
+
+                <div class="perfil_banner_pag">
+                    <div class="perfil_foto">
+                        <img
+                            class="perfil-avatar_pag"
+                            src="../../img/avatar.webp"
+                            alt="Foto de perfil do usuário">
                     </div>
-                    <div class="perfil-item">
-                        <span class="perfil-label">E-mail</span>
+
+                    <div class="perfil-identificacao">
+                        <h3>
+                            <?= htmlspecialchars($usuario['nome'], ENT_QUOTES, 'UTF-8') ?>
+                        </h3>
+
                         <p>
-                            <?php echo htmlspecialchars($usuario['email'], ENT_QUOTES, 'UTF-8'); ?>
-                        </p>
-                    </div>
-                    <div class="perfil-item">
-                        <span class="perfil-label">Setor</span>
-                        <p>
-                            <?php echo htmlspecialchars($usuario['nome_set'], ENT_QUOTES, 'UTF-8'); ?>
-                        </p>
-                    </div>
-                    <div class="perfil-item">
-                        <span class="perfil-label">Telefone</span>
-                        <p>
-                            <?php echo htmlspecialchars($usuario['tel'], ENT_QUOTES, 'UTF-8'); ?>
+                            <?= htmlspecialchars($usuario['email'], ENT_QUOTES, 'UTF-8') ?>
                         </p>
                     </div>
                 </div>
-                <div class="perfil-divider"></div>
-                <h4 class="perfil-section-title">Acesso e permissões</h4>
-                <div class="perfil-info perfil-info-status">
-                    <div class="perfil-item">
-                        <span class="perfil-label">Permissão de administrador</span>
-                        <p class="<?php echo $color_adm; ?>">
-                            <?php echo htmlspecialchars($usuario['adm_permissao'], ENT_QUOTES, 'UTF-8'); ?>
-                        </p>
+
+                <div class="perfil-content">
+                    <h4 class="perfil-section-title">Informações pessoais</h4>
+
+                    <div class="perfil-info">
+                        <div class="perfil-item">
+                            <span class="perfil-label">Nome completo</span>
+                            <p><?= htmlspecialchars($usuario['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                        </div>
+
+                        <div class="perfil-item">
+                            <span class="perfil-label">E-mail</span>
+                            <p><?= htmlspecialchars($usuario['email'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                        </div>
+
+                        <div class="perfil-item">
+                            <span class="perfil-label">Setor</span>
+                            <p><?= htmlspecialchars($usuario['nome_set'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                        </div>
+
+                        <div class="perfil-item">
+                            <span class="perfil-label">Telefone</span>
+                            <p><?= htmlspecialchars($usuario['tel'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                        </div>
                     </div>
-                    <div class="perfil-item">
-                        <span class="perfil-label">Status da conta</span>
-                        <p class="<?php echo $color_status; ?>">
-                            <?php echo htmlspecialchars($usuario['status'], ENT_QUOTES, 'UTF-8'); ?>
-                        </p>
+
+                    <hr class="perfil-divider">
+
+                    <h4 class="perfil-section-title">Acesso e permissões</h4>
+
+                    <div class="perfil-info perfil-info-status">
+                        <div class="perfil-item">
+                            <span class="perfil-label">Permissão de administrador</span>
+                            <p class="<?= htmlspecialchars($color_adm, ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $usuario['adm_permissao'], ENT_QUOTES, 'UTF-8') ?>
+                            </p>
+                        </div>
+
+                        <div class="perfil-item">
+                            <span class="perfil-label">Status da conta</span>
+                            <p class="<?= htmlspecialchars($color_status, ENT_QUOTES, 'UTF-8') ?>">
+                                <?= htmlspecialchars((string) $usuario['status'], ENT_QUOTES, 'UTF-8') ?>
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <section class="perfil_nova_senha">
+            </section>
+
+            <section id="perfil-editar" class="perfil-secao" hidden>
+                <div class="perfil-content">
+                    <h4 class="perfil-section-title">Editar perfil</h4>
+                    <p>Atualize suas informações pessoais abaixo.</p>
+
+                    <form action="editar_perfil.php" method="POST">
+                        <div class="perfil-info">
+
+                            <div class="perfil-item">
+                                <label class="perfil-label" for="editar-nome">
+                                    Nome completo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editar-nome"
+                                    name="nome"
+                                    value="<?= htmlspecialchars($usuario['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    maxlength="150"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+                            <div class="perfil-item">
+                                <label class="perfil-label" for="editar-email">
+                                    E-mail
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="editar-email"
+                                    name="email"
+                                    value="<?= htmlspecialchars($usuario['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    maxlength="254"
+                                    autocomplete="email"
+                                    required>
+                            </div>
+
+                            <div class="perfil-item">
+                                <label class="perfil-label" for="editar-telefone">
+                                    Telefone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="editar-telefone"
+                                    name="tel"
+                                    value="<?= htmlspecialchars($usuario['tel'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    maxlength="20"
+                                    autocomplete="tel">
+                            </div>
+
+                        </div>
+                        <br>
+                        <div class="perfil-actions">
+                            <button type="submit" class="button perfil-button perfil-button-primary">
+                                Salvar alterações
+                            </button>
+
+                            <button
+                                type="button"
+                                class="button perfil-button perfil-button-secondary"
+                                data-section="perfil-informacoes">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="perfil-senha" class="perfil-secao" hidden>
+                <div class="perfil-content">
+                    <h4 class="perfil-section-title">Alterar senha</h4>
+                    <p>Informe sua senha atual e escolha uma nova senha.</p>
+
+                    <form action="alterar_senha.php" method="POST">
+                        <div class="perfil-info">
+
+                            <div class="perfil-item">
+                                <label class="perfil-label" for="senha-atual">
+                                    Senha atual
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="senha-atual"
+                                    name="senha_atual"
+                                    autocomplete="current-password"
+                                    required>
+                            </div>
+
+                            <div class="perfil-item">
+                                <label class="perfil-label" for="senha-nova">
+                                    Nova senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="senha-nova"
+                                    name="senha_nova"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+                            </div>
+
+                            <div class="perfil-item">
+                                <label class="perfil-label" for="senha-confirmacao">
+                                    Confirmar nova senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="senha-confirmacao"
+                                    name="confirmar_senha"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+                            </div>
+
+                        </div>
+                        <br>
+                        <div class="perfil-actions">
+                            <button type="submit" class="button perfil-button perfil-button-primary">
+                                Alterar senha
+                            </button>
+
+                            <button
+                                type="button"
+                                class="button perfil-button perfil-button-secondary"
+                                data-section="perfil-informacoes">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
 
         </section>
-        <section class="perfil_editar">
 
-        </section>
     </main>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const secoes = document.querySelectorAll(".perfil-secao");
+            const botoes = document.querySelectorAll("[data-section]");
+
+            function abrirSecao(idSecao) {
+                const secaoSelecionada = document.getElementById(idSecao);
+
+                if (!secaoSelecionada || !secaoSelecionada.classList.contains("perfil-secao")) {
+                    return;
+                }
+
+                secoes.forEach((secao) => {
+                    secao.hidden = true;
+                });
+
+                secaoSelecionada.hidden = false;
+
+                botoes.forEach((botao) => {
+                    const selecionado = botao.dataset.section === idSecao;
+
+                    botao.setAttribute("aria-selected", String(selecionado));
+
+                    if (botao.closest(".perfil-actions")) {
+                        botao.classList.toggle("perfil-button-primary", selecionado);
+                        botao.classList.toggle("perfil-button-secondary", !selecionado);
+                    }
+                });
+            }
+            botoes.forEach((botao) => {
+                botao.addEventListener("click", () => {
+                    abrirSecao(botao.dataset.section);
+                });
+            });
+            abrirSecao("perfil-informacoes");
+        });
+    </script>
 </body>
 
 </html>

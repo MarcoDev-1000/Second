@@ -193,23 +193,23 @@ function escapar($valor): string
     <title>Configurações - Funcionamento da escola</title>
     <?php include("../../includes/style.php"); ?>
     <link rel="stylesheet" href="../../css/pag_styleconfig.css">
+    <link rel="stylesheet" href="../../css/pag_horafunc.css?v=<?= time() ?>">
 </head>
 
 <body>
     <?php include("../../includes/header.php") ?>
     <?php include("../../includes/nav_adm.php") ?>
     <main>
+        <section class="header">
+            <div class="cumprimento">
+                <h2 id="titulo-funcionamento">Funcionamento da escola</h2>
+                <p>
+                    Defina os dias e horários em que os usuários poderão
+                    agendar as salas.
+                </p>
+            </div>
+        </section>
         <section aria-labelledby="titulo-funcionamento">
-
-            <h1 id="titulo-funcionamento">
-                Funcionamento da escola
-            </h1>
-
-            <p>
-                Defina os dias e horários em que os usuários poderão
-                agendar as salas.
-            </p>
-
             <?php if ($mensagem !== ""): ?>
                 <p role="status">
                     <?= escapar($mensagem) ?>
@@ -246,6 +246,8 @@ function escapar($valor): string
                             <h2><?= escapar($nomeDia) ?></h2>
 
                             <label>
+                                <input type="hidden" name="dias[<?= $numeroDia ?>][aberto]" value="0">
+
                                 <input
                                     type="checkbox"
                                     name="dias[<?= $numeroDia ?>][aberto]"

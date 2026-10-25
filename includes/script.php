@@ -5,113 +5,125 @@
     const alertas = {
         erro: {
             email: {
-                titulo: "Erro ao enviar email",
-                msg: "Não foi possível enviar o email para o destinatário"
+                titulo: "Falha no envio do e-mail",
+                msg: "Não foi possível enviar o e-mail."
             },
             sala: {
-                titulo: "Erro ao agendar",
-                msg: "A sala digitada não existe"
+                titulo: "Sala não encontrada",
+                msg: "A sala selecionada não foi encontrada. Verifique a sala escolhida e tente novamente."
             },
             titulo: {
-                titulo: "Erro ao agendar",
-                msg: "O título não pode ficar vazio"
+                titulo: "Título obrigatório",
+                msg: "Informe um título para o agendamento antes de continuar."
             },
             titulo_longo: {
-                titulo: "Erro ao agendar",
-                msg: "O título não pode ser longo demais"
+                titulo: "Título muito longo",
+                msg: "O título informado é muito longo. Reduza o texto e tente novamente."
             },
             descricao_longa: {
-                titulo: "Erro ao agendar",
-                msg: "A descrição não pode ser muito longa"
+                titulo: "Descrição muito longa",
+                msg: "A descrição informada excede o limite permitido. Reduza o texto e tente novamente."
             },
             data_inicio: {
-                titulo: "Erro ao agendar",
-                msg: "Data de início inválida"
+                titulo: "Data de início inválida",
+                msg: "A data de início informada é inválida. Verifique a data e tente novamente."
             },
             data_final: {
-                titulo: "Erro ao agendar",
-                msg: "Data final inválida"
+                titulo: "Data final inválida",
+                msg: "A data de término informada é inválida. Verifique a data e tente novamente."
             },
             hora_inicio: {
-                titulo: "Erro ao agendar",
-                msg: "Horário de início inválido"
+                titulo: "Horário de início inválido",
+                msg: "O horário de início informado é inválido. Verifique o horário e tente novamente."
             },
             hora_final: {
-                titulo: "Erro ao agendar",
-                msg: "Horário final inválido"
+                titulo: "Horário de término inválido",
+                msg: "O horário de término informado é inválido. Verifique o horário e tente novamente."
             },
             data_horario: {
-                titulo: "Erro ao agendar",
-                msg: "A data e o horário não correspondem"
+                titulo: "Data e horário incompatíveis",
+                msg: "A data e o horário informados não são compatíveis. Verifique os dados e tente novamente."
             },
             horario: {
-                titulo: "Erro ao agendar",
-                msg: "O horário final não pode ser anterior ao horário inicial"
+                titulo: "Intervalo de horário inválido",
+                msg: "O horário de término não pode ser anterior ao horário de início. Ajuste os horários e tente novamente."
             },
             data_passada: {
-                titulo: "Erro ao agendar",
-                msg: "A data informada já passou"
+                titulo: "Data indisponível",
+                msg: "A data informada já passou. Escolha uma data futura para realizar o agendamento."
             },
             duracao: {
-                titulo: "Erro ao agendar",
-                msg: "O evento não pode ter mais de 24 horas de duração"
+                titulo: "Duração excedida",
+                msg: "O agendamento não pode ultrapassar 24 horas de duração. Ajuste o período e tente novamente."
             },
             google_nao_conectado: {
-                titulo: "Não foi possível agendar",
-                msg: "É necessário sincronizar sua conta Google para realizar o agendamento"
+                titulo: "Conta Google não conectada",
+                msg: "Conecte sua conta Google para continuar com o agendamento."
             },
             sala_ocupada: {
-                titulo: "Erro ao agendar",
-                msg: "Essa sala já está reservada"
+                titulo: "Sala indisponível",
+                msg: "Essa sala já possui um agendamento para o período selecionado. Escolha outro horário ou outra sala."
+            },
+            local_fechado: {
+                titulo: "Instituição fechada",
+                msg: "A instituição está fechada neste horário. Tente agendar durante o horário de funcionamento."
             },
             google_evento: {
-                titulo: "Erro ao agendar",
-                msg: "Não foi possível criar, salvar ou vincular eventos no Google"
+                titulo: "Falha na integração com o Google",
+                msg: "Não foi possível sincronizar o agendamento com o Google Calendar. Verifique sua conexão com a conta Google e tente novamente."
             },
             agendamento: {
-                titulo: "Erro ao agendar",
-                msg: "Não foi possível realizar o agendamento"
+                titulo: "Falha no agendamento",
+                msg: "Não foi possível realizar o agendamento. Verifique os dados informados e tente novamente."
             },
             status_conta: {
-                titulo: "Erro ao entrar",
-                msg: "Sua conta está inativa no momento e o acesso ao sistema não é permitido"
+                titulo: "Conta inativa",
+                msg: "Sua conta está inativa no momento. Entre em contato com a administração para obter acesso ao sistema."
             },
             cad: {
-                titulo: "Erro ao cadastrar",
-                msg: "Não foi possível realizar o cadastro"
+                titulo: "Falha no cadastro",
+                msg: "Não foi possível concluir seu cadastro. Verifique os dados informados e tente novamente."
+            },
+            dados_nao_alterados: {
+                titulo: "Falha na alteração",
+                msg: "Não foi possível alterar os seus dados. Verifique os dados e tente novamente."
             }
         },
 
         sucesso: {
             agenda_criada: {
-                titulo: "Agendamento concluído",
-                msg: "Agenda criada com sucesso"
+                titulo: "Agendamento realizado",
+                msg: "Seu agendamento foi realizado com sucesso."
             },
             agenda_excluida: {
-                titulo: "Exclusão efetuada",
-                msg: "Agenda excluída com sucesso"
+                titulo: "Agendamento excluído",
+                msg: "O agendamento foi excluído com sucesso."
             },
             cad: {
-                titulo: "Cadastro realizado",
-                msg: "Cadastro feito com sucesso!"
+                titulo: "Cadastro concluído",
+                msg: "Seu cadastro foi realizado com sucesso."
+            },
+            dados_alterados: {
+                titulo: "Dados alterados",
+                msg: "Seus dados foram alterados com sucesso."
             }
         },
 
         google: {
             conectado: {
-                titulo: "Conta conectada",
-                msg: "Sua conta Google foi conectada com sucesso"
+                titulo: "Conta Google conectada",
+                msg: "Sua conta Google foi conectada com sucesso."
             },
             desconectado: {
-                titulo: "Conta desconectada",
-                msg: "Sua conta Google foi desconectada com sucesso"
+                titulo: "Conta Google desconectada",
+                msg: "Sua conta Google foi desconectada com sucesso."
             }
         },
 
         msg: {
             sessao_expirada: {
-                titulo: "Você foi desconectado",
-                msg: "Sua sessão expirou. É necessário entrar novamente"
+                titulo: "Sessão expirada",
+                msg: "Sua sessão expirou. Entre novamente para continuar utilizando o sistema."
             }
         }
     };

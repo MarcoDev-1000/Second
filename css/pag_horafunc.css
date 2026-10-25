@@ -1,0 +1,234 @@
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: var(--func-espacamento-painel);
+    border: 1px solid var(--func-cor-borda);
+    border-radius: var(--func-raio-painel);
+    background: var(--func-cor-superficie);
+    box-shadow: var(--func-sombra-painel);
+}
+
+fieldset>legend {
+    padding: 0 10px;
+    color: var(--func-cor-texto);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Cada dia da semana */
+
+.dia-funcionamento {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 16px;
+    padding: var(--func-espacamento-item);
+    border: 1px solid var(--func-cor-borda);
+    border-radius: var(--func-raio-item);
+    background: var(--func-cor-superficie);
+    transition:
+        border-color var(--func-transicao),
+        background-color var(--func-transicao),
+        box-shadow var(--func-transicao);
+}
+
+.dia-funcionamento:last-of-type {
+    margin-bottom: 0;
+}
+
+.dia-funcionamento:hover {
+    border-color: #b8cde0;
+    box-shadow: 0 3px 10px rgb(25 45 70 / 5%);
+}
+
+.dia-funcionamento h2 {
+    margin: 0 0 12px;
+    color: var(--func-cor-texto);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Checkbox e rótulo */
+
+.dia-funcionamento label {
+    color: var(--func-cor-texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.dia-funcionamento input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0 8px 0 0;
+    accent-color: var(--func-cor-principal);
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Campos de horário */
+
+.horarios-dia {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    min-width: 0;
+}
+
+.horarios-dia>div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.horarios-dia label {
+    color: var(--func-cor-texto-secundario);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.horarios-dia input[type="time"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--func-cor-borda);
+    border-radius: var(--func-raio-controle);
+    background: var(--func-cor-superficie);
+    color: var(--func-cor-texto);
+    font: inherit;
+    font-size: 0.95rem;
+    transition:
+        border-color var(--func-transicao),
+        box-shadow var(--func-transicao);
+}
+
+.horarios-dia input[type="time"]:focus-visible {
+    border-color: var(--func-cor-principal);
+    outline: 3px solid var(--func-cor-foco);
+    outline-offset: 2px;
+}
+
+/* Horários desabilitados */
+
+.horarios-dia input[type="time"]:disabled {
+    border-color: #e5e8ed;
+    background: var(--func-cor-fechado-fundo);
+    color: var(--func-cor-fechado);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Separadores, caso estejam no HTML */
+
+.dia-funcionamento hr {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--func-cor-borda);
+}
+
+/* Botão de salvar: seletor limitado ao formulário */
+
+form button[type="submit"],
+form input[type="submit"] {
+    min-height: 46px;
+    margin-top: 22px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--func-raio-controle);
+    background: var(--func-cor-principal);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color var(--func-transicao),
+        transform var(--func-transicao);
+}
+
+form button[type="submit"]:hover,
+form input[type="submit"]:hover {
+    background: var(--func-cor-principal-hover);
+}
+
+form button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+form button[type="submit"]:focus-visible {
+    outline: 3px solid var(--func-cor-foco);
+    outline-offset: 3px;
+}
+
+/* Mensagens de retorno, se o HTML tiver essas classes */
+
+.mensagem-sucesso {
+    padding: 14px 16px;
+    border: 1px solid #b9e4c9;
+    border-radius: var(--func-raio-controle);
+    background: var(--func-cor-aberto-fundo);
+    color: var(--func-cor-aberto);
+}
+
+.mensagem-erro {
+    padding: 14px 16px;
+    border: 1px solid #f0c2c2;
+    border-radius: var(--func-raio-controle);
+    background: #fff0f0;
+    color: #a52424;
+}
+
+@media (max-width: 900px) {
+    fieldset {
+        padding: 20px;
+    }
+
+    .dia-funcionamento {
+        grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+        gap: 18px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 620px) {
+    section[aria-labelledby="titulo-funcionamento"]>p {
+        margin-bottom: 20px;
+    }
+
+    fieldset {
+        padding: 14px;
+    }
+
+    .dia-funcionamento {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 16px;
+    }
+
+    .horarios-dia {
+        gap: 10px;
+    }
+
+    .horarios-dia input[type="time"] {
+        padding: 9px 7px;
+    }
+
+    form button[type="submit"],
+    form input[type="submit"] {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto;
+        transition: none;
+    }
+}
