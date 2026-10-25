@@ -99,3 +99,25 @@ CREATE TABLE IF NOT EXISTS `sala_imagens` (
    `ordem` int NOT NULL DEFAULT '0',
    CONSTRAINT `sala_imagens_ibfk_1` FOREIGN KEY (`id_sala`) REFERENCES `salas` (`id_sala`) ON DELETE CASCADE
  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE sala_equipamentos (
+    id_sala INT NOT NULL,
+    id_equip INT NOT NULL,
+    quantidade INT UNSIGNED NOT NULL DEFAULT 1,
+
+    PRIMARY KEY (id_sala, id_equip),
+
+    CONSTRAINT fk_se_sala
+        FOREIGN KEY (id_sala)
+        REFERENCES salas(id_sala)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+    CONSTRAINT fk_se_equip
+        FOREIGN KEY (id_equip)
+        REFERENCES equipamentos(id_equip)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+

@@ -59,9 +59,9 @@ $config = [
         'titulo' => 'Salas',
         'cadastroLabel' => 'Sala',
         'placeholder' => 'Nome, número ou descrição',
-        'colunas' => ['Sala', 'Capacidade', 'Descrição', 'Ações'],
+        'colunas' => ['Sala', 'Capacidade', 'Descrição', 'Andar', 'Ações'],
         'consulta' => "
-            SELECT id_sala AS id, nome_sala AS nome, numero, capacidade, descricao
+            SELECT id_sala AS id, nome_sala AS nome, numero, andar, capacidade, descricao
             FROM salas
             WHERE nome_sala LIKE ? OR CAST(numero AS CHAR) LIKE ? OR descricao LIKE ?
             ORDER BY nome_sala
@@ -86,9 +86,9 @@ $config = [
     ]
 ];
 
-function redirecionarComMensagem(string $tipo, string $mensagem): never
+function redirecionarComMensagem(string $tipo, string $status, string $mensagem): never
 {
-    header('Location: ?tipo=' . rawurlencode($tipo) . '&mensagem=' . rawurlencode($mensagem));
+    header('Location: ?tipo=' . rawurlencode($tipo) . '&' . $status . '=' . rawurlencode($mensagem));
     exit;
 }
 
@@ -100,10 +100,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
 
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
     if (!$id || $id < 1) {
-        redirecionarComMensagem($tipo, 'Registro inválido.');
+        redirecionarComMensagem($tipo, "erro", 'id_erro');
     }
 
     try {
+        $stmtUpdate = null;
         switch ($tipo) {
             case 'usuarios':
                 $nome = trim($_POST['nome'] ?? '');
@@ -118,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
                     !$idSetor || !in_array($adm, [0, 1], true) ||
                     !in_array($status, [0, 1], true)
                 ) {
-                    redirecionarComMensagem($tipo, 'Confira os campos do usuário.');
+                    redirecionarComMensagem($tipo, "erro", 'camp_usuario');
                 }
                 $stmtUpdate = $conn->prepare(
                     'UPDATE usuarios SET nome = ?, email = ?, tel = ?, id_setor = ?, adm_permissao = ?, status = ? WHERE id_usuario = ?'
@@ -130,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
                 $nome = trim($_POST['nome'] ?? '');
                 $status = filter_input(INPUT_POST, 'status', FILTER_VALIDATE_INT);
                 if ($nome === '' || !in_array($status, [0, 1], true)) {
-                    redirecionarComMensagem($tipo, 'Confira os campos do setor.');
+                    redirecionarComMensagem($tipo, "erro", 'camp_setor');
                 }
                 $stmtUpdate = $conn->prepare('UPDATE setores SET nome_set = ?, status_set = ? WHERE id_setor = ?');
                 $stmtUpdate->bind_param('sii', $nome, $status, $id);
@@ -138,14 +139,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
 
             case 'salas':
                 $nome = trim($_POST['nome'] ?? '');
-                $numero = trim($_POST['numero'] ?? '');
+                $numero = (int)trim($_POST['numero'] ?? 0);
+                $andar = (int)trim($_POST['andar'] ?? 0);
                 $capacidade = filter_input(INPUT_POST, 'capacidade', FILTER_VALIDATE_INT);
                 $descricao = trim($_POST['descricao'] ?? '');
-                if ($nome === '' || $numero === '' || $capacidade === false || $capacidade === null || $capacidade < 0) {
-                    redirecionarComMensagem($tipo, 'Confira os campos da sala.');
+                if ($nome === '' || $numero === 0 || $capacidade === false || $capacidade === null || $capacidade < 0) {
+                    redirecionarComMensagem($tipo, "erro", 'camp_sala');
                 }
-                $stmtUpdate = $conn->prepare('UPDATE salas SET nome_sala = ?, numero = ?, capacidade = ?, descricao = ? WHERE id_sala = ?');
-                $stmtUpdate->bind_param('ssisi', $nome, $numero, $capacidade, $descricao, $id);
+                $stmtUpdate = $conn->prepare('UPDATE salas SET nome_sala = ?, numero = ?, andar = ?, capacidade = ?, descricao = ? WHERE id_sala = ?');
+                $stmtUpdate->bind_param('siiisi', $nome, $numero, $andar, $capacidade, $descricao, $id);
                 break;
 
             case 'equipamentos':
@@ -154,7 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
                 $especificacoes = trim($_POST['especificacoes'] ?? '');
                 $status = filter_input(INPUT_POST, 'status', FILTER_VALIDATE_INT);
                 if ($nome === '' || $categoria === '' || !in_array($status, [0, 1], true)) {
-                    redirecionarComMensagem($tipo, 'Confira os campos do equipamento.');
+                    redirecionarComMensagem($tipo, "erro", 'camp_equip');
                 }
                 $stmtUpdate = $conn->prepare('UPDATE equipamentos SET nome_equip = ?, categ = ?, espec = ?, status_equip = ? WHERE id_equip = ?');
                 $stmtUpdate->bind_param('sssii', $nome, $categoria, $especificacoes, $status, $id);
@@ -163,13 +165,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
 
         if (!$stmtUpdate || !$stmtUpdate->execute()) {
             error_log('Falha ao atualizar registro: ' . ($stmtUpdate ? $stmtUpdate->error : $conn->error));
-            redirecionarComMensagem($tipo, 'Não foi possível salvar as alterações.');
+            redirecionarComMensagem($tipo, "erro", 'edit_save');
         }
 
-        redirecionarComMensagem($tipo, 'Alterações salvas com sucesso.');
+        redirecionarComMensagem($tipo, 'sucesso', 'edit');
     } catch (mysqli_sql_exception $ex) {
         error_log('Erro SQL ao atualizar registro: ' . $ex->getMessage());
-        redirecionarComMensagem($tipo, 'Não foi possível salvar. Verifique se os dados já estão cadastrados.');
+        redirecionarComMensagem($tipo, 'erro', 'edit_bd');
     }
 }
 
@@ -231,6 +233,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
             echo '<td><strong>' . e($registro['nome']) . '</strong><br><small>Número: ' . e($registro['numero']) . '</small></td>';
             echo '<td>' . e($registro['capacidade']) . '</td>';
             echo '<td>' . e($registro['descricao']) . '</td>';
+            echo '<td>' . e($registro['andar']) . '</td>';
             break;
         case 'equipamentos':
             echo '<td><strong>' . e($registro['nome']) . '</strong><br><small>' . e($registro['especificacoes']) . '</small></td>';
@@ -253,6 +256,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
             'nome' => $registro['nome'],
             'numero' => $registro['numero'],
             'capacidade' => $registro['capacidade'],
+            'andar' => $registro['andar'],
             'descricao' => $registro['descricao']
         ],
         'equipamentos' => [
@@ -377,7 +381,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
             <div id="campos_edicao" class="campos_edicao"></div>
             <div class="info_status">
                 <h3>Atenção!</h3>
-                <p>Ao mudar...</p>
+                <p>Ao mudar o status de um elemento, ele pode se tornar indisponível pra ser usado e desativado do sistema</p>
             </div>
             <div class="dialog_acoes">
                 <button type="button" class="dialog_cancelar" id="cancelar_edicao">Cancelar</button>
@@ -488,9 +492,15 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
                     {
                         name: 'numero',
                         label: 'Número',
-                        type: 'text',
+                        type: 'number',
                         required: true,
                         max: 20
+                    },
+                    {
+                        name: 'andar',
+                        label: 'Andar',
+                        type: 'number',
+                        required: true
                     },
                     {
                         name: 'capacidade',

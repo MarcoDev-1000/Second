@@ -23,7 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         unset($_SESSION["nome"]);
         unset($_SESSION["email"]);
         session_destroy();
-        header("Location: login.php");
+        header("Location: login.php?sucesso=senha_alterada");
+        exit;
+    } else {
+        header("Location: login.php?erro=senha_nao_alterada");
         exit;
     }
 }

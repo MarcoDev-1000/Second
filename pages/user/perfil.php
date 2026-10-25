@@ -248,6 +248,7 @@ $_SESSION['index'] = 'user';
                                     id="senha-atual"
                                     name="senha_atual"
                                     autocomplete="current-password"
+                                    value="<?= htmlspecialchars($_SESSION['edit_senha']['senha-atual'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                                     required>
                             </div>
 
@@ -262,7 +263,9 @@ $_SESSION['index'] = 'user';
                                     name="senha_nova"
                                     autocomplete="new-password"
                                     minlength="8"
+                                    value="<?= htmlspecialchars($_SESSION['edit_senha']['senha-nova'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                                     required>
+                                <small>A sua nova senha não pode ser igual a sua senha atual</small>
                             </div>
 
                             <div class="perfil-item">

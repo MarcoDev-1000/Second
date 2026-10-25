@@ -87,6 +87,50 @@
             dados_nao_alterados: {
                 titulo: "Falha na alteração",
                 msg: "Não foi possível alterar os seus dados. Verifique os dados e tente novamente."
+            },
+            edit_bd: {
+                titulo: "Falha ao salvar",
+                msg: "Não foi possível salvar. Verifique se os dados já estão cadastrados."
+            },
+            edit_save: {
+                titulo: "Falha na alteração",
+                msg: "Não foi possível salvar as alterações."
+            },
+            camp_equip: {
+                titulo: "Falha na alteração",
+                msg: "Confira os campos do equipamento."
+            },
+            camp_sala: {
+                titulo: "Falha na alteração",
+                msg: "Confira os campos da sala."
+            },
+            camp_usuario: {
+                titulo: "Falha na alteração",
+                msg: "Confira os campos do usuário."
+            },
+            camp_setor: {
+                titulo: "Falha na alteração",
+                msg: "Confira os campos do setor."
+            },
+            id_erro: {
+                titulo: "Falha no ID",
+                msg: "Registro inválido."
+            },
+            senha_nao_alterada: {
+                titulo: "Falha na alteração",
+                msg: "Não foi possível alterar sua senha. Verifique a senha digitada e tente novamente."
+            },
+            senha_diferente: {
+                titulo: "Falha na alteração",
+                msg: "Sua senha nova tem que ser igual ao campo 'Confirmar nova senha'. Verifique-a e tente novamente."
+            },
+            senha_igual: {
+                titulo: "Falha na alteração",
+                msg: "Sua senha não deve ser igual a sua senha antiga. Digite outra senha."
+            },
+            senha_igual: {
+                titulo: "Falha na alteração",
+                msg: "A senha atual não é igual a senha já possuida. Verifique a senha e tente novamente."
             }
         },
 
@@ -106,6 +150,14 @@
             dados_alterados: {
                 titulo: "Dados alterados",
                 msg: "Seus dados foram alterados com sucesso."
+            },
+            edit: {
+                titulo: "Dados salvos",
+                msg: "Alterações salvas com sucesso."
+            },
+            senha_alterada: {
+                titulo: "Senha alterada",
+                msg: "Sua senha foi alterada com sucesso."
             }
         },
 
