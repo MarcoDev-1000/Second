@@ -1,8 +1,3 @@
-document.getElementById("abrirMenu").addEventListener("click", function () {
-  var nav = document.querySelector("nav");
-  nav.classList.toggle("abrirNav");
-});
-
 function showAlert(titulo, msg) {
   const titulos = document.getElementsByClassName("alertTitulo");
   const mensagens = document.getElementsByClassName("alertMsg");

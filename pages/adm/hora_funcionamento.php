@@ -307,7 +307,8 @@ function escapar($valor): string
 
         </section>
     </main>
-
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
     <script>
         document.querySelectorAll('.dia-funcionamento').forEach(function(dia) {
             const checkbox = dia.querySelector('input[type="checkbox"]');

@@ -5,11 +5,11 @@ require_once __DIR__ . "/../../script/conexao.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome_equip = trim($_POST['nome_equip'] ?? '');
-    $categ = trim($_POST['categ'] ?? '');
-    $espec = trim($_POST['espec'] ?? '');
+    $categ = intval(trim($_POST['categ'] ?? ''));
+    $espec = intval(trim($_POST['espec'] ?? ''));
 
     if ($nome_equip == '') {
-        $msgErro = "Nome não foi preenchido";
+        $msgErro_nome = "Nome não foi preenchido";
     } elseif ($categ == '') {
         $msgErro = "Categoria não foi informada";
     } else {
@@ -48,13 +48,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <section class="header">
             <div class="cumprimento">
                 <h2>Cadastro de equipamentos</h2>
-                <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
+                <p>Cadastre novos equipamentos no sistema.</p>
             </div>
         </section>
         <section class="gerenciar_conteudo">
 
             <div class="gerenciar_titulo">
-                <h3>Dados do usuário</h3>
+                <h3>Dados do equipamento</h3>
                 <p>Preencha as informações necessárias para realizar o cadastro.</p>
             </div>
             <form action="" method="POST">

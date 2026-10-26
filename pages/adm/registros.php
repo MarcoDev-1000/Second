@@ -143,7 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
                 $andar = (int)trim($_POST['andar'] ?? 0);
                 $capacidade = filter_input(INPUT_POST, 'capacidade', FILTER_VALIDATE_INT);
                 $descricao = trim($_POST['descricao'] ?? '');
-                if ($nome === '' || $numero === 0 || $capacidade === false || $capacidade === null || $capacidade < 0) {
+                if ($nome === '' || $numero === 0 || $andar < 0 || $capacidade === false || $capacidade === null || $capacidade < 0) {
                     redirecionarComMensagem($tipo, "erro", 'camp_sala');
                 }
                 $stmtUpdate = $conn->prepare('UPDATE salas SET nome_sala = ?, numero = ?, andar = ?, capacidade = ?, descricao = ? WHERE id_sala = ?');
@@ -500,7 +500,8 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
                         name: 'andar',
                         label: 'Andar',
                         type: 'number',
-                        required: true
+                        required: true,
+                        min: 0
                     },
                     {
                         name: 'capacidade',

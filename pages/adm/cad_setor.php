@@ -54,13 +54,13 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         <section class="header">
             <div class="cumprimento">
                 <h2>Cadastro de setores</h2>
-                <p>Cadastre novos usuários e consulte os registros existentes no sistema.</p>
+                <p>Cadastre novos setores no sistema.</p>
             </div>
         </section>
         <section class="gerenciar_conteudo">
 
             <div class="gerenciar_titulo">
-                <h3>Dados do usuário</h3>
+                <h3>Dados do setor</h3>
                 <p>Preencha as informações necessárias para realizar o cadastro.</p>
             </div>
 

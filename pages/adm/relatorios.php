@@ -642,7 +642,10 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
 
     <script>
         const salas = <?= json_encode(
-                            array_column($salasRelatorio, 'nome_sala'),
+                            array_map(
+                                fn($sala) => $sala['nome_sala'] . ' - ' . $sala['numero'],
+                                $salasRelatorio
+                            ),
                             JSON_HEX_TAG | JSON_HEX_APOS |
                                 JSON_HEX_QUOT | JSON_HEX_AMP
                         ) ?>;

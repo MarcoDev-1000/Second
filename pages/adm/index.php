@@ -73,107 +73,117 @@ $_SESSION['index'] = "adm";
                 Criar agendamento
             </button>
         </section>
-        <section class="cards_cad">
-            <div class="card_cad">
-                <div class="titulo_cad">
-                    <h3>Novo</h3>
-                    <h3>setor</h3>
-                    <br>
-                    <a class="button btn_cad" href="cad_setor.php">+</a>
-                </div>
+        <section aria-labelledby="titulo_cadastros">
+            <div>
+                <h3 id="titulo_cadastros">Gerenciamento de cadastros</h3>
+                <p>Cadastre usuários, setores, salas e equipamentos,
+                    e acompanhe os registros e seus respectivos status
+                    em um só lugar.
+                </p>
                 <br>
-                <div class="infos_cad">
-                    <a href="registros.php?tipo=setores">
-                        <div class="info_cad">
-                            <p>Total de setores:</p>
-                            <span><?php echo $total_set['total_setores'] ?></span>
-                        </div>
-                    </a>
-                    <div class="info_cad">
-                        <p>Setores ativos:</p>
-                        <span><?php echo $total_set_at['total_setores_ativos'] ?></span>
-                    </div>
-                    <div class="info_cad">
-                        <p>Setores inativos:</p>
-                        <span><?php echo $total_set_ina['total_setores_inativos'] ?></span>
-                    </div>
-                </div>
             </div>
-
-            <div class="card_cad">
-                <div class="titulo_cad">
-                    <h3>Novo</h3>
-                    <h3>usuário</h3>
+            <div class="cards_cad">
+                <div class="card_cad">
+                    <div class="titulo_cad">
+                        <h3>Novo</h3>
+                        <h3>setor</h3>
+                        <br>
+                        <a class="button btn_cad" href="cad_setor.php">+</a>
+                    </div>
                     <br>
-                    <a class="button btn_cad" href="cad_usuario.php">+</a>
-                </div>
-                <br>
-                <div class="infos_cad">
-                    <a href="registros.php?tipo=usuarios">
+                    <div class="infos_cad">
+                        <a href="registros.php?tipo=setores">
+                            <div class="info_cad">
+                                <p>Total de setores:</p>
+                                <span><?php echo $total_set['total_setores'] ?></span>
+                            </div>
+                        </a>
                         <div class="info_cad">
-                            <p>Total de usuários:</p>
-                            <span><?php echo $total_usu['total_usuarios'] ?></span>
+                            <p>Setores ativos:</p>
+                            <span><?php echo $total_set_at['total_setores_ativos'] ?></span>
                         </div>
-                    </a>
-                    <div class="info_cad">
-                        <p>Usuários ativos:</p>
-                        <span><?php echo $total_usu_at['total_usuarios_ativos'] ?></span>
-                    </div>
-                    <div class="info_cad">
-                        <p>Usuários inativos:</p>
-                        <span><?php echo $total_usu_ina['total_usuarios_inativos'] ?></span>
+                        <div class="info_cad">
+                            <p>Setores inativos:</p>
+                            <span><?php echo $total_set_ina['total_setores_inativos'] ?></span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="card_cad">
-                <div class="titulo_cad">
-                    <h3>Nova</h3>
-                    <h3>sala</h3>
+                <div class="card_cad">
+                    <div class="titulo_cad">
+                        <h3>Novo</h3>
+                        <h3>usuário</h3>
+                        <br>
+                        <a class="button btn_cad" href="cad_usuario.php">+</a>
+                    </div>
                     <br>
-                    <a class="button btn_cad" href="cad_sala.php">+</a>
-                </div>
-                <br>
-                <div class="infos_cad">
-                    <a href="registros.php?tipo=salas">
+                    <div class="infos_cad">
+                        <a href="registros.php?tipo=usuarios">
+                            <div class="info_cad">
+                                <p>Total de usuários:</p>
+                                <span><?php echo $total_usu['total_usuarios'] ?></span>
+                            </div>
+                        </a>
                         <div class="info_cad">
-                            <p>Total de salas:</p>
-                            <span><?php echo $total_sala['total_salas'] ?></span>
+                            <p>Usuários ativos:</p>
+                            <span><?php echo $total_usu_at['total_usuarios_ativos'] ?></span>
                         </div>
-                    </a>
-                    <div class="info_cad">
-                        <p>Salas ativas:</p>
-                        <span><?php echo $total_sala_at['total_salas_ativas'] ?></span>
-                    </div>
-                    <div class="info_cad">
-                        <p>Salas inativas:</p>
-                        <span><?php echo $total_sala_ina['total_salas_inativas'] ?></span>
+                        <div class="info_cad">
+                            <p>Usuários inativos:</p>
+                            <span><?php echo $total_usu_ina['total_usuarios_inativos'] ?></span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="card_cad">
-                <div class="titulo_cad">
-                    <h3>Novo</h3>
-                    <h3>equipamento</h3>
-                    <br>
-                    <a class="button btn_cad" href="cad_equip.php">+</a>
-                </div>
-                <br>
-                <div class="infos_cad">
-                    <a href="registros.php?tipo=equipamentos">
-                        <div class="info_cad">
-                            <p>Total de equipamentos:</p>
-                            <span><?php echo $total_equip['total_equipamentos'] ?></span>
-                        </div>
-                    </a>
-                    <div class="info_cad">
-                        <p>Equipamentos ativos:</p>
-                        <span><?php echo $total_equip_at['total_equipamentos_ativas'] ?></span>
+                <div class="card_cad">
+                    <div class="titulo_cad">
+                        <h3>Nova</h3>
+                        <h3>sala</h3>
+                        <br>
+                        <a class="button btn_cad" href="cad_sala.php">+</a>
                     </div>
-                    <div class="info_cad">
-                        <p>Equipamentos inativos:</p>
-                        <span><?php echo $total_equip_ina['total_equipamentos_inativas'] ?></span>
+                    <br>
+                    <div class="infos_cad">
+                        <a href="registros.php?tipo=salas">
+                            <div class="info_cad">
+                                <p>Total de salas:</p>
+                                <span><?php echo $total_sala['total_salas'] ?></span>
+                            </div>
+                        </a>
+                        <div class="info_cad">
+                            <p>Salas ativas:</p>
+                            <span><?php echo $total_sala_at['total_salas_ativas'] ?></span>
+                        </div>
+                        <div class="info_cad">
+                            <p>Salas inativas:</p>
+                            <span><?php echo $total_sala_ina['total_salas_inativas'] ?></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card_cad">
+                    <div class="titulo_cad">
+                        <h3>Novo</h3>
+                        <h3>equipamento</h3>
+                        <br>
+                        <a class="button btn_cad" href="cad_equip.php">+</a>
+                    </div>
+                    <br>
+                    <div class="infos_cad">
+                        <a href="registros.php?tipo=equipamentos">
+                            <div class="info_cad">
+                                <p>Total de equipamentos:</p>
+                                <span><?php echo $total_equip['total_equipamentos'] ?></span>
+                            </div>
+                        </a>
+                        <div class="info_cad">
+                            <p>Equipamentos ativos:</p>
+                            <span><?php echo $total_equip_at['total_equipamentos_ativas'] ?></span>
+                        </div>
+                        <div class="info_cad">
+                            <p>Equipamentos inativos:</p>
+                            <span><?php echo $total_equip_ina['total_equipamentos_inativas'] ?></span>
+                        </div>
                     </div>
                 </div>
             </div>

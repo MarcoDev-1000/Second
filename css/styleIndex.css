@@ -1,9 +1,3 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 main h3 {
   margin-top: 0;
   margin-bottom: 8px;
@@ -53,10 +47,6 @@ main .agenda:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-width: 0;
-  padding: 20px;
-  border-radius: 12px;
-  background: var(--cor-fundo-section);
 }
 
 #agendamentos>div:first-child p,
