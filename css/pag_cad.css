@@ -9,3 +9,13 @@ form section div {
     flex: 0;
     padding: 10px;
 }
+
+@media (max-width: 600px) {
+    form {
+        padding: 14px;
+    }
+
+    form section {
+        padding: 10px;
+    }
+}

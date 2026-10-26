@@ -398,7 +398,7 @@ $_SESSION['index'] = 'user';
     </dialog>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
-    <script src="../../script/carrossel.js?v=<?php echo time() ?>"></script>
+    <script src="../../script/carrossel.js?v=<?= time() ?>"></script>
     <?php include("../../script/agendas.php") ?>
 
 </body>

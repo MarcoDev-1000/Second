@@ -185,7 +185,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             minlength="8"
                             pattern=".*[A-Za-z].*"
                             title="A senha deve conter pelo menos uma letra"
-                            autocomplete="new-password"
                             required>
                     </div>
 
