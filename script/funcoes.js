@@ -22,7 +22,6 @@ function closeAlert() {
   for (const alerta of alertas) {
     alerta.style.display = "none";
   }
-
   history.replaceState({}, document.title, window.location.pathname);
 }
 

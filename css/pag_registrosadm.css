@@ -339,10 +339,6 @@
         flex-direction: column;
     }
 
-    .btn_buscar {
-        width: 100%;
-    }
-
     .form_dialog {
         gap: 18px;
         padding: 18px;

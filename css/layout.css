@@ -398,6 +398,10 @@ table {
   margin-top: 10px;
 }
 
+table td {
+  min-width: 250px;
+}
+
 .table_responsiva {
   width: 100%;
   max-width: 100%;

@@ -157,6 +157,22 @@ const alertas = {
       titulo: "Senha alterada",
       msg: "Sua senha foi alterada com sucesso.",
     },
+    excluir_user: {
+      titulo: "Exclusão efetuada",
+      msg: "Usuário excluido com sucesso.",
+    },
+    excluir_setor: {
+      titulo: "Exclusão efetuada",
+      msg: "Setor excluido com sucesso.",
+    },
+    excluir_sala: {
+      titulo: "Exclusão efetuada",
+      msg: "Sala excluida com sucesso.",
+    },
+    excluir_equip: {
+      titulo: "Exclusão efetuada",
+      msg: "Equipamento excluido com sucesso.",
+    },
   },
 
   google: {

@@ -11,5 +11,5 @@ $stmt = $conn->prepare("DELETE FROM setores WHERE id_setor = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-header("Location: ../../pages/adm/registros.php?tipo=setores");
+header("Location: ../../pages/adm/registros.php?tipo=setores&sucesso=excluir_setor");
 exit;
