@@ -211,7 +211,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     </div>
                     <div>
                         <label for="andar">Andar</label>
-                        <input type="number" name="andar" id="andar" placeholder="Ex.: '1', '2'"
+                        <input type="number" name="andar" id="andar" min="1" placeholder="Ex.: '1', '2'"
                             value="<?= htmlspecialchars($andar ?? '', ENT_QUOTES, 'UTF-8') ?>" required>
                         <small>Deve conter apenas números</small>
                         <?php if (isset($msgErro_andar)) echo "<p class='msg_erro'><strong>$msgErro_andar</strong></p>" ?>

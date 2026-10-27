@@ -4,13 +4,17 @@ require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/imagens_sala.php";
 require_once __DIR__ . "/../../script/atualiza_status_agenda.php";
 
-$result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
+$result_salas = $conn->query("SELECT * FROM salas WHERE status_sala != 0  ORDER BY numero ASC");
 $salas = [];
 while ($linha = $result_salas->fetch_assoc()) {
     $salas[] = $linha;
 }
 
 $result_salas->free();
+
+$andar_sql = "SELECT MAX(andar) as max_andar FROM salas;";
+$result_andar = $conn->query($andar_sql);
+$andar = $result_andar->fetch_assoc();
 
 $imagens_salas = [];
 $result_imgs = $conn->query("SELECT id_sala, caminho FROM sala_imagens ORDER BY id_sala, ordem, id");
@@ -80,6 +84,7 @@ $_SESSION['index'] = 'user';
                 Criar agendamento
             </button>
         </section>
+
         <section id="agendamentos" aria-labelledby="titulo-agendamentos">
             <div>
                 <h3 id="titulo-agendamentos">Agendamentos</h3>
@@ -205,65 +210,110 @@ $_SESSION['index'] = 'user';
             </div>
         </section>
 
+
         <section id="salas" aria-labelledby="titulo-salas">
             <div>
-                <h3 class="titulo" id="titulo-salas">
-                    Salas deste andar
-                </h3>
-                <p>
-                    Confira as salas cadastradas antes de fazer seu agendamento.
-                </p>
+                <h3 class="titulo" id="titulo-salas">Nossas salas</h3>
+                <p>Confira as salas cadastradas antes de fazer seu agendamento.</p>
                 <hr>
             </div>
-            <br>
-            <div class="salas">
-                <?php
-                if (count($salas) > 0) {
+            <div id="andares">
+                <?php foreach (range(1, $andar['max_andar']) as $i): ?>
 
-                    foreach ($salas as $sala) {
-                        $imgs = $imagens_salas[$sala['id_sala']] ?? [];
-                        $nome_sala = htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8');
-                        $total_imgs = count($imgs);
-
-                        echo "<div class='sala'>";
-
-                        echo "<div class='carrossel' data-carrossel role='group' aria-roledescription='carrossel' aria-label='Imagens de {$nome_sala}'>";
-                        if ($total_imgs > 0) {
-                            echo "<div class='carrossel_faixa' tabindex='0'>";
-                            foreach ($imgs as $i => $caminho) {
-                                $url = htmlspecialchars(img_sala_url($caminho), ENT_QUOTES, 'UTF-8');
-                                $n = $i + 1;
-                                echo "<img class='carrossel_slide' src='{$url}' alt='{$nome_sala} - imagem {$n} de {$total_imgs}' loading='lazy' draggable='false'>";
-                            }
-                            echo "</div>";
-
-                            if ($total_imgs > 1) {
-                                echo "<button type='button' class='carrossel_btn carrossel_prev' aria-label='Imagem anterior'><i class='fa-solid fa-chevron-left'></i></button>";
-                                echo "<button type='button' class='carrossel_btn carrossel_next' aria-label='Próxima imagem'><i class='fa-solid fa-chevron-right'></i></button>";
-                                echo "<div class='carrossel_pontos'>";
-                                for ($i = 0; $i < $total_imgs; $i++) {
-                                    $n = $i + 1;
-                                    echo "<button type='button' class='carrossel_ponto' aria-label='Ir para a imagem {$n}'></button>";
-                                }
-                                echo "</div>";
-                            }
-                        } else {
-                            echo "<div class='carrossel_vazio'><i class='fa-regular fa-image'></i><span>Sem imagens</span></div>";
-                        }
-                        echo "</div>";
-
-                        echo "<h4>" . $nome_sala . "</h4>";
-
-                        echo "<p>Número: " .
-                            htmlspecialchars((string) $sala['numero'], ENT_QUOTES, 'UTF-8') .
-                            "</p>";
-
-                        echo "</div>";
-                    }
-                } else {
-                    echo "<p>Nenhuma sala cadastrada neste andar.</p>";
-                }
-                ?>
+                    <?php
+                    $salasDoAndar = array_filter(
+                        $salas,
+                        fn($sala) => (int) $sala['andar'] === (int) $i
+                    );
+                    ?>
+                    <section
+                        class="andar-salas"
+                        data-andar="<?= $i ?>"
+                        aria-labelledby="titulo-<?= $i ?>-andar">
+                        <h4 id="titulo-<?= $i ?>-andar"><?= $i ?>º andar</h4>
+                        <div class="salas">
+                            <?php if (empty($salasDoAndar)): ?>
+                                <p>Nenhuma sala cadastrada neste andar.</p>
+                            <?php else: ?>
+                                <?php foreach ($salasDoAndar as $sala): ?>
+                                    <?php
+                                    $imgs = $imagens_salas[$sala['id_sala']] ?? [];
+                                    $nomeSala = htmlspecialchars(
+                                        $sala['nome_sala'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+                                    $numeroSala = htmlspecialchars(
+                                        (string) $sala['numero'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+                                    $totalImgs = count($imgs);
+                                    ?>
+                                    <article class="sala">
+                                        <div
+                                            class="carrossel"
+                                            data-carrossel
+                                            role="group"
+                                            aria-roledescription="carrossel"
+                                            aria-label="Imagens de <?= $nomeSala ?>">
+                                            <?php if ($totalImgs > 0): ?>
+                                                <div class="carrossel_faixa" tabindex="0">
+                                                    <?php foreach ($imgs as $indiceImagem => $caminho): ?>
+                                                        <?php
+                                                        $url = htmlspecialchars(
+                                                            img_sala_url($caminho),
+                                                            ENT_QUOTES,
+                                                            'UTF-8'
+                                                        );
+                                                        $numeroImagem = $indiceImagem + 1;
+                                                        ?>
+                                                        <img
+                                                            class="carrossel_slide"
+                                                            src="<?= $url ?>"
+                                                            alt="<?= $nomeSala ?> - imagem <?= $numeroImagem ?> de <?= $totalImgs ?>"
+                                                            loading="lazy"
+                                                            draggable="false">
+                                                    <?php endforeach; ?>
+                                                </div>
+                                                <?php if ($totalImgs > 1): ?>
+                                                    <button
+                                                        type="button"
+                                                        class="carrossel_btn carrossel_prev"
+                                                        aria-label="Imagem anterior">
+                                                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="carrossel_btn carrossel_next"
+                                                        aria-label="Próxima imagem">
+                                                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                                    </button>
+                                                    <div class="carrossel_pontos">
+                                                        <?php for ($indicePonto = 0; $indicePonto < $totalImgs; $indicePonto++): ?>
+                                                            <?php $numeroImagem = $indicePonto + 1; ?>
+                                                            <button
+                                                                type="button"
+                                                                class="carrossel_ponto"
+                                                                aria-label="Ir para a imagem <?= $numeroImagem ?>"></button>
+                                                        <?php endfor; ?>
+                                                    </div>
+                                                <?php endif; ?>
+                                            <?php else: ?>
+                                                <div class="carrossel_vazio">
+                                                    <i class="fa-regular fa-image" aria-hidden="true"></i>
+                                                    <span>Sem imagens</span>
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+                                        <h5><?= $nomeSala ?></h5>
+                                        <p>Número: <?= $numeroSala ?></p>
+                                    </article>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </div>
+                    </section>
+                <?php endforeach; ?>
             </div>
         </section>
     </main>

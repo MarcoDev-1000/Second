@@ -161,20 +161,27 @@ main .agenda:focus-visible {
   border-top: 1px solid #dedede;
 }
 
+#andares {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .salas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  display: flex;
   gap: 16px;
   width: 100%;
   min-width: 0;
   padding: 0;
   background: transparent;
   box-shadow: none;
+  overflow-x: auto;
 }
 
 .sala {
   width: 100%;
-  min-width: 0;
+  min-width: 200px;
+  max-width: 350px;
   padding: 16px;
   border: 1px solid #e1dbea;
   border-radius: 10px;

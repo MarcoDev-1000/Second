@@ -59,9 +59,9 @@ $config = [
         'titulo' => 'Salas',
         'cadastroLabel' => 'Sala',
         'placeholder' => 'Nome, número ou descrição',
-        'colunas' => ['Sala', 'Capacidade', 'Descrição', 'Andar', 'Ações'],
+        'colunas' => ['Sala', 'Capacidade', 'Descrição', 'Andar', 'Status', 'Ações'],
         'consulta' => "
-            SELECT id_sala AS id, nome_sala AS nome, numero, andar, capacidade, descricao
+            SELECT id_sala AS id, nome_sala AS nome, numero, andar, capacidade, descricao, status_sala AS status
             FROM salas
             WHERE nome_sala LIKE ? OR CAST(numero AS CHAR) LIKE ? OR descricao LIKE ?
             ORDER BY nome_sala
@@ -143,11 +143,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
                 $andar = (int)trim($_POST['andar'] ?? 0);
                 $capacidade = filter_input(INPUT_POST, 'capacidade', FILTER_VALIDATE_INT);
                 $descricao = trim($_POST['descricao'] ?? '');
-                if ($nome === '' || $numero === 0 || $andar < 0 || $capacidade === false || $capacidade === null || $capacidade < 0) {
+                $status = filter_input(INPUT_POST, 'status', FILTER_VALIDATE_INT);
+
+                if ($nome === '' || $numero === 0 || $andar < 0 || $capacidade === false || $capacidade === null || $capacidade < 0 || !in_array($status, [0, 1], true)) {
                     redirecionarComMensagem($tipo, "erro", 'camp_sala');
                 }
-                $stmtUpdate = $conn->prepare('UPDATE salas SET nome_sala = ?, numero = ?, andar = ?, capacidade = ?, descricao = ? WHERE id_sala = ?');
-                $stmtUpdate->bind_param('siiisi', $nome, $numero, $andar, $capacidade, $descricao, $id);
+                $stmtUpdate = $conn->prepare('UPDATE salas SET nome_sala = ?, numero = ?, andar = ?, capacidade = ?, descricao = ?, status_sala = ? WHERE id_sala = ?');
+                $stmtUpdate->bind_param('siiisii', $nome, $numero, $andar, $capacidade, $descricao, $status, $id);
                 break;
 
             case 'equipamentos':
@@ -234,6 +236,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
             echo '<td>' . e($registro['capacidade']) . '</td>';
             echo '<td>' . e($registro['descricao']) . '</td>';
             echo '<td>' . e($registro['andar']) . '</td>';
+            renderizarStatus($registro['status'], 'Ativo', 'Inativo');
             break;
         case 'equipamentos':
             echo '<td><strong>' . e($registro['nome']) . '</strong><br><small>' . e($registro['especificacoes']) . '</small></td>';
@@ -257,7 +260,8 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
             'numero' => $registro['numero'],
             'capacidade' => $registro['capacidade'],
             'andar' => $registro['andar'],
-            'descricao' => $registro['descricao']
+            'descricao' => $registro['descricao'],
+            'status' => $registro['status']
         ],
         'equipamentos' => [
             'nome' => $registro['nome'],
@@ -306,7 +310,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
             </a>
         </section>
 
-        <div class="gerenciar_nav" role="navigation" aria-label="Categorias de cadastro">
+        <section class="gerenciar_nav" role="navigation" aria-label="Categorias de cadastro">
             <?php
             $icones = ['usuarios' => 'fa-users', 'setores' => 'fa-building', 'salas' => 'fa-door-open', 'equipamentos' => 'fa-desktop'];
             foreach ($tiposPermitidos as $categoria):
@@ -317,7 +321,7 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
                     <?= e($config[$categoria]['titulo']) ?>
                 </a>
             <?php endforeach; ?>
-        </div>
+        </section>
 
         <section class="gerenciar_conteudo">
             <div class="gerenciar_titulo">
@@ -516,6 +520,19 @@ function renderizarLinha(string $tipo, array $registro, array $pagina): void
                         type: 'textarea',
                         required: false,
                         max: 255
+                    },
+                    {
+                        name: 'status',
+                        label: 'Status',
+                        type: 'select',
+                        required: true,
+                        options: [{
+                            value: 1,
+                            label: 'Ativo'
+                        }, {
+                            value: 0,
+                            label: 'Inativo'
+                        }]
                     }
                 ],
                 equipamentos: [{

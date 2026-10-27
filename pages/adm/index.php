@@ -22,7 +22,7 @@ $total_equip = $conn->query("SELECT COUNT(*) AS total_equipamentos FROM equipame
 $total_equip_at = $conn->query("SELECT COUNT(*) AS total_equipamentos_ativas FROM equipamentos WHERE status_equip = 1")->fetch_assoc();
 $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas FROM equipamentos WHERE status_equip = 0")->fetch_assoc();
 
-$result_salas = $conn->query("SELECT * FROM salas ORDER BY numero ASC");
+$result_salas = $conn->query("SELECT * FROM salas WHERE status_sala != 0 ORDER BY numero ASC");
 $salas = [];
 while ($linha = $result_salas->fetch_assoc()) {
     $salas[] = $linha;
