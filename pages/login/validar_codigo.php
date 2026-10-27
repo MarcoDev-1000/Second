@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
 <body>
     <section>
-        <img class="logo" src="../../img/logofirjan.ico" alt="Logo da firjan">
+        <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
         <div>
             <h2>Digite o código</h2>
             <br>

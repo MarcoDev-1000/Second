@@ -17,3 +17,6 @@ if (session_status() == PHP_SESSION_NONE) {
 } */
 
 /* require_once __DIR__ . "/tempo_sessao.php"; */
+
+require_once __DIR__ . "/atualiza_status_agenda.php";
+require_once __DIR__ . "/atualizar_status_sala.php";

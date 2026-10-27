@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . "/conexao.php";
+
 $sql_up_stats = "
     UPDATE agenda
     SET status = CASE

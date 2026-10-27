@@ -3,8 +3,6 @@
 
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
-require_once __DIR__ . "/../../script/atualiza_status_agenda.php";
-
 
 $total_set = $conn->query("SELECT COUNT(*) AS total_setores FROM setores")->fetch_assoc();
 $total_set_at = $conn->query("SELECT COUNT(*) AS total_setores_ativos FROM setores WHERE status_set = 1")->fetch_assoc();

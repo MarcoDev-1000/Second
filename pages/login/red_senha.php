@@ -25,7 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['nome'] = $row['nome'];
             $_SESSION['email'] = $row['email'];
 
-            require_once __DIR__ . "/../../script/envio_codigo.php";
+            require_once __DIR__ . "/../../script/mail/redefinir_senha.php";
 
             header("Location: validar_codigo.php");
             exit;

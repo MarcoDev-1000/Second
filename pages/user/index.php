@@ -2,7 +2,7 @@
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/imagens_sala.php";
-require_once __DIR__ . "/../../script/atualiza_status_agenda.php";
+
 
 $result_salas = $conn->query("SELECT * FROM salas WHERE status_sala != 0  ORDER BY numero ASC");
 $salas = [];
