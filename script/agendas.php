@@ -10,7 +10,7 @@
     const modal = document.getElementById("modal_list_event");
     const formulario = document.querySelector(".info_agendamento");
     const idAgendaInput = document.getElementById("id_agenda");
-    const btnEditar = document.getElementById("btn_editar");
+    /* const btnEditar = document.getElementById("btn_editar"); */
     const btnExcluir = document.getElementById("btn_excluir");
     const idUsuarioLogado = <?= json_encode((int)($_SESSION['id_usuario'] ?? 0)) ?>;
     agendas.forEach(function(agenda) {
@@ -31,7 +31,7 @@
             document.getElementById("info_usuario").textContent = agenda.dataset.usuario;
             document.getElementById("info_email").textContent = agenda.dataset.email;
             const ehCriador = idCriador === idUsuarioLogado;
-            btnEditar.style.display = ehCriador ? "inline-block" : "none";
+            /* btnEditar.style.display = ehCriador ? "inline-block" : "none"; */
             btnExcluir.style.display = ehCriador ? "inline-block" : "none";
             modal.showModal();
         });
