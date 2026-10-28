@@ -11,7 +11,7 @@ if (isset($_SESSION['ultimo_acesso'])) {
     if ($tempo_inativo > $tempo_maximo) {
         session_unset();
         session_destroy();
-        header("Location: login.php?msg=sessao_expirada");
+        header("Location: ../login/login.php?msg=sessao_expirada");
         exit();
     }
 }

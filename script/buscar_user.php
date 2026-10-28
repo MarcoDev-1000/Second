@@ -18,7 +18,7 @@ if (!$u = $result->fetch_assoc()) {
     header("Location: ../login/login.php?erro=entrar");
     exit;
 }
-if ($u['status'] === 0) {
+if ((int)$u['status'] === 0) {
     header("Location: ../login/login.php?erro=status_conta");
     exit;
 }

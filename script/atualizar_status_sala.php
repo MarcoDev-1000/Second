@@ -1,38 +1,63 @@
 <?php
 
-require_once __DIR__ . '/conexao.php';
+require_once __DIR__ . "/conexao.php";
+require_once __DIR__ . "/mail/aviso_cancelar_agenda.php";
 
-$status_agenda = [
-    1 => "Agendado",
-    2 => "Em andamento",
-    3 => "Concluido",
-    4 => "Cancelado",
-];
+$status_cancelado = "Cancelado";
 
-$sqlSala = "SELECT a.id_agenda, s.status_sala, u.email
-                FROM agenda a
-                INNER JOIN salas s
-                ON a.id_sala = s.id_sala
-                INNER JOIN usuarios u
-                ON u.id_usuario = a.id_usuario
-                WHERE status_sala = 0";
-$result = $conn->query($sqlSala);
+$sqlSala = "
+    SELECT
+        a.id_agenda,
+        a.data_ini,
+        a.data_fim,
+        s.status_sala,
+        u.email
+    FROM agenda a
+    INNER JOIN salas s
+        ON a.id_sala = s.id_sala
+    INNER JOIN usuarios u
+        ON u.id_usuario = a.id_usuario
+    WHERE s.status_sala = 0
+      AND a.data_ini > NOW()
+      AND a.status <> ?
+";
 
-if ($result->num_rows > 0) {
-    $sala = $result->fetch_assoc();
-    extract($sala);
-    $result->free();
+$stmt = $conn->prepare($sqlSala);
+$stmt->bind_param("s", $status_cancelado);
+$stmt->execute();
 
-    if ((int)$status_sala == 0) {
-        $UpAgenda = "UPDATE agenda
-                     SET status = ?
-                     WHERE id_agenda = ?";
-        $stmtUp = $conn->prepare($UpAgenda);
-        $stmtUp->bind_param("si", $status_agenda[4], $id_agenda);
-        if ($stmtUp->execute()) {
-            $_SESSION['destinatario'] = $email;
-            $_SESSION['id_agenda'] = $id_agenda;
-            require_once __DIR__ . "/mail/aviso_cancelar_agenda.php";
-        }
+$result = $stmt->get_result();
+
+while ($agenda = $result->fetch_assoc()) {
+
+    $id_agenda = (int) $agenda['id_agenda'];
+    $email = $agenda['email'];
+
+    $sqlUpdate = "
+        UPDATE agenda
+        SET status = ?
+        WHERE id_agenda = ?
+          AND status <> ?
+    ";
+
+    $stmtUpdate = $conn->prepare($sqlUpdate);
+
+    $stmtUpdate->bind_param(
+        "sis",
+        $status_cancelado,
+        $id_agenda,
+        $status_cancelado
+    );
+
+    if ($stmtUpdate->execute() && $stmtUpdate->affected_rows > 0) {
+
+        $enviado = enviarAvisoCancelamento(
+            $agenda['email'],
+            $agenda['nome']
+        );
     }
+
+    $stmtUpdate->close();
 }
+
+$stmt->close();

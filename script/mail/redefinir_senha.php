@@ -28,8 +28,6 @@ use PHPMailer\PHPMailer\Exception;
 $mail = new PHPMailer(true);
 
 try {
-
-    // Configuração do servidor SMTP
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';
     $mail->SMTPAuth   = true;
@@ -38,18 +36,18 @@ try {
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port       = 587;
 
-    // Remetente
+    $mail->CharSet = 'UTF-8';
+    $mail->Encoding = 'base64';
+
     $mail->setFrom(
         'secondfirjan@gmail.com',
         'Second Firjan'
     );
 
-    // Destinatário
     $mail->addAddress(
         $email
     );
 
-    // Conteúdo
     $mail->isHTML(true);
 
     $mail->Subject = 'Recuperação de senha';
@@ -71,6 +69,12 @@ try {
     </html>
     ";
 
+    $mail->AltBody =
+        "Olá, {$nome}!\n\n" .
+        "Seu código de recuperação é: {$codigo}.\n" .
+        "Ele é valido por 10 minutos";
+
+    $mail->SMTPDebug = 0;
     $mail->send();
 } catch (Exception $e) {
 

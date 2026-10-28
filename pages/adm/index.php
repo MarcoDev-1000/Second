@@ -31,7 +31,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
                                 ON u.id_usuario = a.id_usuario
-                                WHERE a.status != 'Concluido'
+                                WHERE a.status <> 'Concluido'
                                 ORDER BY data_ini ASC");
 
 $_SESSION['index'] = "adm";

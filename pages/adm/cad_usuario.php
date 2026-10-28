@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/mail/cadastro_usuario_novo.php";
 
 $adm = 0;
 $id_setor = 0;
@@ -12,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id_setor = trim($_POST["id_setor"]) ?? 0;
     $adm = trim($_POST["adm"]) ?? 0;
     $senha = trim($_POST["senha"]) ?? '';
-
+    $via_email = (int)$_POST['enviar_email'] ?? 0;
 
     $sqlCheckSet = "SELECT id_setor FROM setores WHERE id_setor = ?";
     $stmtCheckSet = $conn->prepare($sqlCheckSet);
@@ -63,6 +64,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (isset($stmt) && $stmt && $stmt->execute()) {
+        if ((int)$via_email == 1) {
+            $enviado = enviarAvisoNovoUsuario($email, $nome, $senha);
+        }
         header("Location: cad_usuario.php?sucesso=cad");
         exit;
     } else {
@@ -190,6 +194,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                     <input type="hidden" name="status">
 
+                </section>
+
+                <section>
+                    <label for="enviar_email">Você deseja que o usuário a ser cadastrado seja informado via email sobre o seu cadastro?</label>
+                    <select name="enviar_email" id="enviar_email">
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
                 </section>
 
                 <?php if (isset($msgErro)): ?>

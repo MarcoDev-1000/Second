@@ -1,77 +1,74 @@
+
 <?php
-
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
-
-require_once __DIR__ . "/../conexao.php";
-
-$email = $_SESSION['destinatario'];
-$nome = $_SESSION['nome'] ?? 'Usuário';
-$id_agenda = $_SESSION['id_agenda'];
-
-$sql_agenda = "SELECT * FROM agenda WHERE id_agenda = ?";
-$stmt_agenda = $conn->prepare($sql_agenda);
-$stmt_agenda->bind_param("i", $id_agenda);
-$stmt_agenda->execute();
-$result = $stmt_agenda->get_result();
-$agenda = $result->fetch_assoc();
-
-function html(string $text)
-{
-    return htmlspecialchars((string)$text, ENT_QUOTES, "UTF-8");
-}
-
-require '../../vendor/autoload.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-$mail = new PHPMailer(true);
+require_once __DIR__ . "/../../vendor/autoload.php";
 
-try {
+function enviarAvisoCancelamento(string $email, string $nome): bool
+{
+    $mail = new PHPMailer(true);
 
-    // Configuração do servidor SMTP
-    $mail->isSMTP();
-    $mail->Host       = 'smtp.gmail.com';
-    $mail->SMTPAuth   = true;
-    $mail->Username   = $_ENV['MAIL_USERNAME'];
-    $mail->Password   = $_ENV['MAIL_PASSWORD'];
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    $mail->Port       = 587;
+    try {
+        $mail->isSMTP();
+        $mail->Host = 'smtp.gmail.com';
+        $mail->SMTPAuth = true;
+        $mail->Username = $_ENV['MAIL_USERNAME'];
+        $mail->Password = $_ENV['MAIL_PASSWORD'];
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port = 587;
 
-    // Remetente
-    $mail->setFrom(
-        'secondfirjan@gmail.com',
-        'Second Firjan'
-    );
+        $mail->Timeout = 5;
 
-    // Destinatário
-    $mail->addAddress(
-        $email
-    );
+        $mail->CharSet = 'UTF-8';
+        $mail->Encoding = 'base64';
 
-    // Conteúdo
-    $mail->isHTML(true);
+        $mail->setFrom(
+            'secondfirjan@gmail.com',
+            'Second Firjan'
+        );
 
-    $mail->Subject = 'Recuperação de senha';
+        $mail->addAddress($email);
 
-    $mail->Body = "
-    <!DOCTYPE html>
-    <html lang='pt-br'>
-    <head>
-        <meta charset='UTF-8'>
-        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-    </head>
-    <body>
-        <h1>Aviso de agenda cancelada</h1>
-        <p>Olá, " . html($nome) . "!</p>
-        <p>Informamos que uma de suas agendas foi cancelada</p>
-        <p>Entre em contato com o seu administrador para saber mais</p> 
-    </body>
-    </html>
-    ";
+        $nomeSeguro = htmlspecialchars(
+            $nome,
+            ENT_QUOTES,
+            'UTF-8'
+        );
 
-    $mail->send();
-} catch (Exception $e) {
+        $mail->isHTML(true);
+        $mail->Subject = 'Aviso de cancelamento de agenda';
+
+        $mail->Body = "
+            <!DOCTYPE html>
+            <html lang='pt-br'>
+            <head>
+                <meta charset='UTF-8'>
+                <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+            </head>
+            <body>
+                <h1>Aviso de agenda cancelada</h1>
+                <p>Olá, {$nomeSeguro}!</p>
+                <p>Informamos que uma de suas agendas foi cancelada
+                   porque a sala reservada está inativa.</p>
+                <p>Entre em contato com o administrador para obter mais informações.</p>
+            </body>
+            </html>
+        ";
+
+        $mail->AltBody =
+            "Olá, {$nome}!\n\n" .
+            "Sua agenda foi cancelada porque a sala reservada está inativa.\n" .
+            "Entre em contato com o administrador para obter mais informações.";
+
+        $mail->SMTPDebug = 0;
+        $mail->send();
+
+        return true;
+    } catch (Exception $e) {
+        error_log('Falha ao enviar aviso de cancelamento: ' . $mail->ErrorInfo);
+
+        return false;
+    }
 }
