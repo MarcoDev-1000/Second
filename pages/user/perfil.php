@@ -50,7 +50,7 @@ $_SESSION['index'] = 'user';
 
 <body>
     <?php include("../../includes/header.php"); ?>
-    <?php include("../../includes/nav_adm.php"); ?>
+    <?php include("../../includes/nav_user.php"); ?>
     <main>
         <section class="header">
             <div class="cumprimento">
