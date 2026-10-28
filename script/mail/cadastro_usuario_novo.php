@@ -50,7 +50,7 @@ function enviarAvisoNovoUsuario(string $email, string $nome, string $senha): boo
             <body>
                 <h1>Aviso de cadastro no nosso sistema de agendamentos</h1>
                 <p>Olá, {$nomeSeguro}!</p>
-                <p>Informamos que você foi cadastrado no Sistema de agendamento de salas e laborátórios Senai.</p>
+                <p>Informamos que você foi cadastrado no Sistema de agendamento de salas e laboratórios Senai.</p>
                 <p>Seu acesso é:</p>
                 <h2>Email: {$email}</h2>
                 <h3>Senha: {$senha}</h3>
