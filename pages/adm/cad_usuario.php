@@ -13,6 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id_setor = trim($_POST["id_setor"]) ?? 0;
     $adm = trim($_POST["adm"]) ?? 0;
     $senha = trim($_POST["senha"]) ?? '';
+    $trocar_senha = 1;
     $via_email = (int)$_POST['enviar_email'] ?? 0;
 
     $sqlCheckSet = "SELECT id_setor FROM setores WHERE id_setor = ?";
@@ -56,11 +57,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-    $sql = "INSERT INTO usuarios (nome, email, id_setor, adm_permissao, senha)
-            VALUES(?,?,?,?,?)";
+    $sql = "INSERT INTO usuarios
+        (nome, email, id_setor, adm_permissao ,senha, trocar_senha)
+        VALUES (?, ?, ?, ?, ?, ?)";
     $stmt = $conn->prepare($sql);
     if ($stmt) {
-        $stmt->bind_param("ssiis", $nome, $email, $id_setor, $adm, $senhaHash);
+        $stmt->bind_param("ssiisi", $nome, $email, $id_setor, $adm, $senhaHash, $trocar_senha);
     }
 
     if (isset($stmt) && $stmt && $stmt->execute()) {

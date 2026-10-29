@@ -16,6 +16,14 @@ if ($_SESSION['adm_permissao'] != 1) {
     exit;
 }
 
+if (
+    isset($_SESSION['trocar_senha']) &&
+    $_SESSION['trocar_senha'] === true
+) {
+    header("Location: ../user/alterar_senha.php");
+    exit;
+}
+
 require_once __DIR__ . "/tempo_sessao.php";
 
 require_once __DIR__ . "/atualiza_status_agenda.php";

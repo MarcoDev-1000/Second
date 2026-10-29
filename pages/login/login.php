@@ -10,15 +10,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = $_POST['email'] ?? '';
     $senha = $_POST['senha'] ?? '';
 
-    $sql = "SELECT u.id_usuario, u.nome, u.senha, u.adm_permissao, s.nome_set FROM usuarios u
-            inner join setores s on u.id_setor = s.id_setor
-            WHERE u.email = ?";
+    $sql = "SELECT id_usuario, nome, senha, adm_permissao, trocar_senha FROM usuarios
+            WHERE email = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("s", $email);
     $stmt->execute();
     $result = $stmt->get_result();
     if ($row = $result->fetch_assoc()) {
         if (password_verify($senha, $row['senha'])) {
+
+            if ((int)$row['trocar_senha'] === 1) {
+                $_SESSION['trocar_senha'] = true;
+
+                header("Location: ../user/alterar_senha.php");
+                exit;
+            }
+
             if ((int)$row['adm_permissao'] === 1) {
                 $_SESSION['id_usuario'] = $row['id_usuario'] ?? null;
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
