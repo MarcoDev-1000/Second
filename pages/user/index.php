@@ -441,7 +441,7 @@ $_SESSION['index'] = 'user';
             <input type="hidden" name="id_agenda" id="id_agenda" value="">
             <div class="box_button">
                 <button type="button" class="vermelho" id="btn_fechar" onclick="document.getElementById('modal_list_event').close()">Fechar</button>
-                <button type="button" class="amarelo" id="btn_editar" style="display: none;">Editar</button>
+                <!-- <button type="button" class="amarelo" id="btn_editar" style="display: none;">Editar</button> -->
                 <button type="button" class="ver_forte" id="btn_excluir" style="display: none;">Excluir</button>
             </div>
         </form>

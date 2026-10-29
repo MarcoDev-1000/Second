@@ -612,7 +612,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
 
                                 <tr>
                                     <td><?php echo h($evento['titulo_agenda']); ?></td>
-                                    <td><?php echo h($sala['nome_sala']) . " - " . h($sala['numero']); ?></td>
+                                    <td><?php echo h($evento['nome_sala']) . " - " . h($evento['numero']); ?></td>
                                     <td><?php echo h($evento['responsavel']); ?></td>
                                     <td>
                                         <?php echo date('d/m/Y H:i', strtotime($evento['data_ini'])); ?>

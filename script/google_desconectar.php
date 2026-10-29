@@ -40,7 +40,7 @@ $resultado = $stmt->get_result();
 $conta = $resultado->fetch_assoc();
 $stmt->close();
 if (!$conta) {
-    header("Location: ../pages/user/index.php?google=ja_desconectado");
+    header("Location: ../pages/{$location}/index.php?google=ja_desconectado");
     exit;
 }
 $revogacao_ok = false;
@@ -67,10 +67,12 @@ $stmt->bind_param("i", $id_usuario);
 $stmt->execute();
 $stmt->close();
 unset($_SESSION['google_oauth_state']);
+
+$location = $_SESSION['index'];
 if ($revogacao_ok) {
-    header("Location: ../pages/user/index.php?google=desconectado");
+    header("Location: ../pages/{$location}/index.php?google=desconectado");
 } else {
-    header("Location: ../pages/user/index.php?google=desconectado_local");
+    header("Location: ../pages/{$location}/index.php?google=desconectado_local");
 }
 
 exit;

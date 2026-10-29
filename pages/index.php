@@ -7,8 +7,7 @@
     <meta name="author" content="João Vitor, Iago, Marco Aurélio, Thally, Raphael">
     <meta name="keywords" content="Second, agendamento, salas, laboratórios, instituições, escola, gerenciamento">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <?php include("../includes/style.php") ?>
-    <link rel="stylesheet" href="../css/pag_inicioindex.css">
+    <link rel="stylesheet" href="../css/pag_inicioindex.css?v<?= time() ?>">
     <title>Second - Agendamento de salas</title>
 </head>
 
