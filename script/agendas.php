@@ -37,10 +37,10 @@
         });
     });
 
-    btnEditar.addEventListener("click", function() {
+   /*  btnEditar.addEventListener("click", function() {
         const idAgenda = idAgendaInput.value;
         window.location.href = "../../script/edit/editar_agenda.php?id=" + encodeURIComponent(idAgenda);
-    });
+    }) */;
 
     btnExcluir.addEventListener("click", function() {
         const idAgenda = idAgendaInput.value;
