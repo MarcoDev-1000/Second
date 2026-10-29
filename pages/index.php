@@ -21,12 +21,12 @@
                 <small>Cada segundo conta</small>
             </div>
         </div>
-        <nav>
+        <div>
             <a href="#sobre">Sobre nós</a>
             <a href="#recursos">Recursos</a>
             <a href="#contato">Contato</a>
             <a href="login/login.php" class="btn-login">Entrar</a>
-        </nav>
+        </div>
     </header>
     <main>
         <section class="hero">
