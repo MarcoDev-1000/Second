@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . "/../../script/verifica_login.php";
+require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -68,12 +68,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div>
                         <label for="categ">Categoria</label>
                         <input type="text" name="categ" id="categ" placeholder="Ex.: 'Eletrônico'" required>
-                        <?php if (isset($msgErro_categ)) echo "<p class='msg_erro'><strong>$msgErro_num</strong></p>" ?>
+                        <?php if (isset($msgErro_categ)) echo "<p class='msg_erro'><strong>$msgErro_categ</strong></p>" ?>
                     </div>
                     <div>
                         <label for="espec">Especificações:</label>
                         <textarea name="espec" id="espec" rows="4" cols="50" placeholder="Escreva as especificações e/ou propriedades do equipamento"></textarea>
-                        <?php if (isset($msgErro_espec)) echo "<p class='msg_erro'><strong>$msgErro_cap</strong></p>" ?>
+                        <?php if (isset($msgErro_espec)) echo "<p class='msg_erro'><strong>$msgErro_espec</strong></p>" ?>
                     </div>
                     <?php if (isset($msgOk)) echo "<p class='msg_ok'><strong>$msgOk</strong></p>" ?>
                     <div class="box_button">

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../../script/verifica_login.php";
+require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/imagens_sala.php";
 

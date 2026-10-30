@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/imagens_perfil.php";
 
 $sql = "SELECT u.nome,
                s.nome_set,
@@ -32,6 +33,49 @@ if ($usuario['adm_permissao'] == 1) {
     $color_adm = 'status vermelho';
     $usuario['adm_permissao'] = 'Não';
 }
+
+// Identifica o usuário pela sessão, nunca pelo ID enviado pelo formulário.
+$idUsuario = (int) $_SESSION['id_usuario'];
+
+if (empty($_SESSION['csrf_perfil'])) {
+    $_SESSION['csrf_perfil'] = bin2hex(random_bytes(32));
+}
+
+$mensagem = "";
+$tipoMensagem = "";
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (!hash_equals($_SESSION['csrf_perfil'], $token)) {
+        $mensagem = "Solicitação inválida. Atualize a página e tente novamente.";
+        $tipoMensagem = "erro";
+    } elseif (isset($_POST['alterar_foto'])) {
+
+        $resultado = img_perfil_salvar(
+            $conn,
+            $idUsuario,
+            $_FILES['foto_perfil'] ?? []
+        );
+
+        $mensagem = $resultado['mensagem'];
+        $tipoMensagem = $resultado['sucesso'] ? "sucesso" : "erro";
+    } elseif (isset($_POST['remover_foto'])) {
+
+        $resultado = img_perfil_remover($conn, $idUsuario);
+
+        $mensagem = $resultado['mensagem'];
+        $tipoMensagem = $resultado['sucesso'] ? "sucesso" : "erro";
+    }
+}
+
+$stmt = $conn->prepare('SELECT foto_perfil FROM usuarios WHERE id_usuario = ?');
+$stmt->bind_param('i', $idUsuario);
+$stmt->execute();
+$stmt->bind_result($fotoPerfil);
+$stmt->fetch();
+$stmt->close();
 
 $_SESSION['index'] = 'user';
 
@@ -164,7 +208,52 @@ $_SESSION['index'] = 'user';
                 <div class="perfil-content">
                     <h4 class="perfil-section-title">Editar perfil</h4>
                     <p>Atualize suas informações pessoais abaixo.</p>
+                    <br>
+                    <div class="perfil-foto">
+                        <img
+                            src="<?= htmlspecialchars(img_perfil_url($fotoPerfil), ENT_QUOTES, 'UTF-8') ?>"
+                            alt="Foto de perfil">
 
+                        <form method="POST" enctype="multipart/form-data">
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="<?= htmlspecialchars($_SESSION['csrf_perfil'], ENT_QUOTES, 'UTF-8') ?>">
+
+                            <label for="foto_perfil">Escolher nova foto</label>
+
+                            <input
+                                type="file"
+                                name="foto_perfil"
+                                id="foto_perfil"
+                                accept="image/jpeg,image/png,image/webp"
+                                required>
+
+                            <button type="submit" class="verde" name="alterar_foto">
+                                Alterar foto
+                            </button>
+                        </form>
+
+                        <?php if (!empty($fotoPerfil)): ?>
+                            <form method="POST" onsubmit="return confirm('Deseja realmente remover sua foto de perfil?');">
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="<?= htmlspecialchars($_SESSION['csrf_perfil'], ENT_QUOTES, 'UTF-8') ?>">
+
+                                <button type="submit" class="vermelho" name="remover_foto">
+                                    Remover foto
+                                </button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
+
+                    <?php if (!empty($mensagem)): ?>
+                        <p class="<?= htmlspecialchars($tipoMensagem) ?>">
+                            <?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?>
+                        </p>
+                    <?php endif; ?>
+                    <br><br>
                     <form action="editar_perfil.php" method="POST">
                         <div class="perfil-info">
 

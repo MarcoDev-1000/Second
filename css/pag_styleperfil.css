@@ -18,7 +18,9 @@
     justify-content: center;
     flex-shrink: 0;
     min-width: 82px;
+    max-width: 82px;
     height: 82px;
+    object-fit: cover;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.16);
     border: 2px solid rgba(255, 255, 255, 0.65);
@@ -108,22 +110,24 @@
     outline-offset: 3px;
 }
 
-.perfil-button-primary {
-    color: #fff;
-    background: #1d1890;
-    box-shadow: 0 3px 8px rgba(35, 105, 166, 0.15);
+.perfil-foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
 }
 
-.perfil-button-primary:hover {
-    background: #6f6bb4;
+.perfil-foto img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ddd;
 }
 
-.perfil-button-secondary {
-    color: #24435e;
-    background: #fff;
-    border: 1px solid #cbd7e2;
-}
-
-.perfil-button-secondary:hover {
-    background: #edf3f8;
+.perfil-foto form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }

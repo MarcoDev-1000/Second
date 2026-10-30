@@ -8,7 +8,7 @@ if (
     !isset($_SESSION['trocar_senha']) ||
     $_SESSION['trocar_senha'] !== true
 ) {
-    header("Location: ../login/login.php");
+    header("Location: login.php");
     exit;
 }
 
@@ -16,8 +16,10 @@ require_once __DIR__ . "/../../script/conexao.php";
 $erro = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $idUsuario = (int)$_SESSION["id_usuario"];
     $senha = $_POST["senha"] ?? "";
     $confirmarSenha = $_POST["confirmar_senha"] ?? "";
+    $trocar_senha = 0;
 
     if (empty($senha) || empty($confirmarSenha)) {
         $erro = "Preencha todos os campos.";
@@ -26,19 +28,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif ($senha !== $confirmarSenha) {
         $erro = "As senhas não coincidem.";
     } else {
-        $idUsuario = (int) $_SESSION["id_usuario"];
         $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
         $sql = "UPDATE usuarios
-                SET senha = ?, trocar_senha = 0
+                SET senha = ?, trocar_senha = ?
                 WHERE id_usuario = ?";
 
         $stmt = $conn->prepare($sql);
-        $stmt->bind_param("si", $senhaHash, $idUsuario);
+        $stmt->bind_param("sii", $senhaHash, $trocar_senha, $idUsuario);
 
         if ($stmt->execute()) {
             unset($_SESSION["trocar_senha"]);
-            header("Location: ../user/index.php");
+            unset($_SESSION["id_usuario"]);
+            header("Location: login.php?sucesso=senha_alterada");
             exit;
         } else {
             $erro = "Não foi possível atualizar a senha. Tente novamente.";
@@ -73,11 +75,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <form action="" method="POST">
             <p>Alteração de senha</p>
             <br>
-            <?php if (!empty($erro)): ?>
-                <p class="mensagem-erro">
-                    <?= htmlspecialchars($erro, ENT_QUOTES, "UTF-8") ?>
-                </p>
-            <?php endif; ?>
             <div class="box_input">
                 <i class="fa-solid fa-user-lock"></i>
                 <input
@@ -105,6 +102,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 Evite utilizar senhas que você já usa em outros serviços.
             </small>
             <br>
+            <?php if (!empty($erro)): ?>
+                <p class="msg_erro">
+                    <strong>
+                        <?= htmlspecialchars($erro, ENT_QUOTES, "UTF-8") ?>
+                    </strong>
+                </p>
+            <?php endif; ?>
             <br>
             <button type="submit">Salvar nova senha</button>
         </form>

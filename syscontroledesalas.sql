@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
    `adm_permissao` tinyint(1) NOT NULL,
    `senha` varchar(255) NOT NULL,
    `trocar_senha` TINYINT(1) NOT NULL DEFAULT 0;
+   `foto_perfil` VARCHAR(255) DEFAULT NULL;
    `status` tinyint(1) DEFAULT '1',
    CONSTRAINT `usuarios_ibfk_1` FOREIGN KEY(`id_setor`) REFERENCES `setores` (`id_setor`) ON DELETE CASCADE
  ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

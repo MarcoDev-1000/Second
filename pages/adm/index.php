@@ -1,7 +1,7 @@
 <?php
 
 
-require_once __DIR__ . "/../../script/verifica_login.php";
+require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
 
 $total_set = $conn->query("SELECT COUNT(*) AS total_setores FROM setores")->fetch_assoc();

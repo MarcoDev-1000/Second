@@ -21,19 +21,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             if ((int)$row['trocar_senha'] === 1) {
                 $_SESSION['trocar_senha'] = true;
+                $_SESSION["id_usuario"] = $row['id_usuario'];
 
-                header("Location: ../user/alterar_senha.php");
+                header("Location: alterar_senha.php");
                 exit;
             }
 
             if ((int)$row['adm_permissao'] === 1) {
                 $_SESSION['id_usuario'] = $row['id_usuario'] ?? null;
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
+
                 header("Location: ../adm/index.php");
                 exit;
             } else {
                 $_SESSION['id_usuario'] = $row['id_usuario'] ?? null;
                 $_SESSION['adm_permissao'] = $row['adm_permissao'];
+
                 header("Location: ../user/index.php");
                 exit;
             }
@@ -65,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <br>
             <div class="box_input">
                 <i class="fa-solid fa-at"></i>
-                <input type="email" name="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, "UTF-8") ?>" required>
+                <input type="email" name="email" autocomplete="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, "UTF-8") ?>" required>
             </div>
             <?php if (isset($erroUsuario)) echo "<p class='info'><strong>$erroUsuario</strong></p>" ?>
             <br>

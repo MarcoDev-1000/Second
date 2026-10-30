@@ -1,4 +1,8 @@
 <?php
+
+require_once __DIR__ . "/../script/buscar_user.php";
+require_once __DIR__ . '/../script/imagens_perfil.php';
+
 if (empty($_SESSION['csrf_google_disconnect'])) {
     $_SESSION['csrf_google_disconnect'] = bin2hex(random_bytes(32));
 }
@@ -42,7 +46,7 @@ if ($result_google->num_rows > 0) {
     <div class="header_perfil">
         <button type="button" class="perfil_toggle" id="perfilToggle" aria-expanded="false" aria-controls="perfilMenu">
             <span class="perfil_avatar">
-                <img class="foto_perfil" src="../../img/avatar.webp" alt="Foto de perfil do usuário">
+                <img class="foto_perfil" src="<?= htmlspecialchars(img_perfil_url($_SESSION['foto_perfil'] ?? null) . '?v=' . ($_SESSION['foto_versao_foto'] ?? time()), ENT_QUOTES, 'UTF-8') ?>" alt="Foto de perfil do usuário">
             </span>
             <span class="perfil_nome">
                 <?= htmlspecialchars($nomeUsuario, ENT_QUOTES, 'UTF-8') ?>
