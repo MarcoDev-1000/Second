@@ -17,4 +17,5 @@ Thumbs.db
 Desktop.ini
 # Imagens enviadas pelo admin (os arquivos não vão para o Git)
 /uploads/salas/*
+/uploads/perfil/*
 !/uploads/salas/.gitkeep

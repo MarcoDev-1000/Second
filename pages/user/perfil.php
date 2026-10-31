@@ -211,6 +211,7 @@ $_SESSION['index'] = 'user';
                     <br>
                     <div class="perfil-foto">
                         <img
+                            id="preview-foto-perfil"
                             src="<?= htmlspecialchars(img_perfil_url($fotoPerfil), ENT_QUOTES, 'UTF-8') ?>"
                             alt="Foto de perfil">
 
@@ -429,6 +430,46 @@ $_SESSION['index'] = 'user';
                 });
             });
             abrirSecao("perfil-informacoes");
+        });
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const inputFoto = document.getElementById("foto_perfil");
+            const previewFoto = document.getElementById("preview-foto-perfil");
+
+            if (!inputFoto || !previewFoto) {
+                return;
+            }
+
+            let imagemTemporaria = null;
+
+            inputFoto.addEventListener("change", () => {
+
+                const arquivo = inputFoto.files[0];
+
+                if (!arquivo) {
+                    return;
+                }
+
+                // Verifica se o arquivo é uma imagem.
+                if (!arquivo.type.startsWith("image/")) {
+                    alert("Selecione um arquivo de imagem válido.");
+                    inputFoto.value = "";
+                    return;
+                }
+
+                // Libera a URL temporária anterior.
+                if (imagemTemporaria) {
+                    URL.revokeObjectURL(imagemTemporaria);
+                }
+
+                // Cria uma prévia local da imagem.
+                imagemTemporaria = URL.createObjectURL(arquivo);
+
+                previewFoto.src = imagemTemporaria;
+            });
+
         });
     </script>
 </body>
