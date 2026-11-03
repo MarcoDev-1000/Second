@@ -4,7 +4,7 @@ require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/imagens_sala.php";
 
 
-$result_salas = $conn->query("SELECT * FROM salas WHERE status_sala != 0  ORDER BY numero ASC");
+$result_salas = $conn->query("SELECT * FROM salas WHERE status_sala <> 0  ORDER BY numero ASC");
 $salas = [];
 while ($linha = $result_salas->fetch_assoc()) {
     $salas[] = $linha;
@@ -29,7 +29,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
                                 ON u.id_usuario = a.id_usuario
-                                WHERE a.status <> 'Concluido'
+                                WHERE a.status <> 'Concluido' AND a.status <> 'Cancelado'
                                 ORDER BY data_ini ASC");
 
 $hoje = new DateTime("now", new DateTimeZone('America/Sao_Paulo'));
@@ -448,8 +448,8 @@ $_SESSION['index'] = 'user';
     </dialog>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
-    <script src="../../script/carrossel.js?v=<?= time() ?>"></script>
     <?php include("../../script/agendas.php") ?>
+    <script src="../../script/carrossel.js?v=<?= time() ?>"></script>
 
 </body>
 

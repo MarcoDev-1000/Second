@@ -151,7 +151,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             <option value="">Selecione o setor</option>
 
                             <?php
-                            $sql_set = "SELECT id_setor, nome_set FROM setores ORDER BY nome_set ASC";
+                            $sql_set = "SELECT id_setor, nome_set FROM setores WHERE status_set <> 0 ORDER BY nome_set ASC";
                             $result_set = $conn->query($sql_set);
 
                             while ($row = $result_set->fetch_assoc()) {

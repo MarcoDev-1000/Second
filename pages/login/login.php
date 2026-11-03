@@ -21,22 +21,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             if ((int)$row['trocar_senha'] === 1) {
                 $_SESSION['trocar_senha'] = true;
-                $_SESSION["id_usuario"] = $row['id_usuario'];
+                $_SESSION["id_usuario"] = (int)$row['id_usuario'];
 
                 header("Location: alterar_senha.php");
                 exit;
             }
 
-            if ((int)$row['adm_permissao'] === 1) {
-                $_SESSION['id_usuario'] = $row['id_usuario'] ?? null;
-                $_SESSION['adm_permissao'] = $row['adm_permissao'];
+            $_SESSION['id_usuario'] = (int)$row['id_usuario'] ?? null;
+            $_SESSION['adm_permissao'] = (int)$row['adm_permissao'];
 
+            if ((int)$row['adm_permissao'] === 1) {
                 header("Location: ../adm/index.php");
                 exit;
             } else {
-                $_SESSION['id_usuario'] = $row['id_usuario'] ?? null;
-                $_SESSION['adm_permissao'] = $row['adm_permissao'];
-
                 header("Location: ../user/index.php");
                 exit;
             }

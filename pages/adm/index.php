@@ -3,6 +3,7 @@
 
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/imagens_sala.php";
 
 $total_set = $conn->query("SELECT COUNT(*) AS total_setores FROM setores")->fetch_assoc();
 $total_set_at = $conn->query("SELECT COUNT(*) AS total_setores_ativos FROM setores WHERE status_set = 1")->fetch_assoc();
@@ -20,10 +21,25 @@ $total_equip = $conn->query("SELECT COUNT(*) AS total_equipamentos FROM equipame
 $total_equip_at = $conn->query("SELECT COUNT(*) AS total_equipamentos_ativas FROM equipamentos WHERE status_equip = 1")->fetch_assoc();
 $total_equip_ina = $conn->query("SELECT COUNT(*) AS total_equipamentos_inativas FROM equipamentos WHERE status_equip = 0")->fetch_assoc();
 
-$result_salas = $conn->query("SELECT * FROM salas WHERE status_sala != 0 ORDER BY numero ASC");
+$result_salas = $conn->query("SELECT * FROM salas WHERE status_sala <> 0  ORDER BY numero ASC");
 $salas = [];
 while ($linha = $result_salas->fetch_assoc()) {
     $salas[] = $linha;
+}
+
+$result_salas->free();
+
+$andar_sql = "SELECT MAX(andar) as max_andar FROM salas;";
+$result_andar = $conn->query($andar_sql);
+$andar = $result_andar->fetch_assoc();
+
+$imagens_salas = [];
+$result_imgs = $conn->query("SELECT id_sala, caminho FROM sala_imagens ORDER BY id_sala, ordem, id");
+if ($result_imgs) {
+    while ($img = $result_imgs->fetch_assoc()) {
+        $imagens_salas[$img['id_sala']][] = $img['caminho'];
+    }
+    $result_imgs->free();
 }
 
 $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
@@ -31,7 +47,7 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                                 ON s.id_sala = a.id_sala
                                 INNER JOIN usuarios u
                                 ON u.id_usuario = a.id_usuario
-                                WHERE a.status <> 'Concluido'
+                                WHERE a.status <> 'Concluido' AND a.status <> 'Cancelado'
                                 ORDER BY data_ini ASC");
 
 $_SESSION['index'] = "adm";
@@ -310,6 +326,112 @@ $_SESSION['index'] = "adm";
                 ?>
             </div>
         </section>
+
+        <section id="salas" aria-labelledby="titulo-salas">
+            <div>
+                <h3 class="titulo" id="titulo-salas">Nossas salas</h3>
+                <p>Confira as salas cadastradas antes de fazer seu agendamento.</p>
+                <hr>
+            </div>
+            <div id="andares">
+                <?php foreach (range(1, $andar['max_andar']) as $i): ?>
+
+                    <?php
+                    $salasDoAndar = array_filter(
+                        $salas,
+                        fn($sala) => (int) $sala['andar'] === (int) $i
+                    );
+                    ?>
+                    <section
+                        class="andar-salas"
+                        data-andar="<?= $i ?>"
+                        aria-labelledby="titulo-<?= $i ?>-andar">
+                        <h4 id="titulo-<?= $i ?>-andar"><?= $i ?>º andar</h4>
+                        <div class="salas">
+                            <?php if (empty($salasDoAndar)): ?>
+                                <p>Nenhuma sala cadastrada neste andar.</p>
+                            <?php else: ?>
+                                <?php foreach ($salasDoAndar as $sala): ?>
+                                    <?php
+                                    $imgs = $imagens_salas[$sala['id_sala']] ?? [];
+                                    $nomeSala = htmlspecialchars(
+                                        $sala['nome_sala'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+                                    $numeroSala = htmlspecialchars(
+                                        (string) $sala['numero'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+                                    $totalImgs = count($imgs);
+                                    ?>
+                                    <article class="sala">
+                                        <div
+                                            class="carrossel"
+                                            data-carrossel
+                                            role="group"
+                                            aria-roledescription="carrossel"
+                                            aria-label="Imagens de <?= $nomeSala ?>">
+                                            <?php if ($totalImgs > 0): ?>
+                                                <div class="carrossel_faixa" tabindex="0">
+                                                    <?php foreach ($imgs as $indiceImagem => $caminho): ?>
+                                                        <?php
+                                                        $url = htmlspecialchars(
+                                                            img_sala_url($caminho),
+                                                            ENT_QUOTES,
+                                                            'UTF-8'
+                                                        );
+                                                        $numeroImagem = $indiceImagem + 1;
+                                                        ?>
+                                                        <img
+                                                            class="carrossel_slide"
+                                                            src="<?= $url ?>"
+                                                            alt="<?= $nomeSala ?> - imagem <?= $numeroImagem ?> de <?= $totalImgs ?>"
+                                                            loading="lazy"
+                                                            draggable="false">
+                                                    <?php endforeach; ?>
+                                                </div>
+                                                <?php if ($totalImgs > 1): ?>
+                                                    <button
+                                                        type="button"
+                                                        class="carrossel_btn carrossel_prev"
+                                                        aria-label="Imagem anterior">
+                                                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        class="carrossel_btn carrossel_next"
+                                                        aria-label="Próxima imagem">
+                                                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                                                    </button>
+                                                    <div class="carrossel_pontos">
+                                                        <?php for ($indicePonto = 0; $indicePonto < $totalImgs; $indicePonto++): ?>
+                                                            <?php $numeroImagem = $indicePonto + 1; ?>
+                                                            <button
+                                                                type="button"
+                                                                class="carrossel_ponto"
+                                                                aria-label="Ir para a imagem <?= $numeroImagem ?>"></button>
+                                                        <?php endfor; ?>
+                                                    </div>
+                                                <?php endif; ?>
+                                            <?php else: ?>
+                                                <div class="carrossel_vazio">
+                                                    <i class="fa-regular fa-image" aria-hidden="true"></i>
+                                                    <span>Sem imagens</span>
+                                                </div>
+                                            <?php endif; ?>
+                                        </div>
+                                        <h5><?= $nomeSala ?></h5>
+                                        <p>Número: <?= $numeroSala ?></p>
+                                    </article>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </div>
+                    </section>
+                <?php endforeach; ?>
+            </div>
+        </section>
     </main>
     <dialog id="modal_add_event">
 
@@ -443,6 +565,7 @@ $_SESSION['index'] = "adm";
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
     <?php include("../../script/agendas.php") ?>
+    <script src="../../script/carrossel.js?v=<?= time() ?>"></script>
 </body>
 
 </html>
