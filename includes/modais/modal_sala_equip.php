@@ -35,37 +35,44 @@ if (!$stmt->execute()) {
 
 $result_equipamentos = $stmt->get_result();
 ?>
-<dialog id="dialog_sala_equip" class="dialog_editar" aria-labelledby="titulo_sala_equip">
-    <form action="../../script/edit/editar_equipamento.php" method="POST" id="form_equipamentos" class="form_dialog" onsubmit="return confirm('Deseja realmente salvar as alterações?');">
-        <input type="hidden" name="acao" value="editar">
-        <input type="hidden" name="id" id="id_equipamentos">
-        <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-
+<dialog id="dialog_sala_equip" class="dialog_editar"
+    aria-labelledby="titulo_sala_equip">
+    <div class="form_dialog">
         <div class="dialog_cabecalho">
             <div>
-                <h2 id="titulo_equipamentos">Editar equipamento</h2>
-                <p>Altere os dados do equipamento abaixo.</p>
+                <h2 id="titulo_sala_equip">Equipamentos da sala</h2>
+                <p id="nome_sala_equip">Gerencie os equipamentos desta sala.</p>
             </div>
-            <button type="button" class="dialog_fechar" data-fechar-modal="sala_equip" aria-label="Fechar edição">&times;</button>
+            <button type="button" class="dialog_fechar"
+                data-fechar-modal="sala_equip"
+                aria-label="Fechar">&times;</button>
         </div>
-        <div class="campo_edicao">
-            <?php if ($result_equipamentos->num_rows > 0): ?>
-
-                <?php while ($equipamento = $result_equipamentos->fetch_assoc()): ?>
-
-                    <div class="equipamento">
-                        <strong><?= e($equipamento['nome_equip']) ?></strong>
-                        <p>Categoria: <?= e($equipamento['categ']) ?></p>
-                        <p>Quantidade: <?= (int)$equipamento['quantidade'] ?></p>
-                        <p>Especificações: <?= e($equipamento['espec']) ?></p>
-                    </div>
-
-                <?php endwhile; ?>
-
-            <?php else: ?>
-
-                <p>Esta sala não possui equipamentos cadastrados.</p>
-
-            <?php endif; ?>
+        <input type="hidden" id="id_sala_equip">
+        <div id="lista_equipamentos_sala" class="campo_edicao">
+            <p>Carregando equipamentos...</p>
         </div>
+        <hr>
+        <h3>Adicionar equipamento</h3>
+        <form id="form_adicionar_equipamento">
+            <input type="hidden" name="acao" value="adicionar">
+            <input type="hidden" name="id_sala" id="id_sala_adicionar">
+            <input type="hidden" name="csrf_token"
+                value="<?= e($_SESSION['csrf_gerenciar']) ?>">
+            <div class="campo">
+                <label for="id_equip_adicionar">Equipamento</label>
+                <select name="id_equip" id="id_equip_adicionar" required>
+                    <option value="">Selecione um equipamento</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="quantidade_equip">Quantidade</label>
+                <input type="number" name="quantidade"
+                    id="quantidade_equip" min="1" value="1" required>
+            </div>
+            <button type="submit" class="btn_principal verde">
+                Adicionar à sala
+            </button>
+        </form>
+        <p><strong id="mensagem_equipamentos_sala" role="status"></strong></p>
+    </div>
 </dialog>

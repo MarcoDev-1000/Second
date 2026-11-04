@@ -42,6 +42,33 @@ if ($result_imgs) {
     $result_imgs->free();
 }
 
+$equipamentos_salas = [];
+
+$sql_equipamentos = "
+    SELECT
+        se.id_sala,
+        e.nome_equip,
+        se.quantidade
+    FROM sala_equipamentos se
+    INNER JOIN equipamentos e
+        ON se.id_equip = e.id_equip
+    WHERE e.status_equip <> 0
+    ORDER BY e.nome_equip ASC
+";
+
+$result_equipamentos = $conn->query($sql_equipamentos);
+
+if ($result_equipamentos) {
+    while ($equip = $result_equipamentos->fetch_assoc()) {
+        $equipamentos_salas[$equip['id_sala']][] = [
+            'nome' => $equip['nome_equip'],
+            'quantidade' => $equip['quantidade']
+        ];
+    }
+
+    $result_equipamentos->free();
+}
+
 $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero, u.id_usuario, u.nome, u.email FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
@@ -424,6 +451,35 @@ $_SESSION['index'] = "adm";
                                         </div>
                                         <h5><?= $nomeSala ?></h5>
                                         <p>Número: <?= $numeroSala ?></p>
+                                        <?php
+                                        $equipamentosSala = $equipamentos_salas[$sala['id_sala']] ?? [];
+
+                                        $dadosEquipamentos = [];
+
+                                        foreach ($equipamentosSala as $equipamento) {
+                                            $dadosEquipamentos[] = [
+                                                'nome' => $equipamento['nome'],
+                                                'quantidade' => (int) $equipamento['quantidade']
+                                            ];
+                                        }
+                                        ?>
+
+                                        <button
+                                            type="button"
+                                            class="btn_info_sala"
+                                            data-nome="<?= $nomeSala ?>"
+                                            data-status="<?= (int) $sala['status_sala'] ?>"
+                                            data-numero="<?= $numeroSala ?>"
+                                            data-andar="<?= (int) $sala['andar'] ?>"
+                                            data-capacidade="<?= (int) $sala['capacidade'] ?>"
+                                            data-descricao="<?= htmlspecialchars($sala['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                            data-equipamentos="<?= htmlspecialchars(
+                                                                    json_encode($dadosEquipamentos, JSON_UNESCAPED_UNICODE),
+                                                                    ENT_QUOTES,
+                                                                    'UTF-8'
+                                                                ) ?>">
+                                            Ver informações
+                                        </button>
                                     </article>
                                 <?php endforeach; ?>
                             <?php endif; ?>
@@ -562,10 +618,12 @@ $_SESSION['index'] = "adm";
             </div>
         </form>
     </dialog>
+    <?php include("../../includes/modais/modal_info_sala.php"); ?>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
     <?php include("../../script/agendas.php") ?>
     <script src="../../script/carrossel.js?v=<?= time() ?>"></script>
+    <script src="../../script/modal_info_sala.js?v=<?= time() ?>"></script>
 </body>
 
 </html>

@@ -137,6 +137,7 @@ function renderizarStatus(int $valor, string $ativo, string $inativo): void
     <?php include __DIR__ . "/../../includes/mensagem.php"; ?>
     <?php include __DIR__ . "/../../includes/script.php"; ?>
     <script src="../../script/modal_edicao.js?v=<?= time() ?>"></script>
+    <script src="../../script/modal_equip_sala.js?v=<?= time() ?>"></script>
 </body>
 
 </html>

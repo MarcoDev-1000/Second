@@ -70,7 +70,9 @@ $result = $stmt->get_result();
                                 type="button"
                                 class="button action btn_equipamentos"
                                 data-id="<?= (int)$registro['id'] ?>"
-                                data-nome="<?= e($registro['nome']) ?>">
+                                data-nome="<?= e($registro['nome']) ?> - <?= e($registro['numero']) ?>"
+                                title="Gerenciar equipamentos da sala"
+                                aria-label="Gerenciar equipamentos da sala">
                                 <i class="fa-solid fa-computer"></i>
                             </button>
                             <a class="button action" href="imagens_sala.php?id=<?= (int)$registro['id'] ?>" aria-label="Gerenciar imagens da sala" title="Imagens da sala"><i class="fa-regular fa-images"></i></a>
