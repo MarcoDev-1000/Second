@@ -13,6 +13,7 @@ if (
 }
 
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 $erro = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -105,7 +106,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?php if (!empty($erro)): ?>
                 <p class="msg_erro">
                     <strong>
-                        <?= htmlspecialchars($erro, ENT_QUOTES, "UTF-8") ?>
+                        <?= e($erro) ?>
                     </strong>
                 </p>
             <?php endif; ?>

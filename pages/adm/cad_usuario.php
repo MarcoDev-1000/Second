@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 require_once __DIR__ . "/../../script/mail/cadastro_usuario_novo.php";
 
 $adm = 0;
@@ -122,7 +123,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             pattern="[A-Za-zÀ-ÿ\s]+"
                             title="O seu nome não deve conter números e caracteres especiais"
                             autocomplete="name"
-                            value="<?= htmlspecialchars($nome ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= e($nome ?? '') ?>"
                             required>
                     </div>
 
@@ -134,13 +135,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             id="email"
                             placeholder="exemplo@empresa.com"
                             autocomplete="email"
-                            value="<?= htmlspecialchars($email ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                            value="<?= e($email ?? '') ?>"
                             required>
                     </div>
 
                     <?php if (isset($msgErro_email)): ?>
                         <p class="msg_erro">
-                            <strong><?= htmlspecialchars($msgErro_email, ENT_QUOTES, 'UTF-8') ?></strong>
+                            <strong><?= e($msgErro_email) ?></strong>
                         </p>
                     <?php endif; ?>
 
@@ -156,7 +157,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                             while ($row = $result_set->fetch_assoc()) {
                                 $idSetor = (int) $row['id_setor'];
-                                $nomeSetor = htmlspecialchars($row['nome_set'], ENT_QUOTES, 'UTF-8');
+                                $nomeSetor = e($row['nome_set']);
                                 if (isset($id_setor) || $id_setor == $idSetor) {
                                     $select = 'selected';
                                 } else {
@@ -208,13 +209,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                 <?php if (isset($msgErro)): ?>
                     <p class="msg_erro">
-                        <strong><?= htmlspecialchars($msgErro, ENT_QUOTES, 'UTF-8') ?></strong>
+                        <strong><?= e($msgErro) ?></strong>
                     </p>
                 <?php endif; ?>
 
                 <?php if (isset($msgOk)): ?>
                     <p class="msg_ok">
-                        <strong><?= htmlspecialchars($msgOk, ENT_QUOTES, 'UTF-8') ?></strong>
+                        <strong><?= e($msgOk) ?></strong>
                     </p>
                 <?php endif; ?>
                 <div class="box_button">

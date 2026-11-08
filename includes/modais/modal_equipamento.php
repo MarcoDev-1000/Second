@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/../../script/funcoes.php";
 
 $csrf = $_SESSION['csrf_gerenciar'];
 

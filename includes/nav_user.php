@@ -17,6 +17,12 @@ require_once __DIR__ . '/../script/imagens_perfil.php';
                 <span class="item_descricao">Início</span>
             </a>
         </li>
+        <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'minha_agenda.php') echo 'active'; ?>">
+            <a class="nav_link" href="minha_agenda.php">
+                <i class="fa-regular fa-rectangle-list"></i>
+                <span class="item_descricao">Meus agendamentos</span>
+            </a>
+        </li>
         <li class="nav_item <?php if (basename($_SERVER['PHP_SELF']) == 'calendario.php') echo 'active'; ?>">
             <a class="nav_link" href="calendario.php">
                 <i class="fa-regular fa-calendar"></i>

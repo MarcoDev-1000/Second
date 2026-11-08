@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 
 $diasSemana = [
     1 => "Segunda-feira",
@@ -177,11 +178,6 @@ while ($linha = $resultado->fetch_assoc()) {
 
 $resultado->free();
 
-function escapar($valor): string
-{
-    return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
-}
-
 ?>
 
 <!DOCTYPE html>
@@ -212,7 +208,7 @@ function escapar($valor): string
         <section aria-labelledby="titulo-funcionamento">
             <?php if ($mensagem !== ""): ?>
                 <p role="status">
-                    <?= escapar($mensagem) ?>
+                    <?= e($mensagem) ?>
                 </p>
             <?php endif; ?>
 
@@ -221,7 +217,7 @@ function escapar($valor): string
                 <input
                     type="hidden"
                     name="csrf_token"
-                    value="<?= escapar($_SESSION['csrf_funcionamento']) ?>">
+                    value="<?= e($_SESSION['csrf_funcionamento']) ?>">
 
                 <fieldset>
                     <legend>Dias e horários</legend>
@@ -243,7 +239,7 @@ function escapar($valor): string
 
                         <article class="dia-funcionamento">
 
-                            <h2><?= escapar($nomeDia) ?></h2>
+                            <h2><?= e($nomeDia) ?></h2>
 
                             <label>
                                 <input type="hidden" name="dias[<?= $numeroDia ?>][aberto]" value="0">
@@ -268,7 +264,7 @@ function escapar($valor): string
                                         type="time"
                                         id="abertura-<?= $numeroDia ?>"
                                         name="dias[<?= $numeroDia ?>][abertura]"
-                                        value="<?= escapar($abertura) ?>"
+                                        value="<?= e($abertura) ?>"
                                         <?= $aberto ? 'required' : 'disabled' ?>>
                                 </div>
 
@@ -281,7 +277,7 @@ function escapar($valor): string
                                         type="time"
                                         id="fechamento-<?= $numeroDia ?>"
                                         name="dias[<?= $numeroDia ?>][fechamento]"
-                                        value="<?= escapar($fechamento) ?>"
+                                        value="<?= e($fechamento) ?>"
                                         <?= $aberto ? 'required' : 'disabled' ?>>
                                 </div>
 

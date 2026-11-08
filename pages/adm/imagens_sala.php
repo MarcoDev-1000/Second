@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 require_once __DIR__ . "/../../script/imagens_sala.php";
 
 $id_sala = (int) ($_GET['id'] ?? $_POST['id_sala'] ?? 0);
@@ -111,7 +112,7 @@ $stmt->close();
             <div class="cumprimento">
                 <h2>Imagens da sala</h2>
                 <p>
-                    <?= htmlspecialchars($sala['nome_sala'], ENT_QUOTES, 'UTF-8') ?>
+                    <?= e($sala['nome_sala']) ?>
                     (nº <?= (int) $sala['numero'] ?>)
                 </p>
             </div>
@@ -163,7 +164,7 @@ $stmt->close();
                 <div class="galeria_admin">
                     <?php foreach ($imagens as $pos => $img): ?>
                         <figure class="galeria_item">
-                            <img src="<?= htmlspecialchars(img_sala_url($img['caminho']), ENT_QUOTES, 'UTF-8') ?>"
+                            <img src="<?= e(img_sala_url($img['caminho'])) ?>"
                                 alt="Imagem <?= $pos + 1 ?> da sala" loading="lazy">
                             <figcaption>
                                 <form action="" method="POST" class="galeria_acoes">

@@ -5,6 +5,7 @@ if (session_status() == PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = $_POST['email'] ?? '';
@@ -65,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <br>
             <div class="box_input">
                 <i class="fa-solid fa-at"></i>
-                <input type="email" name="email" autocomplete="email" placeholder="Email" value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, "UTF-8") ?>" required>
+                <input type="email" name="email" autocomplete="email" placeholder="Email" value="<?= e($_POST['email'] ?? '') ?>" required>
             </div>
             <?php if (isset($erroUsuario)) echo "<p class='info'><strong>$erroUsuario</strong></p>" ?>
             <br>

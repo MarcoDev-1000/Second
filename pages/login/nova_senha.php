@@ -5,6 +5,7 @@ if (session_status() == PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 
 if (!isset($_SESSION['id_usuario']) || !isset($_SESSION['confirm_rec'])) {
     header("Location: login.php");

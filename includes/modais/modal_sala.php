@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/../../script/funcoes.php";
 
 $csrf = $_SESSION['csrf_gerenciar'];
 
@@ -43,8 +44,9 @@ $csrf = $_SESSION['csrf_gerenciar'];
             <div class="campo_dialog">
                 <label for="sala_status">Status</label>
                 <select id="sala_status" name="status" required>
-                    <option value="1">Ativo</option>
-                    <option value="0">Inativo</option>
+                    <option value="Ativo">Ativo</option>
+                    <option value="Manutenção">Manutenção</option>
+                    <option value="Inativo">Inativo</option>
                 </select>
             </div>
         </div>

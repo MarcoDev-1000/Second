@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 require_once __DIR__ . "/../../script/imagens_perfil.php";
 
 $sql = "SELECT u.nome,
@@ -148,11 +149,11 @@ $_SESSION['index'] = 'user';
 
                     <div class="perfil-identificacao">
                         <h3>
-                            <?= htmlspecialchars($usuario['nome'], ENT_QUOTES, 'UTF-8') ?>
+                            <?= e($usuario['nome']) ?>
                         </h3>
 
                         <p>
-                            <?= htmlspecialchars($usuario['email'], ENT_QUOTES, 'UTF-8') ?>
+                            <?= e($usuario['email']) ?>
                         </p>
                     </div>
                 </div>
@@ -163,22 +164,22 @@ $_SESSION['index'] = 'user';
                     <div class="perfil-info">
                         <div class="perfil-item">
                             <span class="perfil-label">Nome completo</span>
-                            <p><?= htmlspecialchars($usuario['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><?= e($usuario['nome'] ?? '') ?></p>
                         </div>
 
                         <div class="perfil-item">
                             <span class="perfil-label">E-mail</span>
-                            <p><?= htmlspecialchars($usuario['email'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><?= e($usuario['email'] ?? '') ?></p>
                         </div>
 
                         <div class="perfil-item">
                             <span class="perfil-label">Setor</span>
-                            <p><?= htmlspecialchars($usuario['nome_set'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><?= e($usuario['nome_set'] ?? '') ?></p>
                         </div>
 
                         <div class="perfil-item">
                             <span class="perfil-label">Telefone</span>
-                            <p><?= htmlspecialchars($usuario['tel'] ?? '', ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><?= e($usuario['tel'] ?? '') ?></p>
                         </div>
                     </div>
 
@@ -189,15 +190,15 @@ $_SESSION['index'] = 'user';
                     <div class="perfil-info perfil-info-status">
                         <div class="perfil-item">
                             <span class="perfil-label">Permissão de administrador</span>
-                            <p class="<?= htmlspecialchars($color_adm, ENT_QUOTES, 'UTF-8') ?>">
-                                <?= htmlspecialchars((string) $usuario['adm_permissao'], ENT_QUOTES, 'UTF-8') ?>
+                            <p class="<?= e($color_adm) ?>">
+                                <?= e((string) $usuario['adm_permissao']) ?>
                             </p>
                         </div>
 
                         <div class="perfil-item">
                             <span class="perfil-label">Status da conta</span>
-                            <p class="<?= htmlspecialchars($color_status, ENT_QUOTES, 'UTF-8') ?>">
-                                <?= htmlspecialchars((string) $usuario['status'], ENT_QUOTES, 'UTF-8') ?>
+                            <p class="<?= e($color_status) ?>">
+                                <?= e((string) $usuario['status']) ?>
                             </p>
                         </div>
                     </div>
@@ -212,14 +213,14 @@ $_SESSION['index'] = 'user';
                     <div class="perfil-foto">
                         <img
                             id="preview-foto-perfil"
-                            src="<?= htmlspecialchars(img_perfil_url($fotoPerfil), ENT_QUOTES, 'UTF-8') ?>"
+                            src="<?= e(img_perfil_url($fotoPerfil)) ?>"
                             alt="Foto de perfil">
 
                         <form method="POST" enctype="multipart/form-data">
                             <input
                                 type="hidden"
                                 name="csrf_token"
-                                value="<?= htmlspecialchars($_SESSION['csrf_perfil'], ENT_QUOTES, 'UTF-8') ?>">
+                                value="<?= e($_SESSION['csrf_perfil']) ?>">
 
                             <label for="foto_perfil">Escolher nova foto</label>
 
@@ -240,7 +241,7 @@ $_SESSION['index'] = 'user';
                                 <input
                                     type="hidden"
                                     name="csrf_token"
-                                    value="<?= htmlspecialchars($_SESSION['csrf_perfil'], ENT_QUOTES, 'UTF-8') ?>">
+                                    value="<?= e($_SESSION['csrf_perfil']) ?>">
 
                                 <button type="submit" class="vermelho" name="remover_foto">
                                     Remover foto
@@ -250,8 +251,8 @@ $_SESSION['index'] = 'user';
                     </div>
 
                     <?php if (!empty($mensagem)): ?>
-                        <p class="<?= htmlspecialchars($tipoMensagem) ?>">
-                            <?= htmlspecialchars($mensagem, ENT_QUOTES, 'UTF-8') ?>
+                        <p class="<?= e($tipoMensagem) ?>">
+                            <?= e($mensagem) ?>
                         </p>
                     <?php endif; ?>
                     <br><br>
@@ -267,7 +268,7 @@ $_SESSION['index'] = 'user';
                                     type="text"
                                     id="editar-nome"
                                     name="nome"
-                                    value="<?= htmlspecialchars($usuario['nome'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?= e($usuario['nome'] ?? '') ?>"
                                     maxlength="150"
                                     autocomplete="name"
                                     required>
@@ -282,7 +283,7 @@ $_SESSION['index'] = 'user';
                                     type="email"
                                     id="editar-email"
                                     name="email"
-                                    value="<?= htmlspecialchars($usuario['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?= e($usuario['email'] ?? '') ?>"
                                     maxlength="254"
                                     autocomplete="email"
                                     required>
@@ -297,7 +298,7 @@ $_SESSION['index'] = 'user';
                                     type="tel"
                                     id="editar-telefone"
                                     name="tel"
-                                    value="<?= htmlspecialchars($usuario['tel'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?= e($usuario['tel'] ?? '') ?>"
                                     maxlength="20"
                                     autocomplete="tel">
                             </div>
@@ -338,7 +339,7 @@ $_SESSION['index'] = 'user';
                                     id="senha-atual"
                                     name="senha_atual"
                                     autocomplete="current-password"
-                                    value="<?= htmlspecialchars($_SESSION['edit_senha']['senha-atual'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?= e($_SESSION['edit_senha']['senha-atual'] ?? '') ?>"
                                     required>
                             </div>
 
@@ -353,7 +354,7 @@ $_SESSION['index'] = 'user';
                                     name="senha_nova"
                                     autocomplete="new-password"
                                     minlength="8"
-                                    value="<?= htmlspecialchars($_SESSION['edit_senha']['senha-nova'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                    value="<?= e($_SESSION['edit_senha']['senha-nova'] ?? '') ?>"
                                     required>
                                 <small>A sua nova senha não pode ser igual a sua senha atual</small>
                             </div>

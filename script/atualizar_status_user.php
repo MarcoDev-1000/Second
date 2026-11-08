@@ -39,7 +39,6 @@ while ($usuario = $result->fetch_assoc()) {
     } else {
         error_log("Falha ao atualizar o status do usuário com ID $id_usuario: " . $stmtUpdate->error);
     }
-
     $stmtUpdate->close();
 }
 

@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 
 ?>
 <!DOCTYPE html>

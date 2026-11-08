@@ -12,6 +12,8 @@ function redirecionarComMensagem(string $tipo, string $status, string $mensagem)
     exit;
 }
 
+$statusPermitidos = ['Ativo', 'Inativo', 'Manutenção'];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar') {
 
     if (!hash_equals($_SESSION['csrf_gerenciar'], $_POST['csrf_token'] ?? '')) {
@@ -32,13 +34,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'editar'
         $andar = (int)trim($_POST['andar'] ?? 0);
         $capacidade = filter_input(INPUT_POST, 'capacidade', FILTER_VALIDATE_INT);
         $descricao = trim($_POST['descricao'] ?? '');
-        $status = filter_input(INPUT_POST, 'status', FILTER_VALIDATE_INT);
+        $status = trim($_POST['status'] ?? 'Ativo');
 
-        if ($nome === '' || $numero === 0 || $andar < 0 || $capacidade === false || $capacidade === null || $capacidade < 0 || !in_array($status, [0, 1], true)) {
+        if (!in_array($status, $statusPermitidos, true)) {
+            $status = 'Ativo';
+        }
+
+        if ($nome === '' || $numero === 0 || $andar < 0 || $capacidade === false || $capacidade === null || $capacidade < 0 || !in_array($status, ['Ativo', 'Inativo', 'Manutenção'], true)) {
             redirecionarComMensagem("salas", "erro", 'camp_sala');
         }
         $stmtUpdate = $conn->prepare('UPDATE salas SET nome_sala = ?, numero = ?, andar = ?, capacidade = ?, descricao = ?, status_sala = ? WHERE id_sala = ?');
-        $stmtUpdate->bind_param('siiisii', $nome, $numero, $andar, $capacidade, $descricao, $status, $id);
+        $stmtUpdate->bind_param('siiissi', $nome, $numero, $andar, $capacidade, $descricao, $status, $id);
         if (!$stmtUpdate || !$stmtUpdate->execute()) {
             error_log('Falha ao atualizar registro: ' . ($stmtUpdate ? $stmtUpdate->error : $conn->error));
             redirecionarComMensagem("salas", "erro", 'edit_save');

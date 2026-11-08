@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/../../script/funcoes.php";
 
 $id_sala = (int)($_GET['id'] ?? 0);
 

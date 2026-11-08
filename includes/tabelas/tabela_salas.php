@@ -59,12 +59,25 @@ $result = $stmt->get_result();
         <tbody>
             <?php if ($result->num_rows > 0): ?>
                 <?php while ($registro = $result->fetch_assoc()): ?>
+                    <?php
+
+                    if ($registro['status'] === 'Ativo') {
+                        $class_status = 'status verde';
+                    } elseif ($registro['status'] === 'Inativo') {
+                        $class_status = 'status vermelho';
+                    } elseif ($registro['status'] === 'Manutenção') {
+                        $class_status = 'status amarelo';
+                    } else {
+                        $class_status = 'status cinza';
+                    }
+
+                    ?>
                     <tr class="body_content">
                         <td><strong><?= e($registro['nome']) ?></strong><br><small>Número: <?= e($registro['numero']) ?></small></td>
                         <td><?= e($registro['capacidade']) ?></td>
                         <td><?= e($registro['descricao']) ?></td>
                         <td><?= e($registro['andar']) ?></td>
-                        <td><span class="status <?= (int)$registro['status'] === 1 ? 'verde' : 'vermelho' ?>"><?= (int)$registro['status'] === 1 ? 'Ativo' : 'Inativo' ?></span></td>
+                        <td><span class="<?= $class_status ?>"><?= $registro['status'] ?></span></td>
                         <td class="acoes">
                             <button
                                 type="button"

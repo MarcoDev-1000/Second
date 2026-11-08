@@ -130,6 +130,18 @@ const alertas = {
       titulo: "Falha na alteração",
       msg: "A senha atual não é igual a senha já possuida. Verifique a senha e tente novamente.",
     },
+    campo_vazio: {
+      titulo: "Falha no cadastro",
+      msg: "Campos obrigatórios não foram preenchidos. Preencha todos os campos e tente novamente.",
+    },
+    num_erro: {
+      titulo: "Falha no cadastro",
+      msg: "Alguns campos devem ser números inteiros válidos. Preencha todos os campos corretamente e tente novamente.",
+    },
+    num_valor: {
+      titulo: "Falha no cadastro",
+      msg: "Informe quantidades maiores que zero. Digite os campos com valores corretos e tente novamente.",
+    },
   },
 
   sucesso: {

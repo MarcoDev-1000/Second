@@ -8,10 +8,10 @@ botoesInfoSala.forEach(function (sala) {
     const status = sala.dataset.status;
 
     document.getElementById("info_status_sala").textContent =
-      status == "1" ? "Ativo" : "Inativo";
+      sala.dataset.status;
 
     document.getElementById("label_status_sala").className =
-      status == "1" ? "status verde" : "status vermelho";
+      sala.dataset.classStatus;
 
     document.getElementById("info_numero_sala").textContent =
       sala.dataset.numero || "Não informado";
@@ -25,7 +25,6 @@ botoesInfoSala.forEach(function (sala) {
     document.getElementById("info_descricao_sala").textContent =
       sala.dataset.descricao || "Sem descrição";
 
-    // Equipamentos da sala
     const containerEquipamentos = document.getElementById(
       "info_equipamentos_sala",
     );

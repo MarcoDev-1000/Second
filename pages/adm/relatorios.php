@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 
 $idUsuario = $_SESSION['id_usuario'] ?? null;
 
@@ -52,18 +53,6 @@ function executarConsulta(mysqli $conn, string $sql, array $params = []): mysqli
     $stmt->execute();
 
     return $stmt;
-}
-
-/*
- * Escapa os valores exibidos no HTML.
- */
-function h($valor): string
-{
-    return htmlspecialchars(
-        (string) ($valor ?? ''),
-        ENT_QUOTES,
-        'UTF-8'
-    );
 }
 
 $inicioPadrao = date('Y-m-01');
@@ -373,7 +362,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
             </div>
 
             <a class="botao botao--exportar"
-                href="<?php echo h($urlExportacao); ?>">
+                href="<?php echo e($urlExportacao); ?>">
                 Exportar CSV
             </a>
         </section>
@@ -389,7 +378,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                         type="date"
                         id="inicio"
                         name="inicio"
-                        value="<?php echo h($inicio); ?>"
+                        value="<?php echo e($inicio); ?>"
                         required>
                 </div>
 
@@ -399,8 +388,8 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                         type="date"
                         id="fim"
                         name="fim"
-                        value="<?php echo h($fim); ?>"
-                        min="<?php echo h($inicio); ?>"
+                        value="<?php echo e($fim); ?>"
+                        min="<?php echo e($inicio); ?>"
                         required>
                 </div>
 
@@ -413,7 +402,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                             <option
                                 value="<?php echo (int) $sala['id_sala']; ?>"
                                 <?php echo (string) $salaFiltro === (string) $sala['id_sala'] ? 'selected' : ''; ?>>
-                                <?php echo h($sala['nome_sala']) . " - " . h($sala['numero']); ?>
+                                <?php echo e($sala['nome_sala']) . " - " . e($sala['numero']); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -428,7 +417,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                             <option
                                 value="<?php echo (int) $usuario['id_usuario']; ?>"
                                 <?php echo (string) $responsavelFiltro === (string) $usuario['id_usuario'] ? 'selected' : ''; ?>>
-                                <?php echo h($usuario['nome']); ?>
+                                <?php echo e($usuario['nome']); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -441,9 +430,9 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
 
                         <?php foreach ($statusPermitidos as $status): ?>
                             <option
-                                value="<?php echo h($status); ?>"
+                                value="<?php echo e($status); ?>"
                                 <?php echo $statusFiltro === $status ? 'selected' : ''; ?>>
-                                <?php echo h($status); ?>
+                                <?php echo e($status); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -475,7 +464,7 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
             <article class="indicador">
                 <span class="indicador__rotulo">Horas reservadas</span>
                 <strong>
-                    <?php echo number_format($totalHoras, 0, ',', '.'); ?>h
+                    <?php echo number_format($totalHoras, 0, ',', '.'); ?>e
                     <?php echo str_pad((string) $minutosRestantes, 2, '0', STR_PAD_LEFT); ?>min
                 </strong>
                 <span class="indicador__detalhe">
@@ -540,12 +529,12 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                                 ?>
 
                                 <tr>
-                                    <td><?php echo h($sala['nome_sala']) . " - " . h($sala['numero']); ?></td>
+                                    <td><?php echo e($sala['nome_sala']) . " - " . e($sala['numero']); ?></td>
                                     <td>
                                         <?php echo (int) $sala['total_agendamentos']; ?>
                                     </td>
                                     <td>
-                                        <?php echo $horasSala; ?>h
+                                        <?php echo $horasSala; ?>e
                                         <?php echo str_pad((string) $minutosSalaRestantes, 2, '0', STR_PAD_LEFT); ?>min
                                     </td>
                                 </tr>
@@ -611,9 +600,9 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                                 ?>
 
                                 <tr>
-                                    <td><?php echo h($evento['titulo_agenda']); ?></td>
-                                    <td><?php echo h($evento['nome_sala']) . " - " . h($evento['numero']); ?></td>
-                                    <td><?php echo h($evento['responsavel']); ?></td>
+                                    <td><?php echo e($evento['titulo_agenda']); ?></td>
+                                    <td><?php echo e($evento['nome_sala']) . " - " . e($evento['numero']); ?></td>
+                                    <td><?php echo e($evento['responsavel']); ?></td>
                                     <td>
                                         <?php echo date('d/m/Y H:i', strtotime($evento['data_ini'])); ?>
                                     </td>
@@ -621,12 +610,12 @@ $urlExportacao = '?' . http_build_query($filtrosExportacao);
                                         <?php echo date('d/m/Y H:i', strtotime($evento['data_fim'])); ?>
                                     </td>
                                     <td>
-                                        <?php echo $horasEvento; ?>h
+                                        <?php echo $horasEvento; ?>e
                                         <?php echo str_pad((string) $minutosEvento, 2, '0', STR_PAD_LEFT); ?>min
                                     </td>
                                     <td>
                                         <span class="status <?= $clss_status ?>">
-                                            <?php echo h($evento['status']); ?>
+                                            <?php echo e($evento['status']); ?>
                                         </span>
                                     </td>
                                 </tr>

@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
+require_once __DIR__ . "/../../script/funcoes.php";
 
 $tiposPermitidos = ['usuarios', 'setores', 'salas', 'equipamentos'];
 
@@ -13,12 +14,6 @@ if (!in_array($tipo, $tiposPermitidos, true)) {
 
 if (empty($_SESSION['csrf_gerenciar'])) {
     $_SESSION['csrf_gerenciar'] = bin2hex(random_bytes(32));
-}
-
-function e(string $valor): string
-{
-
-    return htmlspecialchars((string)($valor ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
 $config = [

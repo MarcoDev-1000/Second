@@ -10,7 +10,7 @@ if (!isset($_SESSION["id_usuario"])) {
 }
 
 require_once __DIR__ . "/../../script/conexao.php";
-
+require_once __DIR__ . "/../../script/funcoes.php";
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
             <p>para ajudar a proteger a sua conta, nós queremos confirmar se é realmente você que está tentando fazer login.</p>
         </div>
         <form action="" method="POST">
-            <p>Acaba de ser enviado um código de verificação para <strong><?php echo htmlspecialchars($_SESSION['email'], ENT_QUOTES, "UTF-8") ?></strong></p>
+            <p>Acaba de ser enviado um código de verificação para <strong><?php echo e($_SESSION['email']) ?></strong></p>
             <br>
             <input type="number"
                 id="cod"

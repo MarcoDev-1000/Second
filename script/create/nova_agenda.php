@@ -9,8 +9,8 @@ if (!isset($_SESSION['id_usuario'])) {
     exit;
 }
 
-require_once __DIR__ . "/conexao.php";
-require_once __DIR__ . "/google_calendar.php";
+require_once __DIR__ . "/../conexao.php";
+require_once __DIR__ . "/../google_calendar.php";
 
 
 $id_usuario = intval($_SESSION['id_usuario']);
@@ -81,61 +81,61 @@ $stmt->close();
 $location = $_SESSION['index'];
 
 if (!$horario || (int) $horario['aberto'] !== 1) {
-    header("Location: ../pages/{$location}/index.php?erro=local_fechado");
+    header("Location: ../../pages/{$location}/index.php?erro=local_fechado");
     exit;
 }
 
 if ($sala <= 0) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=sala"
+        "Location: ../../pages/{$location}/index.php?erro=sala"
     );
     exit;
 }
 
 if ($titulo === '') {
     header(
-        "Location: ../pages/{$location}/index.php?erro=titulo"
+        "Location: ../../pages/{$location}/index.php?erro=titulo"
     );
     exit;
 }
 
 if (mb_strlen($titulo) > 150) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=titulo_longo"
+        "Location: ../../pages/{$location}/index.php?erro=titulo_longo"
     );
     exit;
 }
 
 if (mb_strlen($descricao) > 1000) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=descricao_longa"
+        "Location: ../../pages/{$location}/index.php?erro=descricao_longa"
     );
     exit;
 }
 
 if (!validarData($data_inicio)) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=data_inicio"
+        "Location: ../../pages/{$location}/index.php?erro=data_inicio"
     );
     exit;
 }
 
 if (!validarData($data_final)) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=data_final"
+        "Location: ../../pages/{$location}/index.php?erro=data_final"
     );
     exit;
 }
 
 if (!validarHora($hora_inicio)) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=hora_inicio"
+        "Location: ../../pages/{$location}/index.php?erro=hora_inicio"
     );
     exit;
 }
 if (!validarHora($hora_final)) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=hora_final"
+        "Location: ../../pages/{$location}/index.php?erro=hora_final"
     );
     exit;
 }
@@ -156,14 +156,14 @@ try {
     );
 } catch (Exception $e) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=data_horario"
+        "Location: ../../pages/{$location}/index.php?erro=data_horario"
     );
     exit;
 }
 
 if ($fim <= $ini) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=horario"
+        "Location: ../../pages/{$location}/index.php?erro=horario"
     );
     exit;
 }
@@ -171,7 +171,7 @@ if ($fim <= $ini) {
 $agora = new DateTime("now", $timezone);
 if ($ini < $agora) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=data_passada"
+        "Location: ../../pages/{$location}/index.php?erro=data_passada"
     );
     exit;
 }
@@ -179,7 +179,7 @@ if ($ini < $agora) {
 $duracao = $fim->getTimestamp() - $ini->getTimestamp();
 if ($duracao > 86400) {
     header(
-        "Location: ../pages/{$location}/index.php?erro=duracao"
+        "Location: ../../pages/{$location}/index.php?erro=duracao"
     );
     exit;
 }
@@ -393,9 +393,10 @@ try {
             // Se o Google falhar, mantém o agendamento local.
         }
     }
+
     $conn->commit();
     unset($_SESSION['form']);
-    header("Location: ../pages/{$location}/index.php?sucesso=agenda_criada");
+    header("Location: ../../pages/{$location}/index.php?sucesso=agenda_criada");
     exit;
 } catch (Exception $e) {
     $conn->rollback();
@@ -415,7 +416,7 @@ try {
         $erro = "agendamento";
     }
     header(
-        "Location: ../pages/{$location}/index.php?erro=" . $erro
+        "Location: ../../pages/{$location}/index.php?erro=" . $erro
     );
     exit;
 }

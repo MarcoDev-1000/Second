@@ -29,8 +29,8 @@ CREATE TABLE IF NOT EXISTS `salas` (
    `andar` int NOT NULL,
    `capacidade` int NOT NULL,
    `descricao` varchar(255) DEFAULT 'Sem descrição',
-   `status_sala` tinyint(1) DEFAULT '1'
- ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+   `status_sala` enum('Ativo','Inativo','Manutenção','Ocupado') NOT NULL DEFAULT 'Ativo',
+ ) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 
 CREATE TABLE IF NOT EXISTS `recuperacao_senha` (
    `id_recuperacao` int AUTO_INCREMENT PRIMARY KEY,
