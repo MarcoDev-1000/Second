@@ -1,0 +1,25 @@
+#agendamentos {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+#titulo-agenda_agendado {
+    color: #20a420;
+}
+
+#titulo-agenda_em_andamento {
+    color: #a2a420;
+}
+
+#titulo-agenda_concluido {
+    color: #000000;
+}
+
+#titulo-agenda_cancelado {
+    color: #a42020;
+}
+
+.subtitulo p {
+    color: #707070;
+}

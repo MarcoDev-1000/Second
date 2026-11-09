@@ -48,6 +48,6 @@ function statusClassAgenda(string $status): array
             return [
                 'class' => '',
                 'icon' => 'status'
-            ];;
+            ];
     }
 }

@@ -6,7 +6,7 @@ if (!isset($salas)) {
 }
 
 $salas = array_filter($salas, function ($sala) {
-    return $sala['status_sala'] !== 'Manutenção' && $sala['status_sala'] !== 'Ocupado';
+    return $sala['status_sala'] !== 'Manutenção';
 });
 
 ?>

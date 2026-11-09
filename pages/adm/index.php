@@ -106,7 +106,7 @@ $_SESSION['index'] = "adm";
                     e consulte os agendamentos das salas em um só lugar.
                 </p>
             </div>
-            <div>
+            <div class="box_button">
                 <button
                     type="button"
                     onclick="document.getElementById('modal_add_event').showModal()"
@@ -273,32 +273,28 @@ $_SESSION['index'] = "adm";
                             data-status="<?= e($agenda['status']) ?>"
                             data-class-status="<?= e($class_status) ?>"
                             data-icon-status="<?= e($class_icon_s) ?>"
-                            data-titulo="<?= e($agenda['titulo']) ?>"
+                            data-titulo="<?= e($agenda['titulo_agenda']) ?>"
                             data-data-fim="<?= e($dataFim_f) ?>"
                             data-hora-fim="<?= e($horaFim_f) ?>"
                             data-sala="<?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>"
                             data-data-ini="<?= e($dataIni_f) ?>"
                             data-hora-ini="<?= e($horaIni_f) ?>"
-                            data-usuario="<?= e($agenda['id_usuario']) ?>"
-                            data-descricao="<?= e($agenda['desscricao']) ?>"
+                            data-usuario="<?= e($agenda['nome']) ?>"
+                            data-descricao="<?= e($agenda['descricao']) ?>"
                             data-email="<?= e($agenda['email']) ?>">
-
                             <h4>
                                 <?= e($agenda['titulo_agenda']) ?>
                             </h4>
-
                             <p>
                                 <i class='fa-solid fa-door-open' aria-hidden='true'></i>
                                 <?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>
                             </p>
-
                             <div class='data'>
                                 <i class='fa-regular fa-calendar' aria-hidden='true'></i>
                                 <p><?= e($dataIni_f) ?> às <?= e($horaIni_f) ?> até <?= e($horaFim_f) ?></p>
-                            </div>;
-
-                            <span class=<?= e($class_status)  ?>>
-                                <i class=<?= e($class_icon_s) ?>></i>
+                            </div>
+                            <span class="<?= e($class_status)  ?>">
+                                <i class="<?= e($class_icon_s) ?>"></i>
                                 <?= e($agenda['status']) ?>
                             </span>
 
@@ -314,7 +310,7 @@ $_SESSION['index'] = "adm";
                             Que tal criar um novo?
                         </p>
                         <br>
-                        <button type='button' onclick="document.getElementById('modal_add_event').showModal()">Criar agendamento</button>
+                        <button type='button' onclick=" document.getElementById('modal_add_event').showModal()">Criar agendamento</button>
                     </div>
                 <?php endif; ?>
             </div>

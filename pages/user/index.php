@@ -151,14 +151,14 @@ $_SESSION['index'] = 'user';
                             data-status="<?= e($agenda['status']) ?>"
                             data-class-status="<?= e($class_status) ?>"
                             data-icon-status="<?= e($class_icon_s) ?>"
-                            data-titulo="<?= e($agenda['titulo']) ?>"
+                            data-titulo="<?= e($agenda['titulo_agenda']) ?>"
                             data-data-fim="<?= e($dataFim_f) ?>"
                             data-hora-fim="<?= e($horaFim_f) ?>"
                             data-sala="<?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>"
                             data-data-ini="<?= e($dataIni_f) ?>"
                             data-hora-ini="<?= e($horaIni_f) ?>"
-                            data-usuario="<?= e($agenda['id_usuario']) ?>"
-                            data-descricao="<?= e($agenda['desscricao']) ?>"
+                            data-usuario="<?= e($agenda['nome']) ?>"
+                            data-descricao="<?= e($agenda['descricao']) ?>"
                             data-email="<?= e($agenda['email']) ?>">
 
                             <h4>
@@ -173,10 +173,10 @@ $_SESSION['index'] = 'user';
                             <div class='data'>
                                 <i class='fa-regular fa-calendar' aria-hidden='true'></i>
                                 <p><?= e($dataIni_f) ?> às <?= e($horaIni_f) ?> até <?= e($horaFim_f) ?></p>
-                            </div>;
+                            </div>
 
-                            <span class=<?= e($class_status)  ?>>
-                                <i class=<?= e($class_icon_s) ?>></i>
+                            <span class="<?= e($class_status)  ?>">
+                                <i class="<?= e($class_icon_s) ?>"></i>
                                 <?= e($agenda['status']) ?>
                             </span>
 
@@ -228,6 +228,7 @@ $_SESSION['index'] = 'user';
                                     $nomeSala = e($sala['nome_sala']);
                                     $numeroSala = e((string)$sala['numero']);
                                     $totalImgs = count($imgs);
+                                    $class_status_sala = statusClassSala($sala['status_sala']);
                                     ?>
                                     <article class="sala">
                                         <div
@@ -283,7 +284,7 @@ $_SESSION['index'] = 'user';
                                         </div>
                                         <h5><?= $nomeSala ?></h5>
                                         <p>Número: <?= $numeroSala ?></p>
-                                        <span class="status verde"><?= $sala['status_sala'] ?></span>
+                                        <span class="<?= $class_status_sala ?>"><?= $sala['status_sala'] ?></span>
                                         <?php
                                         $equipamentosSala = $equipamentos_salas[$sala['id_sala']] ?? [];
 
@@ -302,6 +303,7 @@ $_SESSION['index'] = 'user';
                                             class="btn_info_sala"
                                             data-nome="<?= $nomeSala ?>"
                                             data-status="<?= $sala['status_sala'] ?>"
+                                            data-class-status="<?= $class_status_sala ?>"
                                             data-numero="<?= $numeroSala ?>"
                                             data-andar="<?= (int) $sala['andar'] ?>"
                                             data-capacidade="<?= (int) $sala['capacidade'] ?>"
@@ -324,6 +326,7 @@ $_SESSION['index'] = 'user';
 
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+
     <?php include("../../script/agendas.php") ?>
 
     <script src="../../script/carrossel.js?v=<?= time() ?>"></script>
