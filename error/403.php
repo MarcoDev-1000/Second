@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>403 - Acesso negado</title>
+    <?php require_once __DIR__ . "/../includes/style.php" ?>
     <link rel="stylesheet" href="/Second/css/union.css">
     <link rel="stylesheet" href="/Second/css/styleForm.css">
-    <?php include("../includes/website_icon.php") ?>
 </head>
 
 <body>

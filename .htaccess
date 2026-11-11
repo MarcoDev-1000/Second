@@ -1,2 +1,8 @@
 ErrorDocument 404 /Second/error/404.php
 ErrorDocument 403 /Second/error/403.php
+
+Options -Indexes
+
+<FilesMatch "\.env$">
+    Deny from all
+</FilesMatch>
