@@ -166,11 +166,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             header("Location: imagens_sala.php?id=" . $id_nova_sala);
             exit;
         }
-        header("Location: cad_sala.php?sucesso=cad");
+        header("Location: ../../pages/adm/cad_sala.php?sucesso=cad");
         exit;
     } catch (Exception $e) {
         $conn->rollback();
-        error_log("Erro ao cadastrar salas: " . $e->getMessage() .
+        error_log("Erro ao cadastrar sala: " . $e->getMessage() .
             " Codigo do erro: " . $e->getCode() .
             ". Erro no arquivo: " . $e->getFile() .
             ". Erro na linha: " . $e->getLine());

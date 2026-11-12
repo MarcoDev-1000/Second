@@ -56,8 +56,24 @@ require_once __DIR__ . "/../../script/funcoes.php";
             </form>
         </section>
     </main>
+    <?php include("../../includes/loading.php") ?>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+    <script>
+        const dados = await executarComLoading(async function() {
+
+            const resposta = await fetch(
+                "../../script/create/novo_equip.php"
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível cadastrar o equipamento.");
+            }
+
+            return await resposta.json();
+
+        }, "Cadastrando equipamento...");
+    </script>
 </body>
 
 </html>

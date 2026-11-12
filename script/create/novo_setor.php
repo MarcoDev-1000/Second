@@ -27,22 +27,31 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $check->execute();
         $res = $check->get_result();
         if ($res->num_rows > 0) {
-            $msgErro = "Esse setor já foi cadastrado";
-        } else {
-            $sql = "INSERT INTO setores(nome_set) VALUES (?)";
-            $stmt = $conn->prepare($sql);
-            $stmt->bind_param("s", $nome_set);
-
-            if ($stmt->execute()) {
-                $msgOk = "Cadastro realizado com sucesso!";
-                header("Location: cad_setor.php?sucesso=cad");
-                exit;
-            } else {
-                $msgErro = "Não foi possível cadastrar esse setor";
-                header("Location: cad_setor.php?erro=cad");
-                exit;
-            }
+            header("Location: ../../pages/adm/cad_setor.php?erro=rept_set");
+            exit;
         }
+
+        $sql = "INSERT INTO setores(nome_set) VALUES (?)";
+        $stmt = $conn->prepare($sql);
+
+        if (!$stmt) {
+            throw new Exception("Erro na preparação da consulta: " . $conn->error);
+        }
+
+        $stmt->bind_param("s", $nome_set);
+
+        if (!$stmt->execute()) {
+            throw new Exception("Não foi possível cadastrar o setor.");
+        }
+
+        header("Location: ../../pages/adm/cad_setor.php?sucesso=cad");
+        exit;
     } catch (Exception $e) {
+        error_log("Erro ao cadastrar setor: " . $e->getMessage() .
+            " Codigo do erro: " . $e->getCode() .
+            ". Erro no arquivo: " . $e->getFile() .
+            ". Erro na linha: " . $e->getLine());
+        header("Location: ../../pages/adm/cad_setor.php?erro=cad");
+        exit;
     }
 }

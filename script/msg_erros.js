@@ -142,6 +142,22 @@ const alertas = {
       titulo: "Falha no cadastro",
       msg: "Informe quantidades maiores que zero. Digite os campos com valores corretos e tente novamente.",
     },
+    rept_set: {
+      titulo: "Falha no cadastro",
+      msg: "Esse equipamento já está cadastrado. Digite outro setor",
+    },
+    rept_mail: {
+      titulo: "Falha no cadastro",
+      msg: "Esse email já está cadastrado. Digite outro email",
+    },
+    valid_mail: {
+      titulo: "Falha no cadastro",
+      msg: "Email Inválido. Preencha o campo do email corretamente e tente novamente",
+    },
+    valid_setor: {
+      titulo: "Falha no cadastro",
+      msg: "Setor Inválido. Preencha o campo do setor corretamente e tente novamente",
+    },
   },
 
   sucesso: {

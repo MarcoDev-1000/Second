@@ -36,7 +36,7 @@ require_once __DIR__ . "/../../script/imagens_sala.php";
                 <p>Preencha as informações necessárias para realizar o cadastro.</p>
             </div>
 
-            <form action="" method="POST" enctype="multipart/form-data">
+            <form action="../../script/create/nova_sala.php" method="POST" enctype="multipart/form-data">
                 <section>
                     <h3>Sala</h3>
                     <div>
@@ -134,8 +134,24 @@ require_once __DIR__ . "/../../script/imagens_sala.php";
             </form>
         </section>
     </main>
+    <?php include("../../includes/loading.php") ?>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+    <script>
+        const dados = await executarComLoading(async function() {
+
+            const resposta = await fetch(
+                "../../script/create/nova_sala.php"
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível cadastrar a sala.");
+            }
+
+            return await resposta.json();
+
+        }, "Cadastrando sala...");
+    </script>
     <script>
         const lista = document.getElementById("lista-equipamentos");
         const modelo = document.getElementById("modelo-equipamento");

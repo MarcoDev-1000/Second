@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
     <section>
         <img class="logo" src="../../img/firjansenai.png" alt="Logo da Firjan Senai">
-        <form action="" method="post">
+        <form id="form_login" action="" method="POST" data-loading>
             <h2>Login do usuário</h2>
             <br>
             <div class="box_input">
@@ -82,8 +82,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <button type="submit">Entrar</button>
         </form>
     </section>
+    <?php include("../../includes/loading.php") ?>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+    <script>
+        document.querySelectorAll("form[data-loading]").forEach(function(formulario) {
+
+            formulario.addEventListener("submit", function() {
+                mostrarLoading("Processando informações...");
+            });
+
+        });
+    </script>
 </body>
 
 </html>

@@ -3,81 +3,7 @@
 require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/funcoes.php";
-require_once __DIR__ . "/../../script/mail/cadastro_usuario_novo.php";
 
-$adm = 0;
-$id_setor = 0;
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $nome = trim($_POST["nome"]) ?? '';
-    $email = trim($_POST["email"]) ?? '';
-    $id_setor = trim($_POST["id_setor"]) ?? 0;
-    $adm = trim($_POST["adm"]) ?? 0;
-    $senha = trim($_POST["senha"]) ?? '';
-    $trocar_senha = 1;
-    $via_email = (int)$_POST['enviar_email'] ?? 0;
-
-    $sqlCheckSet = "SELECT id_setor FROM setores WHERE id_setor = ?";
-    $stmtCheckSet = $conn->prepare($sqlCheckSet);
-
-    if ($stmtCheckSet) {
-        $stmtCheckSet->bind_param("i", $id_setor);
-        $stmtCheckSet->execute();
-
-        $resultCheck = $stmtCheckSet->get_result();
-
-        if (!$resultCheck || $resultCheck->num_rows === 0) {
-            $msgErro = "Setor inválido";
-        }
-
-        $stmtCheckSet->close();
-    } else {
-        $msgErro = "Erro ao verificar o setor";
-    }
-
-    $sqlCheckEmail = "SELECT email FROM usuarios WHERE email = ?";
-    $stmtCheckEmail = $conn->prepare($sqlCheckEmail);
-
-    if ($stmtCheckEmail) {
-        $stmtCheckEmail->bind_param("s", $email);
-        $resultCheckEmail = $stmtCheckEmail->execute();
-
-        if (!$resultCheckEmail) {
-            $msgErro_email = "Um usuário já possui esse email";
-        }
-
-        $stmtCheckEmail->close();
-    } else {
-        $msgErro = "Erro ao verificar o setor";
-    }
-
-    if (empty($nome) || empty($email) || (empty($senha))) {
-        $msgErro = "Campos obrigatórios não preenchidos";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $msgErro_email = "Email inválido";
-    }
-
-    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
-    $sql = "INSERT INTO usuarios
-        (nome, email, id_setor, adm_permissao ,senha, trocar_senha)
-        VALUES (?, ?, ?, ?, ?, ?)";
-    $stmt = $conn->prepare($sql);
-    if ($stmt) {
-        $stmt->bind_param("ssiisi", $nome, $email, $id_setor, $adm, $senhaHash, $trocar_senha);
-    }
-
-    if (isset($stmt) && $stmt && $stmt->execute()) {
-        if ((int)$via_email == 1) {
-            $enviado = enviarAvisoNovoUsuario($email, $nome, $senha);
-        }
-        header("Location: cad_usuario.php?sucesso=cad");
-        exit;
-    } else {
-        $msgErro = "Erro ao cadastrar o usuário";
-        header("Location: cad_usuario.php?erro=cad");
-        exit;
-    }
-}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -156,15 +82,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             $result_set = $conn->query($sql_set);
 
                             while ($row = $result_set->fetch_assoc()) {
-                                $idSetor = (int) $row['id_setor'];
+                                $id_setor = (int) $row['id_setor'] ?? 0;
                                 $nomeSetor = e($row['nome_set']);
-                                if (isset($id_setor) || $id_setor == $idSetor) {
+                                if (isset($id_setor) || $id_setor == $id_setor) {
                                     $select = 'selected';
                                 } else {
                                     $select = '';
                                 }
 
-                                echo "<option value='{$idSetor}'>{$nomeSetor}</option>";
+                                echo "<option value='{$id_setor}'>{$nomeSetor}</option>";
                             }
                             ?>
                         </select>
@@ -177,8 +103,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <div>
                         <label for="adm">Administrador:</label>
                         <select name="adm" id="adm" required>
-                            <option value="0" <?= $adm == 0 ? 'selected' : '' ?>>Não</option>
-                            <option value="1" <?= $adm == 1 ? 'selected' : '' ?>>Sim</option>
+                            <option value="0" <?= $adm ?? 0 == 0 ? 'selected' : '' ?>>Não</option>
+                            <option value="1" <?= $adm ?? 0 == 1 ? 'selected' : '' ?>>Sim</option>
                         </select>
                     </div>
 
@@ -225,10 +151,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             </form>
         </section>
     </main>
-
+    <?php include("../../includes/loading.php") ?>
     <?php include("../../includes/mensagem.php") ?>
     <?php include("../../includes/script.php") ?>
+    <script>
+        const dados = await executarComLoading(async function() {
 
+            const resposta = await fetch(
+                "../../script/create/novo_usuario.php"
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível cadastrar o usuario.");
+            }
+
+            return await resposta.json();
+
+        }, "Cadastrando usuario...");
+    </script>
 </body>
 
 </html>
