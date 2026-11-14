@@ -4,18 +4,12 @@ require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/funcoes.php";
 
-$status_agenda = [
-    1 => 'Agendado',
-    2 => 'Em andamento',
-    3 => 'Concluido',
-    4 => 'Cancelado'
-];
-
 $stmt_agendas = $conn->prepare("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
                                 WHERE a.id_usuario = ?
                                 ORDER BY data_ini ASC");
+
 $stmt_agendas->bind_param("i", $_SESSION['id_usuario']);
 $stmt_agendas->execute();
 $result = $stmt_agendas->get_result();

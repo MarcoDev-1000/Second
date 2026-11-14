@@ -36,7 +36,7 @@ require_once __DIR__ . "/../../script/funcoes.php";
                 <p>Preencha as informações necessárias para realizar o cadastro.</p>
             </div>
 
-            <form action="" method="POST">
+            <form action="../../script/create/novo_usuario.php" method="POST">
                 <section>
                     <h3>Dados pessoais</h3>
                     <div>
@@ -49,7 +49,7 @@ require_once __DIR__ . "/../../script/funcoes.php";
                             pattern="[A-Za-zÀ-ÿ\s]+"
                             title="O seu nome não deve conter números e caracteres especiais"
                             autocomplete="name"
-                            value="<?= e($nome ?? '') ?>"
+                            value="<?= e($_POST['nome'] ?? '') ?>"
                             required>
                     </div>
 
@@ -64,12 +64,6 @@ require_once __DIR__ . "/../../script/funcoes.php";
                             value="<?= e($email ?? '') ?>"
                             required>
                     </div>
-
-                    <?php if (isset($msgErro_email)): ?>
-                        <p class="msg_erro">
-                            <strong><?= e($msgErro_email) ?></strong>
-                        </p>
-                    <?php endif; ?>
 
                     <div>
                         <label for="setor">Setor:</label>
@@ -120,8 +114,6 @@ require_once __DIR__ . "/../../script/funcoes.php";
                             title="A senha deve conter pelo menos uma letra"
                             required>
                     </div>
-
-                    <input type="hidden" name="status">
 
                 </section>
 

@@ -78,6 +78,16 @@ $result_agendas = $conn->query("SELECT a.id_agenda, a.titulo_agenda, a.status, a
                                 WHERE a.status <> 'Concluido' AND a.status <> 'Cancelado'
                                 ORDER BY data_ini ASC");
 
+$hoje = new DateTime("now", new DateTimeZone('America/Sao_Paulo'));
+$formatador = new IntlDateFormatter(
+    'pt_BR',
+    IntlDateFormatter::FULL,
+    IntlDateFormatter::NONE,
+    'America/Sao_Paulo',
+    IntlDateFormatter::GREGORIAN,
+    "EEEE, d 'de' MMMM 'de' yyyy"
+);
+
 $_SESSION['index'] = "adm";
 
 ?>
@@ -100,11 +110,17 @@ $_SESSION['index'] = "adm";
     <main>
         <section class="header">
             <div class="cumprimento">
-                <h2>Bem-vindo, <?php echo e($_SESSION['nome'] ?? 'Usuário'); ?>!</h2>
+                <h2>Bem-vindo, <?php echo e($_SESSION['nome'] ?? 'Visitante'); ?>!</h2>
                 <p>
                     Gerencie os cadastros
-                    e consulte os agendamentos das salas em um só lugar.
+                    e consulte os seus agendamentos.
                 </p>
+                <div class="data">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    <h3 id="data_atual">
+                        <?php echo $formatador->format($hoje); ?>
+                    </h3>
+                </div>
             </div>
             <div class="box_button">
                 <button

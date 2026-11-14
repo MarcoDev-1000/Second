@@ -24,12 +24,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $via_email = (int)$_POST['enviar_email'] ?? 0;
 
         if ($nome === '' || $email === '' || $senha === '' || $id_setor === 0) {
-            header("Location: ../../pages/adm/cad_sala.php?erro=campo_vazio");
+            header("Location: ../../pages/adm/cad_usuario.php?erro=campo_vazio");
             exit;
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            header("Location: ../../pages/adm/cad_sala.php?erro=valid_mail");
+            header("Location: ../../pages/adm/cad_usuario.php?erro=valid_mail");
             exit;
         }
 
@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $resultCheckSet = $stmtCheckSet->get_result();
 
         if (!$resultCheckSet || $resultCheckSet->num_rows === 0) {
-            header("Location: ../../pages/adm/cad_sala.php?erro=valid_setor");
+            header("Location: ../../pages/adm/cad_usuario.php?erro=valid_setor");
             exit;
         }
 
@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $resultCheckEmail = $stmtCheckEmail->get_result();
 
         if ($resultCheckEmail->num_rows > 0) {
-            header("Location: ../../pages/adm/cad_sala.php?erro=rept_mail");
+            header("Location: ../../pages/adm/cad_usuario.php?erro=rept_mail");
             exit;
         }
 

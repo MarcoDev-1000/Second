@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../script/buscar_user.php";
 require_once __DIR__ . '/../script/imagens_perfil.php';
+require_once __DIR__ . '/../script/funcoes.php';
 
 if (empty($_SESSION['csrf_google_disconnect'])) {
     $_SESSION['csrf_google_disconnect'] = bin2hex(random_bytes(32));
@@ -75,7 +76,7 @@ if ($result_google->num_rows > 0) {
             <?php else: ?>
                 <a class="link_google">
                     <form id="desconectar_google" action="../../script/google_desconectar.php" method="POST" onsubmit="return confirm('Deseja desconectar sua conta Google do Second?');">
-                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_google_disconnect'], ENT_QUOTES, 'UTF-8') ?>">
+                        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_google_disconnect']) ?>">
                         <button type="submit">
                             <i class="fa-solid fa-link-slash"></i>
                             <span>Desconectar Google Calendar</span>

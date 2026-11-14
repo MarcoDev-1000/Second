@@ -143,7 +143,7 @@ $_SESSION['index'] = 'user';
                     <div class="perfil_foto">
                         <img
                             class="perfil-avatar_pag"
-                            src="../../img/avatar.webp"
+                            src="<?= e(img_perfil_url($fotoPerfil)) ?>"
                             alt="Foto de perfil do usuário">
                     </div>
 
@@ -256,7 +256,7 @@ $_SESSION['index'] = 'user';
                         </p>
                     <?php endif; ?>
                     <br><br>
-                    <form action="editar_perfil.php" method="POST">
+                    <form action="../../script/edit/editar_perfil.php" method="POST">
                         <div class="perfil-info">
 
                             <div class="perfil-item">
@@ -306,13 +306,13 @@ $_SESSION['index'] = 'user';
                         </div>
                         <br>
                         <div class="perfil-actions">
-                            <button type="submit" class="button perfil-button perfil-button-primary">
+                            <button type="submit" class="button verde">
                                 Salvar alterações
                             </button>
 
                             <button
                                 type="button"
-                                class="button perfil-button perfil-button-secondary"
+                                class="button vermelho"
                                 data-section="perfil-informacoes">
                                 Cancelar
                             </button>
@@ -326,7 +326,7 @@ $_SESSION['index'] = 'user';
                     <h4 class="perfil-section-title">Alterar senha</h4>
                     <p>Informe sua senha atual e escolha uma nova senha.</p>
 
-                    <form action="alterar_senha.php" method="POST">
+                    <form action="../../script/edit/alterar_senha.php" method="POST">
                         <div class="perfil-info">
 
                             <div class="perfil-item">

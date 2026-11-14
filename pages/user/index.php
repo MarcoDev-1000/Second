@@ -104,14 +104,20 @@ $_SESSION['index'] = 'user';
                     </h3>
                 </div>
             </div>
-            <button
-                type="button"
-                onclick="document.getElementById('modal_add_event').showModal()"
-                aria-haspopup="dialog"
-                aria-controls="modal_add_event">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                Criar agendamento
-            </button>
+            <div class="box_button">
+                <button
+                    type="button"
+                    onclick="document.getElementById('modal_add_event').showModal()"
+                    aria-haspopup="dialog"
+                    aria-controls="modal_add_event">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    Criar agendamento
+                </button>
+                <a class="button" href="minha_agenda.php">
+                    <i class="fa-regular fa-rectangle-list"></i>
+                    Meus agendamentos
+                </a>
+            </div>
         </section>
 
         <section id="agendamentos" aria-labelledby="titulo-agendamentos">

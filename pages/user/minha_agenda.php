@@ -4,13 +4,6 @@ require_once __DIR__ . "/../../script/verifica_login.php";
 require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/funcoes.php";
 
-$status_agenda = [
-    1 => 'Agendado',
-    2 => 'Em andamento',
-    3 => 'Concluido',
-    4 => 'Cancelado'
-];
-
 $stmt_agendas = $conn->prepare("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero FROM agenda a
                                 INNER JOIN salas s
                                 ON s.id_sala = a.id_sala
@@ -34,6 +27,7 @@ while ($agenda = $result->fetch_assoc()) {
     <title>Meus Agendamentos - Firjan</title>
     <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/pag_minha_agenda.css?v=<?php echo time() ?>">
 </head>
 
 <body>
@@ -46,144 +40,338 @@ while ($agenda = $result->fetch_assoc()) {
                 <p>Consulte seus históricos de agendamentos</p>
             </div>
         </section>
-        <section>
-            <section id="agenda_agendado">
-                <h2 class="status verde">Agendados</h2>
-                <?php
+        <section id="agendamentos">
+            <div id="agenda_agendado" class="agendamentos" aria-labelledby="titulo-agenda_agendado">
+                <div class="subtitulo">
+                    <h3 id="titulo-agenda_agendado">Agendamentos pendentes <i class="fa-regular fa-calendar-check"></i></h3>
+                    <p>
+                        Consulte aqui os seus agendamentos pendentes.
+                    </p>
+                    <br>
+                </div>
+                <div class="agendas">
 
-                $agenda_por_status = array_filter(
-                    $agendas,
-                    fn($agenda) => $agenda['status'] === 'Agendado'
-                );
-                ?>
-                <?php if (empty($agenda_por_status)): ?>
-                    <p>Você não tem nenhum agendamento pendente no momento</p>
-                <?php else: ?>
-                    <?php foreach ($agenda_por_status as $agenda): ?>
-                        <?php
+                    <?php
 
+                    $agenda_por_status = array_filter(
+                        $agendas,
+                        fn($agenda) => $agenda['status'] === 'Agendado'
+                    );
+                    ?>
 
-                        ?>
-
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </section>
-            <section id="agenda_em_andamento">
-                <h2 class="status amarelo">Em andamento</h2>
-                <?php
-
-                $agenda_por_status = array_filter(
-                    $agendas,
-                    fn($agenda) => $agenda['status'] === 'Em andamento'
-                );
-                ?>
-                <?php if (empty($agenda_por_status)): ?>
-                    <p>Você não tem nenhum agendamento em andamento no momento</p>
-                <?php else: ?>
-                    <?php foreach ($agenda_por_status as $agenda): ?>
-                        <?php
-
-
-                        ?>
-
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </section>
-            <section id="agenda_concluido">
-                <h2 class="status cinza">Concluidos</h2>
-
-                <?php
-
-                $agenda_por_status = array_filter(
-                    $agendas,
-                    fn($agenda) => $agenda['status'] === 'Concluido'
-                );
-                ?>
-                <?php if (empty($agenda_por_status)): ?>
-                    <p>Você não tem nenhum agendamento concluido no momento</p>
-                <?php else: ?>
-                    <?php foreach ($agenda_por_status as $agenda): ?>
-                        <?php
-
-
-                        ?>
-
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </section>
-            <section id="agenda_cancelado">
-                <h2 class="status vermelho">Cancelados</h2>
-
-                <?php
-
-                $agenda_por_status = array_filter(
-                    $agendas,
-                    fn($agenda) => $agenda['status'] === 'Cancelado'
-                );
-                ?>
-
-                <?php if (empty($agenda_por_status)): ?>
-                    <p>Você não tem nenhum agendamento cancelado no momento</p>
-                <?php else: ?>
-
-                    <?php foreach ($agenda_por_status as $agenda): ?>
-                        <?php
-
-                        $dataIni = new DateTime($agenda['data_ini']);
-                        $dataFim = new DateTime($agenda['data_fim']);
-
-                        $dataIni_f = $dataIni->format("d/m/Y");
-                        $dataFim_f = $dataFim->format("d/m/Y");
-                        $horaIni_f = $dataIni->format("H:i");
-                        $horaFim_f = $dataFim->format("H:i");
-
-                        $status_info = statusClassAgenda($agenda['status']);
-                        $class_status = $status_info['class'];
-                        $class_icon_s = $status_info['icon'];
-
-                        ?>
-                        <div
-                            class='agenda'
-                            tabindex='0'
-                            role="button"
-                            aria-label="Consultar agendamento: <?= e($agenda['titulo_agenda']) ?>"
-                            data-id-usuario="<?= e($_SESSION['id_usuario']) ?>"
-                            data-id-agenda="<?= e($agenda['id_agenda']) ?>"
-                            data-status="<?= e($agenda['status']) ?>"
-                            data-class-status="<?= e($class_status) ?>"
-                            data-icon-status="<?= e($class_icon_s) ?>"
-                            data-titulo="<?= e($agenda['titulo_agenda']) ?>"
-                            data-data-fim="<?= e($dataFim_f) ?>"
-                            data-hora-fim="<?= e($horaFim_f) ?>"
-                            data-sala="<?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>"
-                            data-data-ini="<?= e($dataIni_f) ?>"
-                            data-hora-ini="<?= e($horaIni_f) ?>"
-                            data-usuario="<?= e($_SESSION['nome']) ?>"
-                            data-descricao="<?= e($agenda['descricao']) ?>"
-                            data-email="<?= e($_SESSION['email']) ?>">
-                            <h4>
-                                <?= e($agenda['titulo_agenda']) ?>
-                            </h4>
-                            <p>
-                                <i class='fa-solid fa-door-open' aria-hidden='true'></i>
-                                <?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>
-                            </p>
-                            <div class='data'>
-                                <i class='fa-regular fa-calendar' aria-hidden='true'></i>
-                                <p><?= e($dataIni_f) ?> às <?= e($horaIni_f) ?> até <?= e($horaFim_f) ?></p>
-                            </div>
-                            <span class="<?= e($class_status)  ?>">
-                                <i class="<?= e($class_icon_s) ?>"></i>
-                                <?= e($agenda['status']) ?>
-                            </span>
-
+                    <?php if (empty($agenda_por_status)): ?>
+                        <div class='estado-vazio'>
+                            <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
+                            <br>
+                            <p>Você não tem nenhum agendamento agendado no momento.</p>
                         </div>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </section>
+                    <?php else: ?>
+
+                        <?php foreach ($agenda_por_status as $agenda): ?>
+                            <?php
+
+                            $dataIni = new DateTime($agenda['data_ini']);
+                            $dataFim = new DateTime($agenda['data_fim']);
+
+                            $dataIni_f = $dataIni->format("d/m/Y");
+                            $dataFim_f = $dataFim->format("d/m/Y");
+                            $horaIni_f = $dataIni->format("H:i");
+                            $horaFim_f = $dataFim->format("H:i");
+
+                            $status_info = statusClassAgenda($agenda['status']);
+                            $class_status = $status_info['class'];
+                            $class_icon_s = $status_info['icon'];
+
+                            ?>
+                            <div
+                                class='agenda'
+                                tabindex='0'
+                                role="button"
+                                aria-label="Consultar agendamento: <?= e($agenda['titulo_agenda']) ?>"
+                                data-id-usuario="<?= e($_SESSION['id_usuario']) ?>"
+                                data-id-agenda="<?= e($agenda['id_agenda']) ?>"
+                                data-status="<?= e($agenda['status']) ?>"
+                                data-class-status="<?= e($class_status) ?>"
+                                data-icon-status="<?= e($class_icon_s) ?>"
+                                data-titulo="<?= e($agenda['titulo_agenda']) ?>"
+                                data-data-fim="<?= e($dataFim_f) ?>"
+                                data-hora-fim="<?= e($horaFim_f) ?>"
+                                data-sala="<?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>"
+                                data-data-ini="<?= e($dataIni_f) ?>"
+                                data-hora-ini="<?= e($horaIni_f) ?>"
+                                data-usuario="<?= e($_SESSION['nome']) ?>"
+                                data-descricao="<?= e($agenda['descricao']) ?>"
+                                data-email="<?= e($_SESSION['email']) ?>">
+                                <h4>
+                                    <?= e($agenda['titulo_agenda']) ?>
+                                </h4>
+                                <p>
+                                    <i class='fa-solid fa-door-open' aria-hidden='true'></i>
+                                    <?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>
+                                </p>
+                                <div class='data'>
+                                    <i class='fa-regular fa-calendar' aria-hidden='true'></i>
+                                    <p><?= e($dataIni_f) ?> às <?= e($horaIni_f) ?> até <?= e($horaFim_f) ?></p>
+                                </div>
+                                <span class="<?= e($class_status)  ?>">
+                                    <i class="<?= e($class_icon_s) ?>"></i>
+                                    <?= e($agenda['status']) ?>
+                                </span>
+
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <hr>
+            <div id="agenda_em_andamento" class="agendamentos" aria-labelledby="titulo-agenda_em_andamento">
+                <div class="subtitulo">
+                    <h3 id="titulo-agenda_em_andamento">Agendamentos em andamento <i class="fa-regular fa-clock"></i></h3>
+                    <p>
+                        Consulte aqui os seus agendamentos em andamento.
+                    </p>
+                    <br>
+                </div>
+                <div class="agendas">
+
+                    <?php
+
+                    $agenda_por_status = array_filter(
+                        $agendas,
+                        fn($agenda) => $agenda['status'] === 'Em andamento'
+                    );
+                    ?>
+
+                    <?php if (empty($agenda_por_status)): ?>
+                        <div class='estado-vazio'>
+                            <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
+                            <br>
+                            <p>Você não tem nenhum agendamento em andamento no momento.</p>
+                        </div>
+                    <?php else: ?>
+
+                        <?php foreach ($agenda_por_status as $agenda): ?>
+                            <?php
+
+                            $dataIni = new DateTime($agenda['data_ini']);
+                            $dataFim = new DateTime($agenda['data_fim']);
+
+                            $dataIni_f = $dataIni->format("d/m/Y");
+                            $dataFim_f = $dataFim->format("d/m/Y");
+                            $horaIni_f = $dataIni->format("H:i");
+                            $horaFim_f = $dataFim->format("H:i");
+
+                            $status_info = statusClassAgenda($agenda['status']);
+                            $class_status = $status_info['class'];
+                            $class_icon_s = $status_info['icon'];
+
+                            ?>
+                            <div
+                                class='agenda'
+                                tabindex='0'
+                                role="button"
+                                aria-label="Consultar agendamento: <?= e($agenda['titulo_agenda']) ?>"
+                                data-id-usuario="<?= e($_SESSION['id_usuario']) ?>"
+                                data-id-agenda="<?= e($agenda['id_agenda']) ?>"
+                                data-status="<?= e($agenda['status']) ?>"
+                                data-class-status="<?= e($class_status) ?>"
+                                data-icon-status="<?= e($class_icon_s) ?>"
+                                data-titulo="<?= e($agenda['titulo_agenda']) ?>"
+                                data-data-fim="<?= e($dataFim_f) ?>"
+                                data-hora-fim="<?= e($horaFim_f) ?>"
+                                data-sala="<?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>"
+                                data-data-ini="<?= e($dataIni_f) ?>"
+                                data-hora-ini="<?= e($horaIni_f) ?>"
+                                data-usuario="<?= e($_SESSION['nome']) ?>"
+                                data-descricao="<?= e($agenda['descricao']) ?>"
+                                data-email="<?= e($_SESSION['email']) ?>">
+                                <h4>
+                                    <?= e($agenda['titulo_agenda']) ?>
+                                </h4>
+                                <p>
+                                    <i class='fa-solid fa-door-open' aria-hidden='true'></i>
+                                    <?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>
+                                </p>
+                                <div class='data'>
+                                    <i class='fa-regular fa-calendar' aria-hidden='true'></i>
+                                    <p><?= e($dataIni_f) ?> às <?= e($horaIni_f) ?> até <?= e($horaFim_f) ?></p>
+                                </div>
+                                <span class="<?= e($class_status)  ?>">
+                                    <i class="<?= e($class_icon_s) ?>"></i>
+                                    <?= e($agenda['status']) ?>
+                                </span>
+
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <hr>
+            <div id="agenda_concluido" class="agendamentos" aria-labelledby="titulo-agenda_concluido">
+                <div class="subtitulo">
+                    <h3 id="titulo-agenda_concluido">Agendamentos concluidos <i class="fa-regular fa-circle-check"></i></h3>
+                    <p>
+                        Consulte aqui os seus agendamentos concluidos.
+                    </p>
+                    <br>
+                </div>
+                <div class="agendas">
+                    <?php
+
+                    $agenda_por_status = array_filter(
+                        $agendas,
+                        fn($agenda) => $agenda['status'] === 'Concluido'
+                    );
+                    ?>
+
+                    <?php if (empty($agenda_por_status)): ?>
+                        <div class='estado-vazio'>
+                            <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
+                            <br>
+                            <p>Você não tem nenhum agendamento concluido no momento.</p>
+                        </div>
+                    <?php else: ?>
+
+                        <?php foreach ($agenda_por_status as $agenda): ?>
+                            <?php
+
+                            $dataIni = new DateTime($agenda['data_ini']);
+                            $dataFim = new DateTime($agenda['data_fim']);
+
+                            $dataIni_f = $dataIni->format("d/m/Y");
+                            $dataFim_f = $dataFim->format("d/m/Y");
+                            $horaIni_f = $dataIni->format("H:i");
+                            $horaFim_f = $dataFim->format("H:i");
+
+                            $status_info = statusClassAgenda($agenda['status']);
+                            $class_status = $status_info['class'];
+                            $class_icon_s = $status_info['icon'];
+
+                            ?>
+                            <div
+                                class='agenda'
+                                tabindex='0'
+                                role="button"
+                                aria-label="Consultar agendamento: <?= e($agenda['titulo_agenda']) ?>"
+                                data-id-usuario="<?= e($_SESSION['id_usuario']) ?>"
+                                data-id-agenda="<?= e($agenda['id_agenda']) ?>"
+                                data-status="<?= e($agenda['status']) ?>"
+                                data-class-status="<?= e($class_status) ?>"
+                                data-icon-status="<?= e($class_icon_s) ?>"
+                                data-titulo="<?= e($agenda['titulo_agenda']) ?>"
+                                data-data-fim="<?= e($dataFim_f) ?>"
+                                data-hora-fim="<?= e($horaFim_f) ?>"
+                                data-sala="<?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>"
+                                data-data-ini="<?= e($dataIni_f) ?>"
+                                data-hora-ini="<?= e($horaIni_f) ?>"
+                                data-usuario="<?= e($_SESSION['nome']) ?>"
+                                data-descricao="<?= e($agenda['descricao']) ?>"
+                                data-email="<?= e($_SESSION['email']) ?>">
+                                <h4>
+                                    <?= e($agenda['titulo_agenda']) ?>
+                                </h4>
+                                <p>
+                                    <i class='fa-solid fa-door-open' aria-hidden='true'></i>
+                                    <?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>
+                                </p>
+                                <div class='data'>
+                                    <i class='fa-regular fa-calendar' aria-hidden='true'></i>
+                                    <p><?= e($dataIni_f) ?> às <?= e($horaIni_f) ?> até <?= e($horaFim_f) ?></p>
+                                </div>
+                                <span class="<?= e($class_status)  ?>">
+                                    <i class="<?= e($class_icon_s) ?>"></i>
+                                    <?= e($agenda['status']) ?>
+                                </span>
+
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <hr>
+            <div id="agenda_cancelado" class="agendamentos" aria-labelledby="titulo-agenda_cancelado">
+                <div class="subtitulo">
+                    <h3 id="titulo-agenda_cancelado">Agendamentos cancelado <i class="fa-regular fa-circle-xmark"></i></h3>
+                    <p>
+                        Consulte aqui os seus agendamentos cancelados.
+                    </p>
+                    <br>
+                </div>
+                <div class="agendas">
+
+                    <?php
+
+                    $agenda_por_status = array_filter(
+                        $agendas,
+                        fn($agenda) => $agenda['status'] === 'Cancelado'
+                    );
+                    ?>
+
+                    <?php if (empty($agenda_por_status)): ?>
+                        <div class='estado-vazio'>
+                            <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
+                            <br>
+                            <p>Você não tem nenhum agendamento cancelado no momento.</p>
+                        </div>
+                    <?php else: ?>
+
+                        <?php foreach ($agenda_por_status as $agenda): ?>
+                            <?php
+
+                            $dataIni = new DateTime($agenda['data_ini']);
+                            $dataFim = new DateTime($agenda['data_fim']);
+
+                            $dataIni_f = $dataIni->format("d/m/Y");
+                            $dataFim_f = $dataFim->format("d/m/Y");
+                            $horaIni_f = $dataIni->format("H:i");
+                            $horaFim_f = $dataFim->format("H:i");
+
+                            $status_info = statusClassAgenda($agenda['status']);
+                            $class_status = $status_info['class'];
+                            $class_icon_s = $status_info['icon'];
+
+                            ?>
+                            <div
+                                class='agenda'
+                                tabindex='0'
+                                role="button"
+                                aria-label="Consultar agendamento: <?= e($agenda['titulo_agenda']) ?>"
+                                data-id-usuario="<?= e($_SESSION['id_usuario']) ?>"
+                                data-id-agenda="<?= e($agenda['id_agenda']) ?>"
+                                data-status="<?= e($agenda['status']) ?>"
+                                data-class-status="<?= e($class_status) ?>"
+                                data-icon-status="<?= e($class_icon_s) ?>"
+                                data-titulo="<?= e($agenda['titulo_agenda']) ?>"
+                                data-data-fim="<?= e($dataFim_f) ?>"
+                                data-hora-fim="<?= e($horaFim_f) ?>"
+                                data-sala="<?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>"
+                                data-data-ini="<?= e($dataIni_f) ?>"
+                                data-hora-ini="<?= e($horaIni_f) ?>"
+                                data-usuario="<?= e($_SESSION['nome']) ?>"
+                                data-descricao="<?= e($agenda['descricao']) ?>"
+                                data-email="<?= e($_SESSION['email']) ?>">
+                                <h4>
+                                    <?= e($agenda['titulo_agenda']) ?>
+                                </h4>
+                                <p>
+                                    <i class='fa-solid fa-door-open' aria-hidden='true'></i>
+                                    <?= e($agenda['nome_sala']) ?> - <?= e($agenda['numero']) ?>
+                                </p>
+                                <div class='data'>
+                                    <i class='fa-regular fa-calendar' aria-hidden='true'></i>
+                                    <p><?= e($dataIni_f) ?> às <?= e($horaIni_f) ?> até <?= e($horaFim_f) ?></p>
+                                </div>
+                                <span class="<?= e($class_status)  ?>">
+                                    <i class="<?= e($class_icon_s) ?>"></i>
+                                    <?= e($agenda['status']) ?>
+                                </span>
+
+                            </div>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
         </section>
-        <?php include("../../includes/mensagem.php") ?>
-        <?php include("../../includes/script.php") ?>
     </main>
 </body>
 

@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $nome_set = trim($_POST['nome_set'] ?? '');
 
         if ($nome_set === '') {
-            header("Location: ../../pages/adm/cad_equip.php?erro=campo_vazio");
+            header("Location: ../../pages/adm/cad_setor.php?erro=campo_vazio");
             exit;
         }
 
