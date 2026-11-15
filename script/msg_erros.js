@@ -158,6 +158,10 @@ const alertas = {
       titulo: "Falha no cadastro",
       msg: "Setor Inválido. Preencha o campo do setor corretamente e tente novamente",
     },
+    texto_longo: {
+      titulo: "Falha no cadastro",
+      msg: "Nome muito longo, reduza o texto e tente novamente",
+    },
   },
 
   sucesso: {

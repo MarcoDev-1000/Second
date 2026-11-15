@@ -4,13 +4,48 @@ require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/funcoes.php";
 
-$stmt_agendas = $conn->prepare("SELECT a.id_agenda, a.titulo_agenda, a.status, a.data_ini, a.data_fim, a.descricao, s.nome_sala, s.numero FROM agenda a
-                                INNER JOIN salas s
-                                ON s.id_sala = a.id_sala
-                                WHERE a.id_usuario = ?
-                                ORDER BY data_ini ASC");
+function dataValida($data): bool
+{
+    if (!is_string($data)) {
+        return false;
+    }
 
-$stmt_agendas->bind_param("i", $_SESSION['id_usuario']);
+    $objeto = DateTime::createFromFormat('!Y-m-d', $data);
+
+    return $objeto !== false
+        && $objeto->format('Y-m-d') === $data;
+}
+
+$inicioPadrao = date('Y-m-01');
+$fimPadrao = date('Y-m-t');
+
+$inicio = $_GET['inicio'] ?? $inicioPadrao;
+$fim = $_GET['fim'] ?? $fimPadrao;
+
+if (!dataValida($inicio) || !dataValida($fim) || $inicio > $fim) {
+    $inicio = $inicioPadrao;
+    $fim = $fimPadrao;
+}
+
+$sql_agendas = "SELECT 
+                    a.id_agenda,
+                    a.titulo_agenda, 
+                    a.status, 
+                    a.data_ini, 
+                    a.data_fim, 
+                    a.descricao, 
+                    s.nome_sala, 
+                    s.numero 
+                FROM agenda a
+                INNER JOIN salas s
+                    ON s.id_sala = a.id_sala
+                WHERE a.id_usuario = ? AND
+                      a.data_ini > ? AND
+                      a.data_fim < ?
+                ORDER BY data_ini ASC";
+
+$stmt_agendas = $conn->prepare($sql_agendas);
+$stmt_agendas->bind_param("iss", $_SESSION['id_usuario'], $inicio, $fim);
 $stmt_agendas->execute();
 $result = $stmt_agendas->get_result();
 $agendas = [];
@@ -28,6 +63,7 @@ while ($agenda = $result->fetch_assoc()) {
     <title>Meus Agendamentos - Firjan</title>
     <?php include("../../includes/style.php") ?>
     <link rel="stylesheet" href="../../css/styleIndex.css?v=<?php echo time() ?>">
+    <link rel="stylesheet" href="../../css/styleRelatorios.css?v=<?php echo time() ?>">
     <link rel="stylesheet" href="../../css/pag_minha_agenda.css?v=<?php echo time() ?>">
 </head>
 
@@ -40,6 +76,45 @@ while ($agenda = $result->fetch_assoc()) {
                 <h2>Meus agendamentos</h2>
                 <p>Consulte seus históricos de agendamentos</p>
             </div>
+        </section>
+        <section class="relatorios__filtros">
+            <h2>Filtros</h2>
+
+            <form method="GET" class="filtros__form">
+
+                <div class="campo">
+                    <label for="inicio">Data inicial</label>
+                    <input
+                        type="date"
+                        id="inicio"
+                        name="inicio"
+                        value="<?= e($inicio) ?>"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="fim">Data final</label>
+                    <input
+                        type="date"
+                        id="fim"
+                        name="fim"
+                        value="<?= e($fim) ?>"
+                        min="<?= e($inicio) ?>"
+                        required>
+                </div>
+
+                <div class="filtros__acoes">
+                    <button type="submit" class="botao">
+                        Aplicar filtros
+                    </button>
+
+                    <a class="botao botao--secundario"
+                        href="minha_agenda.php">
+                        Limpar
+                    </a>
+                </div>
+
+            </form>
         </section>
         <section id="agendamentos">
             <div id="agenda_agendado" class="agendamentos" aria-labelledby="titulo-agenda_agendado">
@@ -64,7 +139,7 @@ while ($agenda = $result->fetch_assoc()) {
                         <div class='estado-vazio'>
                             <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
                             <br>
-                            <p>Você não tem nenhum agendamento agendado no momento.</p>
+                            <p>Você não tem nenhum agendamento agendado.</p>
                         </div>
                     <?php else: ?>
 
@@ -147,7 +222,7 @@ while ($agenda = $result->fetch_assoc()) {
                         <div class='estado-vazio'>
                             <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
                             <br>
-                            <p>Você não tem nenhum agendamento em andamento no momento.</p>
+                            <p>Você não tem nenhum agendamento em andamento.</p>
                         </div>
                     <?php else: ?>
 
@@ -229,7 +304,7 @@ while ($agenda = $result->fetch_assoc()) {
                         <div class='estado-vazio'>
                             <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
                             <br>
-                            <p>Você não tem nenhum agendamento concluido no momento.</p>
+                            <p>Você não tem nenhum agendamento concluido.</p>
                         </div>
                     <?php else: ?>
 
@@ -312,7 +387,7 @@ while ($agenda = $result->fetch_assoc()) {
                         <div class='estado-vazio'>
                             <i class='fa-regular fa-calendar-xmark' aria-hidden='true'></i>
                             <br>
-                            <p>Você não tem nenhum agendamento cancelado no momento.</p>
+                            <p>Você não tem nenhum agendamento cancelado.</p>
                         </div>
                     <?php else: ?>
 

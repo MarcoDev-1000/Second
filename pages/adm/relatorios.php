@@ -4,26 +4,6 @@ require_once __DIR__ . "/../../script/verifica_adm.php";
 require_once __DIR__ . "/../../script/conexao.php";
 require_once __DIR__ . "/../../script/funcoes.php";
 
-$idUsuario = $_SESSION['id_usuario'] ?? null;
-
-if (!$idUsuario) {
-    http_response_code(403);
-    exit("Acesso negado.");
-}
-
-$stmtPermissao = $conn->prepare(
-    "SELECT adm_permissao FROM usuarios WHERE id_usuario = ? LIMIT 1"
-);
-$stmtPermissao->bind_param("i", $idUsuario);
-$stmtPermissao->execute();
-$usuarioAtual = $stmtPermissao->get_result()->fetch_assoc();
-$stmtPermissao->close();
-
-if (!$usuarioAtual || (int) $usuarioAtual['adm_permissao'] !== 1) {
-    http_response_code(403);
-    exit("Acesso restrito aos administradores.");
-}
-
 /*
  * Executa consultas preparadas com parâmetros dinâmicos.
  */

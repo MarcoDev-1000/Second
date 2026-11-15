@@ -21,6 +21,10 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             exit;
         }
 
+        if (mb_strlen($nome_set, "UTF-8") > 50) {
+            header("Location: ../../pages/adm/cad_setor.php?erro=texto_longo");
+            exit;
+        }
 
         $check = $conn->prepare("SELECT nome_set FROM setores WHERE nome_set = ?");
         $check->bind_param("s", $nome_set);
