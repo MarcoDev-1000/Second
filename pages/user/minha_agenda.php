@@ -449,6 +449,8 @@ while ($agenda = $result->fetch_assoc()) {
             </div>
         </section>
     </main>
+    <?php include("../../includes/mensagem.php") ?>
+    <?php include("../../includes/script.php") ?>
 </body>
 
 </html>
