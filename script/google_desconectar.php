@@ -39,6 +39,9 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 $conta = $resultado->fetch_assoc();
 $stmt->close();
+
+$location = $_SESSION['index'];
+
 if (!$conta) {
     header("Location: ../pages/{$location}/index.php?google=ja_desconectado");
     exit;
@@ -68,7 +71,6 @@ $stmt->execute();
 $stmt->close();
 unset($_SESSION['google_oauth_state']);
 
-$location = $_SESSION['index'];
 if ($revogacao_ok) {
     header("Location: ../pages/{$location}/index.php?google=desconectado");
 } else {
