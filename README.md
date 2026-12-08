@@ -112,8 +112,3 @@ Salve os arquivos de imagem em `uploads/salas/` e grave na coluna `caminho` o ca
 ## Equipe
 Iago da Costa, joão Vitor da Silva, Marco Aurélio, Thálya Amy Lee e Raphael Pereira
 
-
-
-## Licença
-
-Defina a licença do projeto, se houver.
