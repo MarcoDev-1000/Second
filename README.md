@@ -2,17 +2,18 @@
 
 Site para organização e consulta de salas da Firjan Senai, desenvolvido em PHP, HTML e JavaScript com banco de dados MySQL. Cada sala é exibida em um card com número, nome e fotos, e o acesso é feito por login.
 
-Versão em produção: https://second.free.je
+Versão em produção: https://purplechairsenai.gt.tc
 
 ## Funcionalidades
 
 - Login de usuários
 - Listagem de salas com número, nome e foto
 - Carrossel de imagens em cada card de sala (várias fotos por sala, com setas, indicadores e arraste no celular)
+- Agendamento de eventos com google calendar
+- Cadastro de salas, usuários e equipamentos
 - Edição de perfil do usuário
 - Gerenciamento de permissão de administrador e status da conta
 
-> Ajuste esta lista conforme o que já está implementado.
 
 ## Tecnologias
 
@@ -54,8 +55,6 @@ htdocs/
 ```bash
 composer install
 ```
-
-Se o plano de hospedagem não oferecer terminal, rode o comando localmente e envie a pasta `vendor/` junto com os demais arquivos.
 
 ### 2. Criar o arquivo `.env`
 
@@ -110,9 +109,10 @@ Salve os arquivos de imagem em `uploads/salas/` e grave na coluna `caminho` o ca
 - **`vendor/autoload.php` não encontrado:** a pasta `vendor/` não foi enviada ou o caminho no `require` está errado.
 - **Imagens não aparecem:** confirme se o caminho salvo em `sala_imagens.caminho` existe dentro de `htdocs/` e se o `src` do `<img>` começa com `/`.
 
-## Autor
+## Equipe
+Iago da Costa, joão Vitor da Silva, Marco Aurélio, Thálya Amy Lee e Raphael Pereira
 
-Preencha com seu nome e contato.
+
 
 ## Licença
 
